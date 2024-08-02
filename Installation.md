@@ -5,7 +5,7 @@ you, as BunyipsLib should work harmoniously with your codebase.
 
 To get BunyipsLib in your codebase, you'll need experience with `git`, the Gradle build system, and
 the command line (used in this tutorial). The recommended FTC SDK version is specified with one of the badges at the top
-of this README. The specified version is the one that BunyipsLib is
+of the [README](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/blob/master/README.md). The specified version is the one that BunyipsLib is
 tested with and will have the most compatibility. Generally, this is the latest version of the SDK as offered by FTC.
 
 ### Integrating BunyipsLib into your codebase
