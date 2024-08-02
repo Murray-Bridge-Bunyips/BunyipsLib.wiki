@@ -1,4 +1,4 @@
-# Installation and Setup
+# Installation
 
 BunyipsLib is distributed via a `git submodule`. This allows for direct source code modification by
 you, as BunyipsLib should work harmoniously with your codebase.
