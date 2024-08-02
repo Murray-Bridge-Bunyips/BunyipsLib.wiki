@@ -98,6 +98,9 @@ public class ExampleConfig extends RobotConfig {
     }
 }
 ```
+> [!WARNING]
+> If you improperly configure a device, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
+
 ## Adding configuration for RoadRunner
 > [!NOTE]
 > This section is only required if you plan to use RoadRunner drive functionality such as a localizer or odometry. It is highly recommended you tune and set up RoadRunner.
