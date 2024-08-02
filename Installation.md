@@ -17,8 +17,19 @@ tested with and will have the most compatibility. Generally, this is the latest 
 2. **Adding dependencies**  
    BunyipsLib depends on RoadRunner, FtcDashboard, and Kotlin. These tools make development faster
    and are legal FTC tools.  
-   You will first need to install *Kotlin v1.9.20* using the guide provided by
-   FIRST: https://ftc-docs.firstinspires.org/en/latest/programming_resources/shared/installing_kotlin/Installing-Kotlin.html<br><br>
+   You will first need to install *Kotlin v1.9.20*, alongside Dokka which is used for generating documentation.
+   To do this, go to your copy of the FtcRobotController project, and open the top-level `build.gradle` file. Copy in the lines that are modified in the snippet below between the `buildscript` braces. Append these properties to their appropriate area.
+```gradle
+buildscript {
+   ext.kotlin_version = '1.9.20'
+
+   dependencies {
+       classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+       classpath "org.jetbrains.dokka:dokka-gradle-plugin:$kotlin_version"
+   }
+}
+```
+Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/550b80ab9e325e262a0283c8d70ae6baf7b39a7f/build.gradle).
 
 After you've done this, go to your `build.dependencies.gradle` file located in your top-level
 directory and paste the following dependencies in the `dependencies {}` block:
