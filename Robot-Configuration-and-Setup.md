@@ -1,8 +1,9 @@
 # Robot Configuration and Setup
 
-Once you've installed BunyipsLib onto your codebase, you will need to create a config file. This file serves as a way for your code to find all your physical components, like motors, servos, cameras, etc. Below is an example of a basic config file.
+Once you've installed BunyipsLib onto your codebase, you will need to create a config file for your robot. This file serves as a way for your code to find all your physical components, like motors, servos, cameras, etc. Below is an example of a basic config file.
 
-**Don't forget to properly configure your robot with the Driver Station. More info [here.](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html)**
+>[!IMPORTANT]
+>Don't forget to properly configure a Robot Configuration with the Driver Station. The config file for your robot here should effectively mirror the saved configuration. More info [here](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html).
 
 ```java
 /*make sure your ide generates the namespace*/
@@ -98,9 +99,12 @@ public class ExampleConfig extends RobotConfig {
 }
 ```
 ## Adding configuration for RoadRunner
+> [!NOTE]
+> This section is only required if you plan to use RoadRunner drive functionality such as a localizer or odometry. It is highly recommended you tune and set up RoadRunner.
+
 When using RoadRunner with your robot, your config file will need extra content for it. The values below are examples from the Mulyawonks CENTRESTAGE Robot, Wheatley. Place them in your `onRuntime()` method.
 
-**You will need to tune your robot to find the correct values. You can find more info in our wiki [here](lucas put the link here when you write it) or on the RoadRunner guide [here.](https://rr.brott.dev/docs/v0-5/quickstart/tuning/)**
+**You will need to tune your robot to find the correct values. You can find more info in our wiki [here](lucas put the link here when you write it) or on the RoadRunner guide [here](https://rr.brott.dev/docs/v0-5/quickstart/tuning/).**
 
 ```java
 // DONT USE THESE, THEY ARE EXAMPLES
@@ -112,12 +116,14 @@ driveConstants = new DriveConstants.Builder()
                 .setGearRatio(1.0 / 13.1)
                 .setTrackWidth(Inches.of(20.5))
                 // ((MAX_RPM / 60) * GEAR_RATIO * WHEEL_RADIUS * 2 * Math.PI) * 0.85
-                .setMaxVel(InchesPerSecond.of(41.065033847087705))
-                .setMaxAccel(InchesPerSecond.per(Second).of(41.065033847087705))
+                .setMaxVel(InchesPerSecond.of(41))
+                .setMaxAccel(InchesPerSecond.per(Second).of(41))
                 .setMaxAngVel(DegreesPerSecond.of(175))
                 .setMaxAngAccel(DegreesPerSecond.per(Second).of(175))
                 .setKV(0.0145)
                 .setKStatic(0.06422)
                 .setKA(0.001)
                 .build();
+
+// Additional configuration for dead wheels (if using), or drivetrain weights is made here too
 ```
