@@ -11,7 +11,9 @@ This wiki is designed to help you get BunyipsLib up and running, as well as givi
 
 ***
 
-For how to **setup BunyipsLib and your robot**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation)
+For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation)
+
+For how to **set up and configure your robot**, go here
 
 For some **basic OpMode examples**, go here
 
