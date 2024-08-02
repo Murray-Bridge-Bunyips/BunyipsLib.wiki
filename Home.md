@@ -9,6 +9,7 @@ If you're reading this, you're probably either
 
 This wiki is designed to help you get BunyipsLib up and running, as well as giving you documentation on some of the most vital parts of the library. You'll find examples, method documentation, robot set up and more! Regardless of your use-case, we hope BunyipsLib will meet your every need. Unless you're Mr Heath, in which case I hope this confuses you.
 
+
 ***
 
 For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation)
@@ -18,3 +19,42 @@ For how to **set up and configure your robot**, go [here](https://github.com/Mur
 For some **basic OpMode examples**, go here
 
 If you're a more **advanced Java/Kotlin programmer**, go [here](https://murray-bridge-bunyips.github.io/BunyipsLib/) to read the accompanying API documentation
+
+***
+
+## Core ethos
+Many teams resort to other libraries to build highly effective OpModes. With many robots we built among our teams, we found a lot of the code we used was very repetitive, effectively rehashing the same components and subsystems. We also noticed many solutions offered by libraries, such as RoadRunner, were designed to be one-use. Static constants that apply to one robot, requiring multiple codebases to manage various teams. Design patterns that were highly one-and-done. For most teams, this is fine, but we wanted to do better.
+
+Pre-BunyipsLib, we ended up making a folder between our robots, called `common`, which started at the roots of a catch-all exception handler. Before the modern stack trace popup, OpModes would crash into an EMERGENCY STOP state, requiring a full restart to recover from a user exception. Using these utilities helped us develop faster, removing some variables that slowed us down in the limited time we had to test the software.
+
+Eventually, functionality within these common functions evolved into an ecosystem of functions, all linking with one another. We decided to create BunyipsLib as a complete library of general capabilities and powers the general goals for what BunyipsLib is.
+
+### 1. Common ground
+BunyipsLib takes heavy inspiration from accredited libraries such as WPILib, RoadRunner, and FTCLib. The features available in these libraries are very powerful and allow teams to create advanced OpModes. We often needed to access multiple features between libraries simultaneously, with limited common ground for interop. BunyipsLib was designed to make a common ground for these library features by abstracting over the OpMode and providing all of these features as components and utility methods.
+
+### 2. "Mindstorms Level" of Ease
+RoadRunner, the command-based paradigm, and vision systems are complex topics for new programmers. We wanted to develop utilities that document and wrap around these functions to provide easy ways to build code similar to LEGO Mindstorms. In BunyipsLib, telling a robot to move forward by 40 centimeters in Autonomous is as simple as:
+```java
+makeTrajectory()
+    .forward(40, Centimeters)
+    .addTask();
+```
+whereas binding a button to do something in TeleOp can be accomplished in whichever paradigm is most comfortable to the programmer.
+```java
+// Command-based
+driver().whenPressed(Controls.X)
+    .run(drive.stopTask());
+
+// Procedural
+if (gamepad1.getDebounced(Controls.X) {
+   drive.stop();
+}
+```
+All BunyipsLib-written OpModes should be easy to read, where anyone can look at the code without comments and know exactly what the robot will do.
+
+### 3. Education & Learning
+BunyipsLib doesn't aspire to be the world's latest and greatest FTC library. Teams always prioritise whatever works for them, and BunyipsLib works for us. Our homebrewed software solutions have been designed entirely by students, and we hope that BunyipsLib can lower the learning curve associated with lower-level computer science and mathematical concepts.
+
+By designing BunyipsLib, we tackle the issue of prerequisites when using other libraries by allowing BunyipsLib to be a documentation-rich, common-ground integrated system that assists FTC programming in small modules and utilities.
+
+At the end of the day, BunyipsLib has been designed to teach various concepts and applications of programming, which may be the catalyst required to elevate teams into using advanced FTC Java, whether it be for code references and ideas or to use the library.
