@@ -17,4 +17,4 @@ For how to **set up and configure your robot**, go [here](https://github.com/Mur
 
 For some **basic OpMode examples**, go here
 
-If you're a more **advanced Java/Kotlin programmer**, go here to read the accompanying JavaDoc
+If you're a more **advanced Java/Kotlin programmer**, go [here](https://murray-bridge-bunyips.github.io/BunyipsLib/) to read the accompanying API documentation
