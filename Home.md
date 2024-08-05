@@ -1,5 +1,13 @@
 # Welcome to the BunyipsLib wiki!
+***
 
+For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation).
+
+If you're a more **advanced Java/Kotlin programmer**, go [here](https://murray-bridge-bunyips.github.io/BunyipsLib/) to read the accompanying API documentation.
+
+You can navigate this wiki with the sidebar to access examples, tutorials, and information about BunyipsLib.
+
+***
 **BunyipsLib** is an FTC (FIRST Tech Challenge) custom library created to make coding your robot quicker and more efficient, while also giving you access to more features right out of the gate. BunyipsLib has functions and classes created for vision, deadwheels, command-based programming, Autonomous, the RoadRunner library, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
 
 If you're reading this, you're probably either
@@ -9,18 +17,14 @@ If you're reading this, you're probably either
 
 This wiki is designed to help you get BunyipsLib up and running, as well as giving you documentation on some of the most vital parts of the library. You'll find examples, method documentation, robot set up and more! Regardless of your use-case, we hope BunyipsLib will meet your every need. Unless you're Mr Heath, in which case I hope this confuses you.
 
+## Prerequisites
+While BunyipsLib is designed to support you on your FTC programming journey, it is assumed that you know the syntax of Java (Kotlin is optional) and the basic operations of the FTC SDK in Blocks or Java. This includes the hardware classes such as `DcMotor`, `Servo`, the OpMode lifecycle, and the general gist of using the base SDK, as it will also be required for BunyipsLib OpModes.
+>[!TIP]
+>You can learn more about the base features of the FTC SDK with [Learn Java For FTC](https://raw.githubusercontent.com/alan412/LearnJavaForFTC/master/LearnJavaForFTC.pdf) and the [FTC documentation](https://ftc-docs.firstinspires.org/en/latest/).
 
-***
+This wiki will cover more advanced features, such as vision, odometry, Autonomous, control systems, and provide an essential guide to using our library. BunyipsLib is built around the SDK, so it's important you have a baseline idea of how OpModes work—even just in Blocks—before using our abstractions.
 
-For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation)
-
-For how to **set up and configure your robot**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration-and-Setup)
-
-For some **basic OpMode examples**, go here
-
-If you're a more **advanced Java/Kotlin programmer**, go [here](https://murray-bridge-bunyips.github.io/BunyipsLib/) to read the accompanying API documentation
-
-***
+Without this prerequisite, it will feel like learning calculus before you can count.
 
 ## Core ethos
 Many teams resort to other libraries to build highly effective OpModes. With many robots we built among our teams, we found a lot of the code we used was very repetitive, effectively rehashing the same components and subsystems. We also noticed many solutions offered by libraries, such as RoadRunner, were designed to be one-use. Static constants that apply to one robot, requiring multiple codebases to manage various teams. Design patterns that were highly one-and-done. For most teams, this is fine, but we wanted to do better.
