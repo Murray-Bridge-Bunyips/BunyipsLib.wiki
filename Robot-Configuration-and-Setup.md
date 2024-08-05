@@ -70,10 +70,12 @@ public class ExampleConfig extends RobotConfig {
         front_left = getHardware("front_left", DcMotorEx.class, (d) -> {
             // This is where you change settings based on your needs for each component
             // For example, this team needs their front left wheel to have a reversed direction
-            // These will differ based on your team's needs and your robot's build
+            // These will differ based on your team's needs and your robot's build.
             d.setDirection(DcMotorSimple.Direction.REVERSE);
         });
         front_right = getHardware("front_right", DcMotorEx.class, (d) -> {
+            // These lambda functions passing `d` will only run if the hardware was found therefore no unexpected
+            // NullPointerExceptions can be thrown here.
             d.setDirection(DcMotorSimple.Direction.REVERSE);
         });
         back_left = getHardware("back_left", DcMotorEx.class, (d) -> {
@@ -84,7 +86,8 @@ public class ExampleConfig extends RobotConfig {
         });
 
         arm = getHardware("arm", DcMotorEx.class, (d) -> {
-            // Doing this prevents the arm from moving while there is no power being supplied.
+            // You should familiarise yourself with the standard operations of the DcMotor, including ZeroPowerBehaviour.
+            // This can be found in the FTC docs.
             d.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             d.setDirection(DcMotorSimple.Direction.REVERSE);
         });
