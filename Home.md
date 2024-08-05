@@ -51,7 +51,7 @@ driver().whenPressed(Controls.X)
     .run(drive.stopTask());
 
 // Procedural
-if (gamepad1.getDebounced(Controls.X) {
+if (gamepad1.getDebounced(Controls.X)) {
    drive.stop();
 }
 ```
