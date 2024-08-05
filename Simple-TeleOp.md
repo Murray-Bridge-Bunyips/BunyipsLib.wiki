@@ -1,0 +1,74 @@
+# Creating a TeleOp
+There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp.
+
+## Basic TeleOp
+Below is a basic teleop that doesn't use command-based functions. It also assumes you aren't using RoadRunner for your drive. It is recommended to use RoadRunner, which you may read about in the RoadRunner section.
+```java
+import org.murraybridgebunyips.bunyipslib.BunyipsOpMode;
+import org.murraybridgebunyips.bunyipslib.drive.CartesianMecanumDrive;
+import org.murraybridgebunyips.bunyipslib.subsystems.DualServos;
+import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
+
+/**
+ * A basic TeleOp that doesn't use command-based functions.
+ * This is modelled after a basic robot with a Mecanum drive, arm, and two claws (appropriate season of CENTERSTAGE)
+ */
+@TeleOp
+public class BasicTeleOp extends BunyipsOpMode {
+    private final ExampleConfig config = new ExampleConfig();
+
+    // All subsystems must be instantiated during onInit(), otherwise hardware will be null and the DS will not be happy with you
+    private CartesianMecanumDrive drive;
+    private HoldableActuator arm;
+    private DualServos claws;
+
+    @Override
+    protected void onInit() {
+        // Required to be called to assign your hardware from your config. This will run onRuntime().
+        config.init();
+
+        // For this example, we use CartesianMecanumDrive, however, if you are using a RoadRunner drive (recommended), use the MecanumDrive class.
+        // CartesianMecanumDrive simply runs the Mecanum calculations for a set of four wheels, and is useful for simple implementations. Note
+        // the pose system for CartesianMecanumDrive is based off Cartesian traversal (y axis forward, see more in the RoadRunner section)
+        drive = new CartesianMecanumDrive(config.front_left, config.front_right, config.back_left, config.back_right);
+
+        // HoldableActuator is a generic motor-powered component that will hold its position with an encoder when no power is supplied.
+        arm = new HoldableActuator(config.arm);
+
+        // The open and closed arguments refer to what positions between 0 and 1 (as set on the servo programmer)
+        // should be considered as fully open and fully closed. You can change this if needed,
+        // but most use cases will just need them to be 0.0 and 1.0. You may also want to use a scaleRange() on your servos in your RobotConfig.
+        claws = new DualServos(config.left_claw, config.right_claw, 0.0, 1.0, 0.0, 1.0);
+    }
+
+    @Override
+    protected void activeLoop() {
+        // Convenience method attached to Mecanum Drivetrains to have the left stick control translation and the right stick control rotation
+        // Note BunyipsLib provides alias for gamepad properties left_stick_x->lsx left_stick_y->lsy and right_stick_x->rsx for convenience
+        drive.setSpeedUsingController(gamepad1.lsx, gamepad1.lsy, gamepad1.rsx);
+
+        arm.setPower(-gamepad2.lsy);  // Sets the arm to be controlled with the second gamepad's left stick, reversed.
+        
+        // getDebounced custom method on controllers removes the need to create your own rising-edge detection with booleans
+        // This method will do rising edge detection on a selected button, in this case gamepad2.x and gamepad2.b
+        if (gamepad2.getDebounced(Controls.X)) {
+            claws.toggle(DualServos.ServoSide.LEFT);
+        } else if (gamepad2.getDebounced(Controls.B)) {
+            claws.toggle(DualServos.ServoSide.RIGHT);
+        }
+
+        // These send stateful updates to the hardware and are required when working with subsystems yourself.
+        drive.update();
+        arm.update();
+        claws.update();
+    }
+}
+```
+
+## Command-based TeleOp
+Subsystems and tasks/commands are a paradigm of BunyipsLib graciously borrowed from FRC. You may read more about how this paradigm is used in BunyipsLib here(TODO). It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to an entire paradigm.
+
+Below is a TeleOp using these systems, assuming you are not using RoadRunner for your drive. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`.
+```java
+// TODO
+```
