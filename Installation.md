@@ -84,7 +84,7 @@ submodule that was placed in your `.gitmodules` top-level directory file.
 
 BunyipsLib is continually getting updates to ensure the latest features have been rigorously
 debugged and tested. To ensure that you *aren't* using code that I've accidentally implemented a
-30-gigabyte memory leak into, you'll need to know how to update it.
+30-gigabyte memory leak into (it has happened before), you'll need to know how to update it.
 
 Navigate to the directory of your BunyipsLib submodule, and run `git pull` on the `master`
 branch for the latest dev changes. This should bring any changes into your repository. If you wish to use a more
