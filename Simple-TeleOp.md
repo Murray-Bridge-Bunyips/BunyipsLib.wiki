@@ -1,7 +1,7 @@
 # Creating a TeleOp
 There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp.
 
-## Basic TeleOp
+## Iterative TeleOp
 Below is a basic teleop that doesn't use command-based functions. It also assumes you aren't using RoadRunner for your drive. It is recommended to use RoadRunner, which you may read about in the RoadRunner section.
 ```java
 import org.murraybridgebunyips.bunyipslib.BunyipsOpMode;
