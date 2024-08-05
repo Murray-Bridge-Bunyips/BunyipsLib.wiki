@@ -6,8 +6,6 @@ Once you've installed BunyipsLib onto your codebase, you will need to create a c
 >Don't forget to properly configure a Robot Configuration with the Driver Station. The config file for your robot here should effectively mirror the saved configuration. More info [here](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html).
 
 ```java
-/*make sure your ide generates the namespace*/
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -110,7 +108,7 @@ When using RoadRunner with your robot, your config file will need extra content 
 **You will need to tune your robot to find the correct values. You can find more info in our wiki [here](lucas put the link here when you write it) or on the RoadRunner guide [here](https://rr.brott.dev/docs/v0-5/quickstart/tuning/).**
 
 ```java
-// DONT USE THESE, THEY ARE EXAMPLES
+// Do not use these constants, they are simply an example and you will need to find your own
 driveConstants = new DriveConstants.Builder()
                 .setTicksPerRev(28)
                 .setMaxRPM(6000)
@@ -128,5 +126,5 @@ driveConstants = new DriveConstants.Builder()
                 .setKA(0.001)
                 .build();
 
-// Additional configuration for dead wheels (if using), or drivetrain weights is made here too
+// Additional configuration for dead wheels (if using), or drivetrain weights is made here too. Ensure to assign them to public fields just like your hardware.
 ```
