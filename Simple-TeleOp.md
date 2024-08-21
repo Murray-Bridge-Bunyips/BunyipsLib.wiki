@@ -68,7 +68,7 @@ public class BasicTeleOp extends BunyipsOpMode {
 ## Command-based TeleOp
 Subsystems and tasks/commands are a paradigm of BunyipsLib graciously borrowed from FRC. You may read more about how this paradigm is used in BunyipsLib here(TODO). It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to an entire paradigm.
 
-Below is a TeleOp using these systems, assuming you are not using RoadRunner for your drive. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`.
+Below is a TeleOp using these systems, assuming you are not using RoadRunner for your drive. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in their appropriate wiki section.
 ```java
 import org.murraybridgebunyips.bunyipslib.CommandBasedBunyipsOpMode;
 import org.murraybridgebunyips.bunyipslib.Controller;
@@ -82,41 +82,42 @@ import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
  */
 public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
     private final ExampleConfig config = new ExampleConfig();
+
     private CartesianMecanumDrive drive;
     private HoldableActuator arm;
     private DualServos claws;
 
     @Override
     protected void onInitialise() {
-        // For this example, we use CartesianMecanumDrive, however, if you have mecanum coefficients, imu, and drive constants
-        // configured, you should use MecanumDrive().
+        config.init();
+
+        // Similar instantiation of subsystems from the iterative approach
         drive = new CartesianMecanumDrive(config.front_left, config.front_right, config.back_left, config.back_right);
         arm = new HoldableActuator(config.arm);
-
-        // The open and closed arguments refer to what positions between 0 and 1 (as set on the servo programmer)
-        // should be considered as fully open and fully closed. You can change this if needed,
-        // but most use cases will just need them to be 0.0 and 1.0.
         claws = new DualServos(config.left_claw, config.right_claw, 0.0, 1.0, 0.0, 1.0);
-
-        gamepad1.set(Controls.AnalogGroup.STICKS, Controller.SQUARE);
     }
 
     @Override
     protected void assignCommands() {
-        // Command-Based TeleOp uses tasks. Most functions, unless they're explicitly tasks, have task and non task variants,
-        // allowing for use in both kinds of TeleOp.
+        // Command-Based OpModes uses tasks. Most functions, unless they're explicitly tasks, have task and non-task variants,
+        // allowing for use in both kinds of TeleOp. Tasks are accessed through the `tasks` field, which is available on all common subsystems.
+        // Subsystem conventions are to be explained in another section.
         operator().whenPressed(Controls.X)
                 .run(claws.tasks.toggleLeft());
         operator().whenPressed(Controls.B)
                 .run(claws.toggleTask(DualServos.ServoSide.RIGHT));
 
+        // Defines default tasks that will run on the appropriate subsystem when no other task needs to run on this subsystem
+        // These paradigms are explained further in the command-based section.
         arm.setDefaultTask(linearActuator.tasks.control(() -> -gamepad2.lsy));
         drive.setDefaultTask(new HolonomicDriveTask(gamepad1, drive, () -> false));
     }
 
+    // periodic() is similar to the activeLoop(), allowing you to integrate any other constant loop code as well without being limited
+    // by the abstraction of CommandBasedBunyipsOpMode.
     @Override
     protected void periodic() {
-        // Uses .big() for HTML formatting.
+        // Uses .big() for HTML formatting. All telemetry objects made through .add() return a HtmlItem.
         telemetry.add("Left Claw: " + (claws.isOpen(DualServos.ServoSide.LEFT) ? "Open" : "Closed")).big();
         telemetry.add("Right Claw: " + (claws.isOpen(DualServos.ServoSide.RIGHT) ? "Open" : "Closed")).big();
     }
