@@ -1,4 +1,4 @@
-# Creating a TeleOp
+# Creating a Simple TeleOp
 There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp.
 
 ## Iterative TeleOp
