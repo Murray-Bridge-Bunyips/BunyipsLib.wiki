@@ -66,7 +66,7 @@ public class BasicTeleOp extends BunyipsOpMode {
 ```
 
 ## Command-based TeleOp
-Subsystems and tasks/commands are a paradigm of BunyipsLib graciously borrowed from FRC. You may read more about how this paradigm is used in BunyipsLib here(TODO). It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to an entire paradigm.
+Subsystems and tasks/commands are a paradigm of BunyipsLib graciously borrowed from FRC. You may read more about how this paradigm is used in BunyipsLib [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Command-&-Task-system). It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to an entire paradigm.
 
 Below is a TeleOp using these systems, assuming you are not using RoadRunner for your drive. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in their appropriate wiki section.
 ```java
