@@ -108,7 +108,7 @@ public class ExampleConfig extends RobotConfig {
 
 When using RoadRunner with your robot, your config file will need extra content for it. The values below are examples from the Mulyawonks CENTRESTAGE Robot, Wheatley. Place them in your `onRuntime()` method.
 
-**You will need to tune your robot to find the correct values. You can find more info in our wiki [here](lucas put the link here when you write it) or on the RoadRunner guide [here](https://rr.brott.dev/docs/v0-5/quickstart/tuning/).**
+**You will need to tune your robot to find the correct values. You can find more info in our wiki [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) or on the RoadRunner guide [here](https://rr.brott.dev/docs/v0-5/quickstart/tuning/).**
 
 ```java
 // Do not use these constants, they are simply an example and you will need to find your own
