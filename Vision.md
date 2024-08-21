@@ -1,4 +1,5 @@
 # Camera Operation & Vision
-## Modules
+# Related modules
+# Vision processors
 ## AprilTag
 ## OpenCV
