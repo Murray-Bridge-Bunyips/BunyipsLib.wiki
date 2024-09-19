@@ -35,9 +35,7 @@ public class BasicTeleOp extends BunyipsOpMode {
         // HoldableActuator is a generic motor-powered component that will hold its position with an encoder when no power is supplied.
         arm = new HoldableActuator(config.arm);
 
-        // The open and closed arguments refer to what positions between 0 and 1 (as set on the servo programmer)
-        // should be considered as fully open and fully closed. You can change this if needed,
-        // but most use cases will just need them to be 0.0 and 1.0. You may also want to use a scaleRange() on your servos in your RobotConfig.
+        // Generic dual servo controller subsystem that takes in setpoints for open and closed (0,1 here)
         claws = new DualServos(config.left_claw, config.right_claw, 0.0, 1.0, 0.0, 1.0);
     }
 
@@ -47,6 +45,7 @@ public class BasicTeleOp extends BunyipsOpMode {
         // Note BunyipsLib provides alias for gamepad properties left_stick_x->lsx left_stick_y->lsy and right_stick_x->rsx for convenience
         drive.setSpeedUsingController(gamepad1.lsx, gamepad1.lsy, gamepad1.rsx);
 
+        // These methods are exposed as per the generic HoldableActuator subsystem 
         arm.setPower(-gamepad2.lsy);  // Sets the arm to be controlled with the second gamepad's left stick, reversed.
         
         // getDebounced custom method on controllers removes the need to create your own rising-edge detection with booleans
