@@ -1,3 +1,21 @@
+# Creating OpModes
+>[!IMPORTANT]
+>Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration-and-Setup) page to learn how to make such a file.
+
+The most vital component of a BunyipsLib OpMode is the abstract OpMode variant that is chosen. Various OpMode abstractions exist for different purposes, but all pool towards the same ideas. Instead of extending a LinearOpMode, you choose from a variant that suits your application the best. Below is a table of the three OpModes bases used in competition.
+| OpMode variant | Extends      | Purpose | Use cases |
+| -------------- | -------      | ------- | --------- |
+| BunyipsOpMode  | LinearOpMode | All-use utility-driven OpMode | Any, primarily procedural TeleOp
+| AutonomousBunyipsOpMode | BunyipsOpMode | Autonomous with a built-in task queue system | Autonomous OpModes
+| CommandBasedBunyipsOpMode | BunyipsOpMode | Integrated with the `Scheduler`, allows built-in command-based paradigms | TeleOp w/ commands
+
+There also exists some utility abstract OpModes that can be used but are not designed for competition.
+| OpMode variant | Extends      | Purpose | Use cases |
+| -------------- | -------      | ------- | --------- |
+| ColourTunerOpMode | BunyipsOpMode | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad |
+| RoadRunnerTuningOpMode | LinearOpMode | Uses a telemetry menu to select from the various RoadRunner 0.5 tuning OpModes | RoadRunner tuning from one OpMode only
+| PathRecorderOpMode | BunyipsOpMode | Records RoadRunner poses over time to make a continuous spline | Differential drive gamepad-to-spline pathing |
+
 # Creating a Simple TeleOp
 There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp.
 
