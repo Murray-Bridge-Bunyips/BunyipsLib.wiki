@@ -49,7 +49,7 @@ maven { url = 'https://jitpack.io' } // Optional if you don't want to use Photon
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.dependencies.gradle)<br><br>
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.dependencies.gradle) Note if you do not want to use PhotonFTC, you can remove the annotation from `BunyipsOpMode` and not include the Gradle implementation.<br><br>
 
 5. **Telling Gradle BunyipsLib exists**  
    First, we need tell Gradle to build BunyipsLib as well. To do this, open `settings.gradle` in
