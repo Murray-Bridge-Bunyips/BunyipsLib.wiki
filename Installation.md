@@ -15,8 +15,7 @@ tested with and will have the most compatibility. Generally, this is the latest 
    run `git submodule add https://github.com/Murray-Bridge-Bunyips/BunyipsLib`, which should clone
    and create a new BunyipsLib folder with the source code.<br><br>
 2. **Adding dependencies**  
-   BunyipsLib depends on RoadRunner, FtcDashboard, and Kotlin. These tools make development faster
-   and are legal FTC tools.  
+   BunyipsLib depends on RoadRunner, FtcDashboard, and Kotlin. Optionally, PhotonFTC is used for under-the-hood optimisations. These tools make development faster and are legal FTC tools.  
    You will first need to install *Kotlin v1.9.20*, alongside Dokka which is used for generating documentation.
    To do this, go to your copy of the FtcRobotController project, and open the top-level `build.gradle` file. Copy in the lines that are modified in the snippet below between the `buildscript` braces. Append these properties to their appropriate area.
 ```gradle
@@ -29,26 +28,28 @@ buildscript {
    }
 }
 ```
-Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/550b80ab9e325e262a0283c8d70ae6baf7b39a7f/build.gradle).
+Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.gradle).
 
 After you've done this, go to your `build.dependencies.gradle` file located in your top-level
 directory and paste the following dependencies in the `dependencies {}` block:
 
 ```gradle
-implementation 'com.acmerobotics.dashboard:dashboard:0.4.15'
 implementation 'org.apache.commons:commons-math3:3.6.1'
 implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.7'
 implementation 'com.acmerobotics.roadrunner:core:0.5.6'
+implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
+implementation 'com.github.Eeshwar-Krishnan:PhotonFTC:v3.0.2-ALPHA' // Optional if you don't want to use PhotonFTC
 ```
 
 Finally, add this to the top `repositories {}` block in the same file:
 
 ```gradle
 maven { url = 'https://maven.brott.dev/' }
+maven { url = 'https://jitpack.io' } // Optional if you don't want to use PhotonFTC
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/stable/build.dependencies.gradle)<br><br>
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.dependencies.gradle)<br><br>
 
 5. **Telling Gradle BunyipsLib exists**  
    First, we need tell Gradle to build BunyipsLib as well. To do this, open `settings.gradle` in
