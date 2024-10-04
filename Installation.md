@@ -38,7 +38,7 @@ implementation 'org.apache.commons:commons-math3:3.6.1'
 implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.7'
 implementation 'com.acmerobotics.roadrunner:core:0.5.6'
 implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
-implementation 'com.github.Eeshwar-Krishnan:PhotonFTC:v3.0.2-ALPHA' // Optional if you don't want to use PhotonFTC
+implementation 'com.github.Eeshwar-Krishnan:PhotonFTC:v3.0.3-ALPHA' // Optional if you don't want to use PhotonFTC
 ```
 
 Finally, add this to the top `repositories {}` block in the same file:
