@@ -38,18 +38,18 @@ implementation 'org.apache.commons:commons-math3:3.6.1'
 implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.7'
 implementation 'com.acmerobotics.roadrunner:core:0.5.6'
 implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
-implementation 'com.github.Eeshwar-Krishnan:PhotonFTC:v3.0.3-ALPHA' // Optional if you don't want to use PhotonFTC
+implementation 'com.github.Eeshwar-Krishnan:PhotonFTC:v3.0.3-ALPHA' // Optional if you don't want to use PhotonFTC. It is not a required dependency and is defined with your own OpModes.
 ```
 
 Finally, add this to the top `repositories {}` block in the same file:
 
 ```gradle
 maven { url = 'https://maven.brott.dev/' }
-maven { url = 'https://jitpack.io' } // Optional if you don't want to use PhotonFTC
+maven { url = 'https://jitpack.io' } // Optional if you don't want to use PhotonFTC. It is not a required dependency and is defined with your own OpModes.
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.dependencies.gradle) Note if you do not want to use PhotonFTC, you can remove the annotation from `BunyipsOpMode` and not include the Gradle implementation.<br><br>
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.dependencies.gradle) Note if you do not want to use PhotonFTC, you can remove the Gradle dependency and continue without further intervention in BunyipsLib versions <5.0.0 - ≥5.1.0.<br><br>
 
 5. **Telling Gradle BunyipsLib exists**  
    First, we need tell Gradle to build BunyipsLib as well. To do this, open `settings.gradle` in
