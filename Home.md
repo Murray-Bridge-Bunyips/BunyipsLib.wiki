@@ -1,6 +1,5 @@
 # Welcome to the BunyipsLib wiki!
-# Note! A major v6.0.0 release for BunyipsLib is being scheduled. Wiki progress has been paused and information here only reflects operations in BunyipsLib <= v5.1.1 (not including dev master branch).
-**BunyipsLib** is an FTC (FIRST Tech Challenge) custom library created to make coding your robot quicker and more efficient, while also giving you access to more features right out of the gate. BunyipsLib has functions and classes created for vision, deadwheels, command-based programming, Autonomous, the RoadRunner library, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
+**BunyipsLib** is an FTC (FIRST Tech Challenge) custom library created to make coding your robot quicker and more efficient, while also giving you access to more features right out of the gate. BunyipsLib has functions and classes created for subsystems, tasks, vision, deadwheels, command-based programming, Autonomous, RoadRunner v1.0, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
 
 If you're reading this, you're probably either
 * A new programmer in the Bunyips Robotics Club
@@ -41,8 +40,8 @@ BunyipsLib takes heavy inspiration from accredited libraries such as WPILib, Roa
 ### 2. "Mindstorms Level" of Ease
 RoadRunner, the command-based paradigm, and vision systems are complex topics for new programmers. We wanted to develop utilities that document and wrap around these functions to provide easy ways to build code similar to LEGO Mindstorms. In BunyipsLib, telling a robot to move forward by 40 centimeters in Autonomous is as simple as:
 ```java
-makeTrajectory()
-    .forward(40, Centimeters)
+drive.makeTrajectory()
+    .lineToX(40, Centimeters)
     .addTask();
 ```
 whereas binding a button to do something in TeleOp can be accomplished in whichever paradigm is most comfortable to the programmer.
