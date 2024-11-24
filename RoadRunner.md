@@ -169,6 +169,14 @@ DriveModel driveModel = new DriveModel.Builder()
 >[!NOTE]
 >If your robot is too light to do a ForwardPushTest (encoder slip), you can use a temporary computed value for `inPerTick` using the `setComputedInPerTick` method attached to the `DriveModel` builder.
 
+## LateralPushTest (mecanum with drive encoders only)
+###### Goal: determine `DriveModel` field `lateralInPerTick` empirically
+This routine is simply a version of `ForwardPushTest` that measures leftward motion instead of forward motion. Set the robot up as before, slowly push it left, and set `lateralInPerTick` to the distance divided by ticks. The value you get should be positive.
+
+You can use the same utility methods from previously for setting custom unit per ticks, but do note a raw decimal `lateralInPerTick` value for these parameters is required for tuning later.
+
+The measured value includes the inevitable strafing slip (previous versions compensated for this explicitly with lateralMultiplier), so you should expect it to be smaller than laterInPerTick by a modest amount.
+
 >[!TIP]
 >FtcDashboard is now going to be used hereon in the tuning process. Reviewing the IO section for FtcDashboard is strongly recommended if not done already.
 
