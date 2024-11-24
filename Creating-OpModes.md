@@ -1,4 +1,3 @@
-# Creating OpModes
 >[!IMPORTANT]
 >Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration-and-Setup) page to learn how to make such a file.
 
