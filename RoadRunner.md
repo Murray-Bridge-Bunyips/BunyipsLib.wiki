@@ -149,6 +149,29 @@ Reverse any motors running in the wrong direction with `setDirection(...)`, and 
 Run DeadWheelDirectionDebugger and manually spin the dead-wheels on your robot, either by hand or by pushing the robot. As the robot moves left, parallel deadwheel tick readings should remain relatively stationary, and the perpendicular readings should *increase*.
 As the robot moves forward, parallel deadwheel tick readings should *increase*, while the perpendicular readings should remain relatively stationary.
 
+## ForwardPushTest (all)
+###### Goal: determine `DriveModel` field `inPerTick` empirically
+Place the robot on the tiles with plenty of room in front. Square the robot up with the grid and make note of its starting position. Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tiles. Record the “ticks traveled” from telemetry before stopping the op mode. Without moving the robot, record also the forward distance traveled on the tiles in inches. Set the inPerTick variable in your drive class to the real distance *in inches* traveled divided by the ticks traveled.
+
+Make sure the wheels don’t slip! The motors should spin freely.
+
+A DriveModel builder is used to set the `inPerTick` field.
+```java
+DriveModel driveModel = new DriveModel.Builder()
+    // ...
+    .setInPerTick(distIn / ticksTravelled)
+    // Alternative methods of setting inPerTick (not recommended, as a raw decimal inPerTick value is required for later tuning):
+    .setDistPerTick(Inches.of(distIn), ticksTravelled)
+    .setComputedInPerTick(tpr, gearRatio, wheelDiameter)
+    .build();
+```
+
+>[!NOTE]
+>If your robot is too light to do a ForwardPushTest (encoder slip), you can use a temporary computed value for `inPerTick` using the `setComputedInPerTick` method attached to the `DriveModel` builder.
+
+>[!TIP]
+>FtcDashboard is now going to be used hereon in the tuning process. Reviewing the IO section for FtcDashboard is strongly recommended if not done already.
+
 # Path Follower Mode (Mecanum)
 # Task Builder
 # Tips and Troubleshooting
