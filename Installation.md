@@ -96,4 +96,4 @@ are more
 stable and are less likely to have runtime errors or bugs, with changes fully documented.
 
 # What's next?
-Once you've installed BunyipsLib, start looking at the various [paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) related to using BunyipsLib, as well as how to [configure your robot](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration-and-Setup).
+Once you've installed BunyipsLib, start looking at the various [paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) related to using BunyipsLib, as well as how to [configure your robot](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration).
