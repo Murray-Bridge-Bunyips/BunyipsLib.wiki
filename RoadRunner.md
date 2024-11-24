@@ -244,12 +244,68 @@ If all is configured correctly, the logger OpMode will move the robot to the lef
 
 When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. The slope reported is `lateralInPerTick`.
 
+```java
+DriveModel driveModel = new DriveModel.Builder()
+    // ...
+    .setLateralInPerTick(lateralInPerTick)
+    .build();
+```
+
 >[!IMPORTANT]
 >A multiplicative factor alone unfortunately doesn’t adequately capture the strafing behavior of most robots. It’s common to see a plot with a plateau in the beginning:<div align="center"><img src="https://github.com/user-attachments/assets/a0c80375-9a0e-47c1-93dd-89a112cb6d76" width="50%" /></div>
 There’s nothing much to be done about the poor fit during tuning. Future versions of Road Runner may change the strafing model to get a better fit (progress will be tracked on [this issue](https://github.com/acmerobotics/road-runner-ftc/issues/4)).
 
+## AngularRampLogger (all)
+This routine is very similar to the last except that it rotates in place instead of moving forward. Run it in the same fashion you would run a `ForwardRampLogger` or `LateralRampLogger`, with the added benefit the robot should not crash since it will rotate instead.
 
-# Path Follower Mode (Mecanum)
+The longer the logger is run, the more accurate data will be collected. After running the logger, follow the below specific instructions based on your localization method:
+
+### Drive Encoders
+###### Goal: determine `DriveModel` field `trackWidthTicks` and `MotionProfile` fields `kS` and `kV` empirically
+
+Go to http://192.168.43.1:8080/tuning/drive-encoder-angular-ramp.html and click the “Latest” button. Use the instructions from the `ForwardRampLogger` analysis to get `kS`, `kV` from the the “Ramp Regression” plot. Then use the same outlier-exclusion technique on the “Track Width Regression” and set `trackWidthTicks` to the “track width” value when you’re finished.
+
+```java
+DriveModel driveModel = new DriveModel.Builder()
+    // ...
+    .setTrackWidthTicks(trackWidthTicks)
+    .build();
+```
+
+### Dead Wheels
+###### Goal: determine `DriveModel` field `trackWidthTicks` and odometry wheel locations (`perpXTicks`, etc.) empirically
+
+Go to http://192.168.43.1:8080/tuning/dead-wheel-angular-ramp.html and click the “Latest” button. Copy the kS and kV values from ForwardRampLogger into the appropriate boxes and click the “update” button. Use the instructions from the `ForwardRampLogger` analysis to fill in `trackWidthTicks` in `DriveModel` and the wheel position in your localizer `Params` object.
+
+**There should be multiple plots. Scroll down to make sure you don’t miss any.**
+
+```java
+DriveModel driveModel = new DriveModel.Builder()
+    // ...
+    .setTrackWidthTicks(trackWidthTicks)
+    .build();
+
+// For three-wheel
+ThreeWheelLocalizer.Params localiserParams = new ThreeWheelLocalizer.Params.Builder()
+        .setPar0YTicks(par0Ticks)
+        .setPar1YTicks(par1Ticks)
+        .setPerpXTicks(perpXTicks)
+        .build();
+
+// For two-wheel
+TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder()
+        .setParYTicks(parYTicks)
+        .setPerpXTicks(perpXTicks)
+        .build()
+```
+
+>[!IMPORTANT]
+>To get an accurate `trackWidthTicks` value, you need accurate values for `kS` and `kV`. 
+
+
+# Mecanum options
+## Path follower mode
+## Error thresholds
 # Task Builder
 # Tips and Troubleshooting
 
