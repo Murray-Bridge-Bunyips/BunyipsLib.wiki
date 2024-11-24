@@ -66,6 +66,9 @@ drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, 
         .withLocalizer(new ThreeWheelLocalizer(driveModel, localiserParams, hw.dwleft, hw.dwright, hw.dwx))
         .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
 ```
+
+## LazyImu
+
 # Tuning
 Tuning is the most significant step when using RoadRunner. Tuning allows the correct coefficients to be selected for feedforward, feedback, and localization controls. As of RoadRunner v1.0.0, the tuning process has been simplified down to several regressions, eliminating the need for the overly complex tuning process of older versions. The official docs for tuning is located at https://rr.brott.dev/docs/v1-0/tuning/.
 
@@ -99,6 +102,12 @@ public class RoadRunnerTuning extends RoadRunnerTuningOpMode {
 
 >[!CAUTION]
 >If you're using a RobotConfig (like the example above), you must pass `this` as a parameter to `init()`, as the config is not being run from the context of a BunyipsOpMode. A helpful exception will be thrown if you forget this parameter.
+
+When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tuning OpMode. Use Gamepad 1 to select an OpMode using d-pad up, d-pad down, and A to select. This choice is remembered by a static variable and auto-selected when play is pressed, so if you hover over an OpMode, it will execute when the play button is pressed.
+
+RoadRunner tuning can now begin. If applicable to your robot, follow the instructions listed under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients.
+
+## 
 # Path Follower Mode (Mecanum)
 # Task Builder
 # Tips and Troubleshooting
