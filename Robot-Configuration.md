@@ -276,10 +276,13 @@ public class Robot extends RobotConfig {
 > If you improperly configure a device, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
 
 ## Significance of RobotConfig
-Many elements of BunyipsLib are related to the configuration of subsystems and various coefficients. These definitions should be kept in the RobotConfig, and various elements of the Wiki will reference a RobotConfig when referring to configuration aspects.
+Many elements of BunyipsLib are related to the configuration of subsystems and various coefficients. These definitions - if relevant - should be kept in the RobotConfig, and various elements of the Wiki will reference a RobotConfig when referring to configuration aspects.
 
 These include:
 * PID/system controllers
 * RoadRunner coefficients
 * Subsystem configuration
 * Always-init actions
+
+## What now?
+If your robot is now configured, [creating an OpMode](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) is the next step.
