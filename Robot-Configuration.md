@@ -1,10 +1,19 @@
-# Robot Configuration and Setup
+# The RobotConfig Class
 
-Once you've installed BunyipsLib onto your codebase, you will need to create a config file for your robot. This file serves as a way for your code to find all your physical components, like motors, servos, cameras, etc. Below is an example of a basic config file.
+Once you've installed BunyipsLib onto your codebase and familiarised yourself with the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms), you will need to create what effectively is a configuration file for your robot. This file serves as a way for your code to find all your physical components, like motors, servos, cameras, etc. Your configuration class will be referenced throughout all of your OpModes, and should initialise, configure, and set up any robot hardware functions you wish to use.
+
+This paradigm is known as _RobotHardware_ in FTC.
 
 >[!IMPORTANT]
 >Don't forget to properly configure a Robot Configuration with the Driver Station. The config file for your robot here should effectively mirror the saved configuration. More info [here](https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html).
 
+Sample RobotConfig classes are provided below. It is used by creating a file that extends `RobotConfig`.
+
+Various strategies of RobotConfig exist, including hardware-only (public fields declaring hardware only), hardware + subsystem (public fields declaring hardware as an inner class and access to subsystems), and subsystem-only (only exposing encapsulated subsystems). These levels of encapsulation determine how much code and surface area on your config class should be exposed for use in your OpModes. In modern BunyipsLib, the hardware + subsystem approach is recommended.
+## Hardware + subsystem declaration (recommended)
+Public field exposure of an inner `Hardware` class, with top-level fields exposing various subsystems.
+## Hardware-only declaration
+Only hardware is exposed as public fields - subsystems are created at the OpMode level.
 ```java
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -15,11 +24,13 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.murraybridgebunyips.bunyipslib.RobotConfig;
 
 /**
- * An example config, with recommended documentation practices.
+ * An example config, using a legacy hardware-only declaration.
  *
  * @author Your Name Here, YYYY
  */
 public class ExampleConfig extends RobotConfig {
+    // It is highly recommended to write down the ports of the hardware as Javadoc comments, as
+    // they can sometimes be deleted from the robot either accidentally or mismanaged by someone.
     /**
      * USB: Webcam "webcam"
      */
@@ -27,8 +38,6 @@ public class ExampleConfig extends RobotConfig {
 
     /**
      * Control 0: front_left
-     * This is the port it's plugged into and the name of the motor it's saved under in the driver hub.
-     * The variable name and the name saved in the driver hub can be different.
      */
     public DcMotorEx front_left;
 
@@ -99,35 +108,9 @@ public class ExampleConfig extends RobotConfig {
     }
 }
 ```
+## Subsystem-only declaration
+Raw hardware objects are kept private and are only exposed through subsystems.
+```java
+```
 > [!WARNING]
 > If you improperly configure a device, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
-
-## Adding configuration for RoadRunner
-> [!NOTE]
-> This section is only required if you plan to use RoadRunner drive functionality such as a localizer or odometry. It is highly recommended you tune and set up RoadRunner.
-
-When using RoadRunner with your robot, your config file will need extra content for it. The values below are examples from the Mulyawonks CENTRESTAGE Robot, Wheatley. Place them in your `onRuntime()` method.
-
-**You will need to tune your robot to find the correct values. You can find more info in our wiki [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) or on the RoadRunner guide [here](https://rr.brott.dev/docs/v0-5/quickstart/tuning/).**
-
-```java
-// Do not use these constants, they are simply an example and you will need to find your own
-driveConstants = new DriveConstants.Builder()
-                .setTicksPerRev(28)
-                .setMaxRPM(6000)
-                .setRunUsingEncoder(false)
-                .setWheelRadius(Millimeters.of(75).divide(2))
-                .setGearRatio(1.0 / 13.1)
-                .setTrackWidth(Inches.of(20.5))
-                // ((MAX_RPM / 60) * GEAR_RATIO * WHEEL_RADIUS * 2 * Math.PI) * 0.85
-                .setMaxVel(InchesPerSecond.of(41))
-                .setMaxAccel(InchesPerSecond.per(Second).of(41))
-                .setMaxAngVel(DegreesPerSecond.of(175))
-                .setMaxAngAccel(DegreesPerSecond.per(Second).of(175))
-                .setKV(0.0145)
-                .setKStatic(0.06422)
-                .setKA(0.001)
-                .build();
-
-// Additional configuration for dead wheels (if using), or drivetrain weights is made here too. Ensure to assign them to public fields just like your hardware.
-```
