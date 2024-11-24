@@ -171,6 +171,9 @@ Several other utility methods exist on the `Task` class to compose the task to i
 # Geometry
 Several utility classes offered from the RoadRunner library are used in various places to represent geometry on the robot. These classes are also used within BunyipsLib to centralise functionality and to only rely on one source of reference frame. Elementary knowledge of vectors is the only prerequisite.
 
+>[!TIP]
+>The `Geometry` util class has assistance methods for managing geometry objects.
+
 ## Reference frame
 The reference frame of the robot is based on the Robot Coordinate System, which is mapped as +X being forward, +Y being left, and +θ being anticlockwise. This reference frame is derived from being situated facing forward on the Unit Circle, and is used in all implementations of vector and pose operations across BunyipsLib. A figure is shown below mapping this relationship from a birds-eye view of a robot.
 
@@ -218,7 +221,7 @@ Rotation2d thirtyDegrees = Rotation2d.exp(Math.PI / 6);
 Rotation2d multiplied = oneEightyDegrees.times(thirtyDegrees);
 double rad = multiplied.toDouble(); // equal to 7π/6
 ```
-Representing rotation as a vector is essential in calculating rotation matrices, one of the most common use cases being Field-Centric navigation. This is done by rotating the vector of the robot by the current heading of the robot, which will rotate the control vector to align with the field. A simple example of using Rotation2d on a vector is shown below:
+Representing rotation as a vector is essential in calculating rotation matrices, one of the most common use cases being Field-Centric navigation. This is done by rotating the target vector by the inverted current heading of the robot, which will rotate the control vector to align with the field. A simple example of using Rotation2d on a vector is shown below:
 ```java
 Vector2d vec = new Vector2d(10, 0);
 Vector2d rotated = Rotation2d.exp(Math.PI / 2).times(vec);
@@ -228,6 +231,9 @@ Vector2d rotated = Rotation2d.exp(Math.PI / 2).times(vec);
 >Tasks like the HolonomicDriveTask handle Field-Centric rotation math for you, this is an example to show the uses of Rotation2d.
 
 ## Variants
+Variants such as the `PoseVelocity2d` and `Dual` mode geometry objects appear as per RoadRunner.
+### PoseVelocity2d
+The most common variant is the PoseVelocity2d, which is used to control drivebases. A PoseVelocity2d is the velocity variant of the Pose2d. You can construct one with the utility method `Geometry.vel(x, y, theta)`, or by calling `new` on the object and passing in a linear velocity and angular velocity (in units inches/sec, and rads/sec).
 
 # Done with theory?
 Have a look at the [robot configuration](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration), then have a look at [composing OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) and using some of the built-in [subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) to control hardware.
