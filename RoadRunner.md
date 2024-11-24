@@ -158,12 +158,12 @@ Make sure the wheels don’t slip! The motors should spin freely.
 A DriveModel builder is used to set the `inPerTick` field.
 ```java
 DriveModel driveModel = new DriveModel.Builder()
-    // ...
-    .setInPerTick(distIn / ticksTravelled)
-    // Alternative methods of setting inPerTick (not recommended, as a raw decimal inPerTick value is required for later tuning):
-    // .setDistPerTick(Inches.of(distIn), ticksTravelled)
-    // .setComputedInPerTick(tpr, gearRatio, wheelDiameter)
-    .build();
+        // ...
+        .setInPerTick(distIn / ticksTravelled)
+        // Alternative methods of setting inPerTick (not recommended, as a raw decimal inPerTick value is required for later tuning):
+        // .setDistPerTick(Inches.of(distIn), ticksTravelled)
+        // .setComputedInPerTick(tpr, gearRatio, wheelDiameter)
+        .build();
 ```
 
 >[!NOTE]
@@ -185,6 +185,57 @@ The measured value includes the inevitable strafing slip (previous versions comp
 
 >[!TIP]
 >FtcDashboard is now going to be used hereon in the tuning process. Reviewing the IO section for FtcDashboard is strongly recommended if not done already.
+
+## ForwardRampLogger (dead wheels only)
+###### Goal: determine `MotionProfile` fields `kS` and `kV` empirically
+This routine slowly increases the forward power given to the robot and measures the forward velocity over time to calculate the static and velocity feedforward parameters (kS and kV, respectively). By default, the power will increase by 0.1 each second until it reaches 0.9.
+
+Place your robot on the tiles with as much distance in front of it as possible. **Start the OpMode and press stop immediately when the robot nears the edge of the tile.** Don’t expect anything to be displayed in telemetry. All data collected is saved to a file for further analysis.
+
+>[!WARNING]
+>This OpMode does not terminate on its own, so be sure to press STOP when there is no more room! The longer the logger runs for, the more accurate the regression will be.
+
+Once you finish, connect your computer to the RC wireless network using [these instructions](http://ftc-docs.firstinspires.org/programming_resources/shared/program_and_manage_network/Connecting-a-Laptop-to-the-Program-%26-Manage-Network.html).
+- If you have a Control Hub, navigate to http://192.168.43.1:8080/tuning/forward-ramp.html.
+- If you have a RC phone, navigate to http://192.168.49.1:8080/tuning/forward-ramp.html.
+
+Control Hub URLs will be used in further links for brevity.
+
+You should see a page that looks like this:
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/13ca30a2-23e1-4f5f-9d43-12f741613591" width="50%" />
+</div>
+<br>
+
+Click the “Latest” button, and you should see a graph appear:
+
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/324a3058-8426-4a03-8697-16cfad4ee895" width="50%" />
+</div>
+<br>
+
+The gray points are the measurements made by the tuner, and the red line is the line of best fit. Its from this line that the feedforward parameters will be extracted. In fact, you can see preliminary values for kS and kV already displayed above. But those estimates are limited by the presence of outliers. You can see that the red line doesn’t quite fit the trend. Let’s help the algorithm out by manually filtering out outlier points.
+
+First, click and drag to select a rectangular region of the plot:
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/77563933-8ca7-415e-86e1-00ed915ba1c6" width="50%" />
+</div>
+<br>
+
+Then to remove those points, press the “e” key or the “exclude” button above. The selection box will disappear, and the points will turn a lighter gray. After repeating this process as many times as necessary, you should end up with a plot like this:
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/b12e0292-6043-48f3-b402-8756cdac8ce6" width="50%" />
+</div>
+<br>
+If you mess up and accidentally exclude non-outlier points, select them and press “i” or click the include button to bring them back into the calculation.
+
+Set these `kS` and `kV` values as copied from the webpage to your `MotionProfile`:
+```java
+MotionProfile motionProfile = new MotionProfile.Builder()
+        .setKv(...)
+        .setKs(...)
+        .build();
+```
 
 # Path Follower Mode (Mecanum)
 # Task Builder
