@@ -32,11 +32,20 @@ Ensure to review the Geometry section of the [Paradigms](https://github.com/Murr
 
 ## RoadRunner Drives
 ### MecanumDrive
+#### MecanumGains
 ### TankDrive
+#### TankGains
 ## Localizers
 ### 
 ## Accumulators
-### 
+### Accumulator (default)
+Accumulates pose based on updates by the Localizer and performs no other changes.
+### AprilTagRelocalizingAccumulator
+Uses a configured `AprilTag` processor to relocalize the robot pose, internally uses Kalman filters to smoothen out and fuse readings.
+### BoundedAccumulator
+A standard accumulator with restrictions/clamps on where the robot pose is able to be positioned, such as restricting the pose to the field to allow for relocalization by running into a wall.
+### PeriodicIMUAccumulator
+Periodically polls the IMU every time period you define to set the current pose of the robot to the IMU heading. Useful for relocalizing three-wheel odometry.
 # Tuning
 # Tips and Troubleshooting
 
