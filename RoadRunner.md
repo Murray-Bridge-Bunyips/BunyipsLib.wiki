@@ -302,8 +302,9 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 >[!IMPORTANT]
 >To get an accurate `trackWidthTicks` value, you need accurate values for `kS` and `kV`. 
 
+## TODO: man fft
 
-# Mecanum options
+# Extra Mecanum Options
 ## Path follower mode
 ## Error thresholds
 # Task Builder
