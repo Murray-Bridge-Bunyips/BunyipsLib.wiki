@@ -1,5 +1,5 @@
 >[!IMPORTANT]
->Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration) page to learn how to make such a file.
+>Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration) page to learn how to make such a file. You will also want to be familiar with the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) and [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) used in these examples.
 
 The most vital component of a BunyipsLib OpMode is the abstract OpMode variant that is chosen. Various OpMode abstractions exist for different purposes, but all pool towards the same ideas. Instead of extending a LinearOpMode, you choose from a variant that suits your application the best. Below is a table of the three OpModes bases used in competition.
 | OpMode variant | Extends      | Purpose | Use cases |
@@ -15,15 +15,13 @@ There also exists some utility abstract OpModes that can be used but are not des
 | RoadRunnerTuningOpMode | LinearOpMode | Uses a telemetry menu to select from the various RoadRunner 0.5 tuning OpModes | RoadRunner tuning from one OpMode only
 
 # Creating a simple TeleOp
-To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
+To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example *hardware-only* robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
+
+>[!NOTE]
+>These examples use a RobotConfig that uses the hardware-only approach. By using a subsystem approach, you don't have to declare any subsystems at the OpMode level, and you simply have to call `robot.subsystem` to access these subsystems after the config has been initialised. A hardware-only approach is used here to highlight subsystem interaction.
 
 ## Iterative TeleOp
 ```java
-import org.murraybridgebunyips.bunyipslib.BunyipsOpMode;
-import org.murraybridgebunyips.bunyipslib.drive.CartesianMecanumDrive;
-import org.murraybridgebunyips.bunyipslib.subsystems.DualServos;
-import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
-
 /**
  * A basic TeleOp that doesn't use command-based functions.
  * This is modelled after the basic robot from the robot configuration page.
@@ -32,7 +30,7 @@ import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
 public class BasicTeleOp extends BunyipsOpMode {
     private final ExampleConfig config = new ExampleConfig();
 
-    // All subsystems must be instantiated during onInit(), otherwise hardware will be null and the DS will not be happy with you
+    // All (manual) subsystems must be instantiated during onInit(), otherwise the HardwareMap will be null and the robot will not be happy with you as hardware references are not loaded yet
     private CartesianMecanumDrive drive;
     private HoldableActuator arm;
     private DualServos claws;
@@ -42,9 +40,10 @@ public class BasicTeleOp extends BunyipsOpMode {
         // Required to be called to assign your hardware from your config. This will run onRuntime().
         config.init();
 
-        // For this example, we use CartesianMecanumDrive, however, if you are using a RoadRunner drive (recommended), use the MecanumDrive class.
-        // CartesianMecanumDrive simply runs the Mecanum calculations for a set of four wheels, and is useful for simple implementations. Note
-        // the pose system for CartesianMecanumDrive is based off Cartesian traversal (y axis forward, see more in the RoadRunner section)
+        // For this example, we are continuing to use the SimpleMecanumDrive. More information about which drive subsystem to use in conjunction with using RoadRunner and BunyipsLib is in the Subsystems/RoadRunner sections of this wiki.
+        // SimpleMecanumDrive simply runs the Mecanum calculations for a set of four wheels, and is useful for simple implementations.
+        // Review the paradigm for robot poses/vectors in the Paradigms section, as all drive subsystems will use this
+// todo
         drive = new CartesianMecanumDrive(config.front_left, config.front_right, config.back_left, config.back_right);
 
         // HoldableActuator is a generic motor-powered component that will hold its position with an encoder when no power is supplied.
