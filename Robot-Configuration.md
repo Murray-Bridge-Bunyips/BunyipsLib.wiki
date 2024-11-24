@@ -12,6 +12,115 @@ Sample RobotConfig classes are provided below. It is used by creating a file tha
 Various strategies of RobotConfig exist, including hardware-only (public fields declaring hardware only), hardware + subsystem (public fields declaring hardware as an inner class and access to subsystems), and subsystem-only (only exposing encapsulated subsystems). These levels of encapsulation determine how much code and surface area on your config class should be exposed for use in your OpModes. In modern BunyipsLib, the hardware + subsystem approach is recommended.
 ## Hardware + subsystem declaration (recommended)
 Public field exposure of an inner `Hardware` class, with top-level fields exposing various subsystems.
+```java
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.RobotConfig;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware.Motor;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.DualServos;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.HoldableActuator;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive.SimpleMecanumDrive;
+
+/**
+ * An example config, using a subsystem and hardware declaration.
+ *
+ * @author Your Name Here, YYYY
+ */
+public class Robot extends RobotConfig {
+    /**
+     * Hardware instances.
+     */
+    public final Hardware hw = new Hardware();
+
+    /**
+     * Mecanum Drive
+     */
+    public SimpleMecanumDrive drive;
+    /**
+     * Vertical lift
+     */
+    public HoldableActuator lift;
+    /**
+     * Claw servos
+     */
+    public DualServos claws;
+
+    @Override
+    protected void onRuntime() {
+        // Standard hardware configurations (example)
+        hw.fl = getHardware("fl", DcMotorEx.class, (d) -> {
+            d.setDirection(DcMotorSimple.Direction.REVERSE);
+            d.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        });
+        hw.bl = getHardware("bl", DcMotorEx.class, (d) -> {
+            d.setDirection(DcMotorSimple.Direction.REVERSE);
+            d.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        });
+        hw.fr = getHardware("fr", DcMotorEx.class, (d) -> {
+            d.setDirection(DcMotorSimple.Direction.FORWARD);
+            d.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        });
+        hw.br = getHardware("br", DcMotorEx.class, (d) -> {
+            d.setDirection(DcMotorSimple.Direction.FORWARD);
+            d.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        });
+        hw.verticalLift = getHardware("va", Motor.class, (d) -> d.setDirection(DcMotorSimple.Direction.REVERSE));
+        hw.leftClaw = getHardware("lc", Servo.class, (d) -> {
+            d.setDirection(Servo.Direction.REVERSE);
+            d.scaleRange(0.5, 1.0);
+        });
+        hw.rightClaw = getHardware("rc", Servo.class, (d) -> d.scaleRange(0.0, 0.5));
+
+        // Now assign public subsystems based on the hardware which can also be accessed through the hw object
+        drive = new SimpleMecanumDrive(hw.fl, hw.bl, hw.br, hw.fr);
+        lift = new HoldableActuator(hw.verticalLift);
+        claws = new DualServos(hw.leftClaw, hw.rightClaw);
+    }
+
+    /**
+     * Definition of all hardware on the robot.
+     */
+    public static class Hardware {
+        /**
+         * Control 0: fr
+         */
+        public DcMotorEx fr;
+
+        /**
+         * Control 1: fl
+         */
+        public DcMotorEx fl;
+
+        /**
+         * Control 2: bl
+         */
+        public DcMotorEx bl;
+
+        /**
+         * Control 3: br
+         */
+        public DcMotorEx br;
+
+        /**
+         * Expansion 1: va
+         */
+        public Motor verticalLift;
+
+        /**
+         * Control Servo 2: lc
+         */
+        public Servo leftClaw;
+
+        /**
+         * Control Servo 1: rc
+         */
+        public Servo rightClaw;
+    }
+}
+```
 ## Hardware-only declaration
 Only hardware is exposed as public fields - subsystems are created at the OpMode level.
 ```java
@@ -111,6 +220,53 @@ public class ExampleConfig extends RobotConfig {
 ## Subsystem-only declaration
 Raw hardware objects are kept private and are only exposed through subsystems.
 ```java
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.RobotConfig;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.DualServos;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.HoldableActuator;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive.SimpleMecanumDrive;
+
+/**
+ * An example config, using a subsystem-only declaration.
+ *
+ * @author Your Name Here, YYYY
+ */
+public class Robot extends RobotConfig {
+    /**
+     * Mecanum Drive
+     */
+    public SimpleMecanumDrive drive;
+    /**
+     * Vertical lift
+     */
+    public HoldableActuator lift;
+    /**
+     * Claw servos
+     */
+    public DualServos claws;
+
+    @Override
+    protected void onRuntime() {
+        // We store references to hardware at a local scope and then pass them to the subsystems
+        // You can use the same techniques from the previous sections to configure directions, etc with null safety
+        // using the getHardware util.
+        DcMotor frontLeft = getHardware("frontLeft", DcMotor.class);
+        DcMotor backLeft = getHardware("backLeft", DcMotor.class);
+        DcMotor backRight = getHardware("backRight", DcMotor.class);
+        DcMotor frontRight = getHardware("frontRight", DcMotor.class);
+
+        DcMotor liftMotor = getHardware("lift", DcMotor.class);
+
+        Servo left = getHardware("left", Servo.class);
+        Servo right = getHardware("right", Servo.class);
+
+        drive = new SimpleMecanumDrive(frontLeft, frontRight, backLeft, backRight);
+        lift = new HoldableActuator(liftMotor);
+        claws = new DualServos(left, right);
+    }
+}
 ```
 > [!WARNING]
 > If you improperly configure a device, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
