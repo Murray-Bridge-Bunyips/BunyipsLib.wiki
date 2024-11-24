@@ -67,7 +67,8 @@ drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, 
         .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
 ```
 
-## LazyImu
+## Defining LazyImu
+## Defining Dead Wheels
 
 # Tuning
 Tuning is the most significant step when using RoadRunner. Tuning allows the correct coefficients to be selected for feedforward, feedback, and localization controls. As of RoadRunner v1.0.0, the tuning process has been simplified down to several regressions, eliminating the need for the overly complex tuning process of older versions. The official docs for tuning is located at https://rr.brott.dev/docs/v1-0/tuning/.
@@ -105,9 +106,49 @@ public class RoadRunnerTuning extends RoadRunnerTuningOpMode {
 
 When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tuning OpMode. Use Gamepad 1 to select an OpMode using d-pad up, d-pad down, and A to select. This choice is remembered by a static variable and auto-selected when play is pressed, so if you hover over an OpMode, it will execute when the play button is pressed.
 
-RoadRunner tuning can now begin. If applicable to your robot, follow the instructions listed under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients.
+RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients.
 
-## 
+## HardwareTester (optional)
+###### Goal: Hardware sanity check
+Use the BunyipsLib-integrated Hardware Tester OpMode to ensure motors and dead-wheels are configured and counting correctly.
+If you would like to reverse an encoder, it can be done on the internal encoder object (if using `RawEncoder`), or on the `Encoder` object
+by `Motor`. You can also reverse the entire motor with `setDirection()`.
+>[!NOTE]
+>The direction of each Encoder is independent of the DcMotorEx it’s created with. Changing the direction of an Encoder has no effect on the direction of its associated DcMotorEx (and vice versa). 
+
+## MecanumDirectionDebugger (mecanum only)
+###### Goal: Ensure Mecanum wheels are configured correctly
+This test is the RoadRunner-equivalent of performing a HardwareTester test. This will ensure your wheel directions are correct.
+The OpMode uses the following button mappings:
+```
+/**
+ * Xbox/PS4 Button - Motor
+ *   X / ▢         - Front Left
+ *   Y / Δ         - Front Right
+ *   B / O         - Rear  Right
+ *   A / X         - Rear  Left
+ *                                    The buttons are mapped to match the wheels spatially if you
+ *                                    were to rotate the gamepad 45deg°. x/square is the front left
+ *                    ________        and each button corresponds to the wheel as you go clockwise
+ *                   / ______ \
+ *     ------------.-'   _  '-..+              Front of Bot
+ *              /   _  ( Y )  _  \                  ^
+ *             |  ( X )  _  ( B ) |     Front Left   \    Front Right
+ *        ___  '.      ( A )     /|       Wheel       \      Wheel
+ *      .'    '.    '-._____.-'  .'       (x/▢)        \     (Y/Δ)
+ *     |       |                 |                      \
+ *      '.___.' '.               |          Rear Left    \   Rear Right
+ *               '.             /             Wheel       \    Wheel
+ *                \.          .'              (A/X)        \   (B/O)
+ *                  \________/
+ */
+```
+Reverse any motors running in the wrong direction with `setDirection(...)`, and do the same for corresponding drive encoders as well.
+
+## DeadWheelDirectionDebugger (dead wheels only)
+Run DeadWheelDirectionDebugger and manually spin the dead-wheels on your robot, either by hand or by pushing the robot. As the robot moves left, parallel deadwheel tick readings should remain relatively stationary, and the perpendicular readings should *increase*.
+As the robot moves forward, parallel deadwheel tick readings should *increase*, while the perpendicular readings should remain relatively stationary.
+
 # Path Follower Mode (Mecanum)
 # Task Builder
 # Tips and Troubleshooting
