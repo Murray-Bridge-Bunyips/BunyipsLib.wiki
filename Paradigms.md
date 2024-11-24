@@ -29,7 +29,7 @@ Subsystems can be associated with “default tasks” that will be automatically
 This is useful for continuous “background” actions such as controlling the robot drive, or keeping an arm held at a setpoint. Similar functionality can be achieved in the subsystem’s `periodic()` method, which is run once per run of the subsystem's `update()` method; programmers should try to be consistent within their codebase about which functionality is achieved through either of these methods. Subsystems are represented in BunyipsLib by the BunyipsSubsystem interface.
 
 >[!NOTE]
->Various subsystems are built into BunyipsLib! Review the [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) article before beginning the process of determining which subsystems you wish to create or use.
+>Various subsystems are built into BunyipsLib - some of which you may have seen before in the robot configuration page! Review the [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) article before beginning the process of determining which subsystems you wish to create or use.
 
 A custom subsystem can be created by extending `BunyipsSubsystem`:
 ```java
