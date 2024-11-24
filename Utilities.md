@@ -3,6 +3,7 @@
 ## Catch-all exception handler
 ## Logcat
 ## Unit system
+## Text manipulation
 
 # Available developer utilities
 ## Control systems
