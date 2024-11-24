@@ -6,6 +6,7 @@ The general structure of a `BunyipsOpMode` contains init and active loop section
 ```java
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.BunyipsOpMode;
 
+@TeleOp(name = "My TeleOp!")
 public class MyOpMode extends BunyipsOpMode {
     @Override
     protected void onInit() {
