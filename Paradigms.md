@@ -17,9 +17,67 @@ public class MyOpMode extends BunyipsOpMode {
     }
 }
 ```
-For Autonomous, a separate extension is used called `AutonomousBunyipsOpMode`, which extends `BunyipsOpMode` but instead implemements a queue for the Task system, as detailed below.
+For Autonomous, a separate extension is used called `AutonomousBunyipsOpMode`, which extends `BunyipsOpMode` but instead implemements a queue for the Task system, as detailed below. Further information regarding OpModes is covered in the [Creating OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) section, which you can review later.
 
-# The Task and Command System
 # Robot Subsystems
 >[!NOTE]
 >Various subsystems are built into BunyipsLib! Review the [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) article before beginning the process of determining which subsystems you wish to create or use.
+
+# The Task and Command System
+Tasks are actions the robot can perform. This paradigm is known as the command-based paradigm and is used in BunyipsLib as the core of the Autonomous actions system, and can optionally be used in TeleOp as part of the command-based scheduler.
+
+Tasks are small snippets of code designed to carry out one action, while holding state to whether the task is finished. These tasks can be run in a polling fashion to allow for multiple tasks to occur at the same time. Tasks may be scheduled directly or attached to subsystems to run in the context of the `Scheduler` class.
+
+To make a task, extend `Task`, or use one of the utility tasks found in the `tasks/` folder to compose one.
+
+```java
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task;
+
+public class MyTask extends Task {
+    public MyTask() {
+        // Constructor for the task, use this to get references to your hardware and store them as fields
+        // You can also access the methods from Task here, to set timeouts and names
+        withName("My Task");
+        setTimeout(Seconds.of(10));
+    }
+    
+    @Override
+    protected void periodic() {
+        // Runs repeatedly while the task is active
+    }
+
+    @Override
+    protected boolean isTaskFinished() {
+        // Return here true if the task should finish, timeout is monitored in the background
+        return false;
+    }
+
+    // Other defaulted overrides include onFinish(), onInterrupt(), and init() which can be used to hook into further task scheduling activity
+}
+```
+
+>[!IMPORTANT]
+>Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks/` folder in BunyipsLib also defines various tasks that can be used by default for many different purposes.
+
+## Groups
+Individual tasks are capable of accomplishing a large variety of robot functions, but the simple three-state format can quickly become cumbersome when more advanced functionality requiring extended sequences of robot functions or coordination of multiple robot subsystems is required. In order to accomplish this, users are encouraged to use the powerful task group functionality included in BunyipsLib.
+
+As the name suggests, task groups are combinations of multiple tasks. The act of combining multiple objects (such as tasks) into a bigger object is known as [composition](https://en.wikipedia.org/wiki/Object_composition). Task groups compose multiple tasks into a composite task. This allows code to be kept much cleaner and simpler, as the individual component tasks may be written independently of the code that combines them, greatly reducing the amount of complexity at any given step of the process.
+
+Most importantly, however, task groups are themselves tasks - they implement `Task`. This allows task groups to be [recursively composed](https://en.wikipedia.org/wiki/Object_composition#Recursive_composition) - that is, a task group may contain other task groups as components.
+
+Since the subsystem task attachment system is designed to hold a one-to-one relationship, Task groups *cannot* be attached to subsystems. The tasks that internally compose a Task group will instead be attached to subsystems as they are executed, as per the implementation of the Scheduler. Users must take care in commanding the same subsystem to perform multiple tasks.
+
+### Parallel Task Group
+A parallel task group runs all the tasks inside of it at the same time, where the group will finish when all the internally composed tasks are finished. The timeout of this task group is represented by the maximum timeout of all the tasks.
+
+### Sequential Task Group
+A sequential task group runs through each task inside of it one by one, until every task is finished. It is important to consider if a task has a finish condition before allocating it into a SequentialTaskGroup, as it may stall the group if a task is not implemented to finish. The timeout of this task group is represented by the sum of all task timeouts.
+
+### Deadline Task Group
+A deadline task group is similar to a parallel task group, but will early finish all the tasks in the group when the *first task in the group finishes*.
+
+### Race Task Group
+A race task group is similar to a parallel task group, but will early finish all the tasks in the group if *any task in the group finishes*.
