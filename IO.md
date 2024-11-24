@@ -3,7 +3,10 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 # Input
 ## Gamepad
 ## Encoders
-## Sensors
+## IMU
+## Limit Switches
+## Servos
+## Optimising
 
 # Output
 ## Telemetry
