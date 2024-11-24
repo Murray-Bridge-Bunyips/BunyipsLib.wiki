@@ -169,7 +169,65 @@ taskOne.race(taskTwo); // Alternative construction
 Several other utility methods exist on the `Task` class to compose the task to include wait durations (`after`), minimum execution duration (`forAtLeast`), and other useful compositions. Review the `Task` class methods and accompanying Javadoc to see options.
 
 # Geometry
-## 
+Several utility classes offered from the RoadRunner library are used in various places to represent geometry on the robot. These classes are also used within BunyipsLib to centralise functionality and to only rely on one source of reference frame. Elementary knowledge of vectors is the only prerequisite.
+
+## Reference frame
+The reference frame of the robot is based on the Robot Coordinate System, which is mapped as +X being forward, +Y being left, and +θ being anticlockwise. This reference frame is derived from being situated facing forward on the Unit Circle, and is used in all implementations of vector and pose operations across BunyipsLib. A figure is shown below mapping this relationship from a birds-eye view of a robot.
+
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/4f6f67fe-d3b8-4661-a3f0-277bdd84511b" width="500" />
+</div>
+<br>
+
+RoadRunner and BunyipsLib use the [FIRST Tech Challenge Field Coordinate System](https://ftc-docs.firstinspires.org/en/latest/game_specific_resources/field_coordinate_system/field-coordinate-system.html).
+
+The zero origin of the FIRST Tech Challenge coordinate system is the point in the center of the field, equidistant from all 4 perimeter walls (where the four center tiles meet). The origin point rests on the top surface of the floor mat.
+
+Looking at the origin from the RED WALL, the X axis extends through the origin point and runs to the right and left, parallel with the RED WALL. The X axis values increase to the right.
+
+Looking at the origin from the RED WALL, the Y axis extends through the origin point and runs out and in, perpendicular to the RED WALL. Increasing Y values run out (away) from the RED WALL.
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/c69615ca-99e8-49ee-99b4-089978a7ae41" width="500" />
+</div>
+
+## Vector
+A vector represents a position on the field. The unit used for vectors within BunyipsLib (and RoadRunner) is the inch.
+Several utility functions exist to interchange between inches and other units, as well as integrated unit utilities when building RoadRunner trajectories. Read more about the BunyipsLib unit system in the [Utilities](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities) section.
+```java
+Vector2d position = new Vector2d(30, 30); // Defines a position 30 inches from the origin forward and left
+```
+## Pose
+A pose is a vector with a heading, used to represent the robot's position and orientation at any time on a 2D plane.
+The unit used for heading is the radian. You can use `Math.toRadians()` to convert degrees to radians, or you can use the BunyipsLib unit system to convert between angular units.
+```java
+Pose2d pose = new Pose2d(-30, -30, Math.PI / 2); // Defines a position 30 inches from the origin back, right, and rotated 90 degrees CCW
+
+// Pose2d can also be constructed with a vector
+Vector2d position = new Vector2d(30, 30); // Defines a position 30 inches from the origin forward and left
+Pose2d vectorPose = new Pose2d(position, 3 * Math.PI / 2); // 30 in forward, 30 in left, 270 (or -90) degrees rotation
+```
+## Rotation
+>[!NOTE]
+>The Rotation2d class is a more advanced geometry concept, but still important to know in order to rotate vectors.
+
+The rotation utility used in poses is actually a shorthand for the `Rotation2d`, which is a class that represents a rotation. This rotation is modeled by a complex number in the form a+bi, which is equivalent to a 2D vector.
+```java
+Rotation2d oneEightyDegrees = Rotation2d.exp(Math.PI);
+Rotation2d thirtyDegrees = Rotation2d.exp(Math.PI / 6);
+
+Rotation2d multiplied = oneEightyDegrees.times(thirtyDegrees);
+double rad = multiplied.toDouble(); // equal to 7π/6
+```
+Representing rotation as a vector is essential in calculating rotation matrices, one of the most common use cases being Field-Centric navigation. This is done by rotating the vector of the robot by the current heading of the robot, which will rotate the control vector to align with the field. A simple example of using Rotation2d on a vector is shown below:
+```java
+Vector2d vec = new Vector2d(10, 0);
+Vector2d rotated = Rotation2d.exp(Math.PI / 2).times(vec);
+// rotated is now a Vector2d of (0, 10)
+```
+>[!NOTE]
+>Tasks like the HolonomicDriveTask handle Field-Centric rotation math for you, this is an example to show the uses of Rotation2d.
+
+## Variants
 
 # Done with theory?
 Have a look at the [robot configuration](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration), then have a look at [composing OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) and using some of the built-in [subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) to control hardware.
