@@ -30,7 +30,7 @@ To demonstrate the connection between subsystems and OpMode interactions, a simp
 public class BasicTeleOp extends BunyipsOpMode {
     private final ExampleConfig config = new ExampleConfig();
 
-    // All (manual) subsystems must be instantiated during onInit(), otherwise the HardwareMap will be null and the robot will not be happy with you as hardware references are not loaded yet
+    // All subsystems must be instantiated during onInit(), otherwise the HardwareMap will be null and the robot will not be happy with you as hardware references are not loaded yet
     private CartesianMecanumDrive drive;
     private HoldableActuator arm;
     private DualServos claws;
@@ -43,21 +43,25 @@ public class BasicTeleOp extends BunyipsOpMode {
         // For this example, we are continuing to use the SimpleMecanumDrive. More information about which drive subsystem to use in conjunction with using RoadRunner and BunyipsLib is in the Subsystems/RoadRunner sections of this wiki.
         // SimpleMecanumDrive simply runs the Mecanum calculations for a set of four wheels, and is useful for simple implementations.
         // Review the paradigm for robot poses/vectors in the Paradigms section, as all drive subsystems will use this
-// todo
-        drive = new CartesianMecanumDrive(config.front_left, config.front_right, config.back_left, config.back_right);
+        drive = new SimpleMecanumDrive(config.front_left, config.back_left, config.back_right, config.front_right); // Wheel configuration parameters are always anti-clockwise starting from the front left motor
 
-        // HoldableActuator is a generic motor-powered component that will hold its position with an encoder when no power is supplied.
-        arm = new HoldableActuator(config.arm);
+        // HoldableActuator is a generic motor-powered component that will hold its position with an encoder when no power is supplied
+        arm = new HoldableActuator(config.arm)
+                .withName("Actuator"); // All BunyipsLib subsystems expose `with` methods for customisation. Review them!
+                                       // `with` methods are where you will pass in hardware for limit switches, control settings, etc...
+                                       // These method calls are omitted here, but review the API docs of subsystems to see what's available
 
-        // Generic dual servo controller subsystem that takes in setpoints for open and closed (0,1 here)
-        claws = new DualServos(config.left_claw, config.right_claw, 0.0, 1.0, 0.0, 1.0);
+        // Generic dual servo controller subsystem. Can take in 4 extra arguments to customise open/close positions, but it is recommended
+        // to configure this from a hardware standpoint with scaleRange() and direction
+        claws = new DualServos(config.left_claw, config.right_claw);
     }
 
     @Override
     protected void activeLoop() {
-        // Convenience method attached to Mecanum Drivetrains to have the left stick control translation and the right stick control rotation
+        // Convenience method here will make a new Robot Coordinate System vector based on the Cartesian inputs of the gamepad.
+        // This will rotate it 90 degrees to match up, and negate the y component as gamepad y-input is always inverted for whatever reason.
         // Note BunyipsLib provides alias for gamepad properties left_stick_x->lsx left_stick_y->lsy and right_stick_x->rsx for convenience
-        drive.setSpeedUsingController(gamepad1.lsx, gamepad1.lsy, gamepad1.rsx);
+        drive.setPower(Controls.vel(gamepad1.lsx, gamepad1.lsy, gamepad1.rsx));
 
         // These methods are exposed as per the generic HoldableActuator subsystem 
         arm.setPower(-gamepad2.lsy);  // Sets the arm to be controlled with the second gamepad's left stick, reversed.
@@ -71,6 +75,8 @@ public class BasicTeleOp extends BunyipsOpMode {
         }
 
         // These send stateful updates to the hardware and are required when working with subsystems yourself.
+        // *NO* hardware state should be modified if update is not called.
+        // You can also call BunyipsSubsystem.updateAll(); to do this in one line
         drive.update();
         arm.update();
         claws.update();
