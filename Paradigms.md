@@ -70,14 +70,68 @@ Most importantly, however, task groups are themselves tasks - they implement `Ta
 
 Since the subsystem task attachment system is designed to hold a one-to-one relationship, Task groups *cannot* be attached to subsystems. The tasks that internally compose a Task group will instead be attached to subsystems as they are executed, as per the implementation of the Scheduler. Users must take care in commanding the same subsystem to perform multiple tasks.
 
+For the below examples, consider:
+```java
+Task taskOne = new RunForTask(Seconds.of(3), () -> {}, () -> telemetry.log("done 1!"));
+Task taskTwo = new RunForTask(Seconds.of(5), () -> {}, () -> telemetry.log("done 2!"));
+```
+
 ### Parallel Task Group
 A parallel task group runs all the tasks inside of it at the same time, where the group will finish when all the internally composed tasks are finished. The timeout of this task group is represented by the maximum timeout of all the tasks.
+```java
+new ParallelTaskGroup(
+   taskOne,
+   taskTwo
+);
+taskOne.with(taskTwo); // Alternative construction
+
+// <3s delay>
+// done 1!
+// <2s delay>
+// done 2!
+```
 
 ### Sequential Task Group
 A sequential task group runs through each task inside of it one by one, until every task is finished. It is important to consider if a task has a finish condition before allocating it into a SequentialTaskGroup, as it may stall the group if a task is not implemented to finish. The timeout of this task group is represented by the sum of all task timeouts.
+```java
+new SequentialTaskGroup(
+   taskOne,
+   taskTwo
+);
+taskOne.then(taskTwo); // Alternative construction
+
+// <3s delay>
+// done 1!
+// <5s delay>
+// done 2!
+```
 
 ### Deadline Task Group
 A deadline task group is similar to a parallel task group, but will early finish all the tasks in the group when the *first task in the group finishes*.
+```java
+new DeadlineTaskGroup(
+   taskOne,
+   taskTwo
+);
+taskOne.during(taskTwo); // Alternative construction
 
+// <3s delay>
+// done 1!
+// done 2!
+```
 ### Race Task Group
 A race task group is similar to a parallel task group, but will early finish all the tasks in the group if *any task in the group finishes*.
+```java
+new RaceTaskGroup(
+   taskOne,
+   taskTwo
+);
+taskOne.race(taskTwo); // Alternative construction
+
+// <3s delay>
+// done 1!
+// done 2!
+// <note: if task 2 finished before task 1, task 1 would be finished when task 2 is finished>
+```
+
+Several other utility methods exist on the `Task` class to compose the task to include wait durations (`after`), minimum execution duration (`forAtLeast`), and other useful compositions. Review the `Task` class methods and accompanying Javadoc to see options.
