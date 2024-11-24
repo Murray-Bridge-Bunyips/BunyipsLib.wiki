@@ -44,3 +44,6 @@ The Switch subsystem is used for controlling a single servo as part of a subsyst
 
 # [DualServos](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-dual-servos/index.html)
 DualServos is a simplified version of Switch which only supports two fixed, known positions. It is useful for applications such as claws that use two servos and should only reflect two known positions.
+
+# Vision
+The Vision subsystem handles Camera operations, and is explained in further detail in the [Vision](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Vision) section. Vision is not a traditional subsystem in the sense calculations will perform in the `periodic()` method, but instead offloads this to the internal VisionPortal for data to be accessed via the BunyipsLib `Processor`. As such, there are no viable tasks that can be affixed to Vision.
