@@ -20,12 +20,38 @@ public class MyOpMode extends BunyipsOpMode {
 For Autonomous, a separate extension is used called `AutonomousBunyipsOpMode`, which extends `BunyipsOpMode` but instead implemements a queue for the Task system, as detailed below. Further information regarding OpModes is covered in the [Creating OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) section, which you can review later.
 
 # Robot Subsystems
-Subsystems are the basic unit of robot organisation in the task-based paradigm. They can also be used without the paradigm, offering a multi-paradigm approach for different skill level programmers. A subsystem is an abstraction for a collection of robot hardware that operates together as a unit. Subsystems encapsulate this hardware, “hiding” it from the rest of the robot code (e.g. tasks and public methods) and restricting access to it except through the subsystem’s public methods. Restricting the access in this way provides a single convenient place for code that might otherwise be duplicated in multiple places (such as scaling motor outputs or checking limit switches) if the subsystem internals were exposed. It also allows changes to the specific details of how the subsystem works (the “implementation”) to be isolated from the rest of robot code, making it far easier to make substantial changes if/when the design constraints change.
+Subsystems are the basic unit of robot organisation in the task-based paradigm. They can also be used without the paradigm, offering a multi-paradigm approach for different skill level programmers. A subsystem is an abstraction for a collection of robot hardware that operates together as a unit.
 
-Subsystems can be associated with “default tasks” that will be automatically scheduled when no other task is currently using the subsystem. This is useful for continuous “background” actions such as controlling the robot drive, or keeping an arm held at a setpoint. Similar functionality can be achieved in the subsystem’s `periodic()` method, which is run once per run of the subsystem's `update()` method; programmers should try to be consistent within their codebase about which functionality is achieved through either of these methods. Subsystems are represented in BunyipsLib by the BunyipsSubsystem interface.
+Subsystems encapsulate this hardware, “hiding” it from the rest of the robot code (e.g. tasks and public methods) and restricting access to it except through the subsystem’s public methods. Restricting the access in this way provides a single convenient place for code that might otherwise be duplicated in multiple places (such as scaling motor outputs or checking limit switches) if the subsystem internals were exposed. It also allows changes to the specific details of how the subsystem works (the “implementation”) to be isolated from the rest of robot code, making it far easier to make substantial changes if/when the design constraints change.
+
+Subsystems can be associated with “default tasks” that will be automatically scheduled when no other task is currently using the subsystem. 
+
+This is useful for continuous “background” actions such as controlling the robot drive, or keeping an arm held at a setpoint. Similar functionality can be achieved in the subsystem’s `periodic()` method, which is run once per run of the subsystem's `update()` method; programmers should try to be consistent within their codebase about which functionality is achieved through either of these methods. Subsystems are represented in BunyipsLib by the BunyipsSubsystem interface.
 
 >[!NOTE]
 >Various subsystems are built into BunyipsLib! Review the [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) article before beginning the process of determining which subsystems you wish to create or use.
+
+A custom subsystem can be created by extending `BunyipsSubsystem`:
+```java
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.BunyipsSubsystem;
+
+public class MySubsystem extends BunyipsSubsystem {
+    public MySubsystem() {
+        // Use this constructor to get references to your hardware and store them as fields
+    }
+    
+    // Expose public methods to control the subsystem here
+    
+    @Override
+    protected void periodic() {
+        // Runs repeatedly while the subsystem is active
+        // This is where hardware propagation should be done
+    }
+}
+```
+
+>[!IMPORTANT]
+>A built-in safety feature of BunyipsLib is by encapsulating hardware, the state of hardware will always be known. Thus, it is important to know if you are creating your own subsystems to **only propagate changes to the hardware inside of the `periodic()` method**, otherwise functionality such as `disable()` may continue dangerous calls to hardware and cause unpredictable behaviours.
 
 # The Task and Command System
 Tasks are actions the robot can perform. This paradigm is known as the command-based paradigm and is used in BunyipsLib as the core of the Autonomous actions system, and can optionally be used in TeleOp as part of the command-based scheduler.
@@ -63,7 +89,7 @@ public class MyTask extends Task {
 ```
 
 >[!IMPORTANT]
->Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks/` folder in BunyipsLib also defines various tasks that can be used by default for many different purposes.
+>Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks/` folder in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
 
 ## Groups
 Individual tasks are capable of accomplishing a large variety of robot functions, but the simple three-state format can quickly become cumbersome when more advanced functionality requiring extended sequences of robot functions or coordination of multiple robot subsystems is required. In order to accomplish this, users are encouraged to use the powerful task group functionality included in BunyipsLib.
