@@ -1,6 +1,7 @@
 RoadRunner (Road Runner) is a motion planning library, written for the FTC robotics competition. Designed primarily for autonomous robotic movement, it allows for complex path following and generation while maintaining control of velocity and acceleration. This enables bots to have more accurate and advanced path following capabilities.
 
-RoadRunner is a significant portion of BunyipsLib, offering geometry utilities and forming the backbone for the trajectory builder. Several modifications have been made to the library to provide modular configuration steps, a type-safe unit system, an all-in-one tuning OpMode, and complete integrations with the core BunyipsLib [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms).
+>[!NOTE]
+>RoadRunner is a significant portion of BunyipsLib, offering geometry utilities and forming the backbone for the trajectory builder. Several modifications have been made to the library to provide modular configuration steps, a type-safe unit system, an all-in-one tuning OpMode, and complete integrations with the core BunyipsLib [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms).
 
 # Terminology
 ## "Odometry" vs "Dead wheels"
@@ -13,11 +14,11 @@ You'll see the term localization thrown around throughout higher level FTC teams
 A motion profile is essentially just a graph of the behavior that something must follow to reach a certain state. In Road Runner's primary case, motion profiles are generated describing the velocity of the bot to reach a defined pose (although motion profiles can be generated for different components, like an elevator). But what we're concerned with is the bot's velocity graph. Motion profiling essentially maps out the entire movement that you need to take to get to a certain point. You can modify/control this graph by defining max velocity, max acceleration, etc.
 
 ## Open vs Closed Loop Control
-The difference between open and closed loop control is essentially just a matter of whether you have feedback or not. If you have feedback, you can "close the loop." What does feedback mean?
+The difference between open and closed-loop control is a matter of whether you have feedback or not. Open-loop control can be transformed into closed-loop control if there is feedback in a system. The below process demonstrates open vs. closed control.
 
-Let's take the FTC example of wanting to control the velocity of your motor. Let's start with open-loop control. Open-loop essentially means you're "guestimating" the value you need. You have an existing mathematical model of some components. And then you shove your value through that equation and hope that value works. So going back to our velocity control. Let's say you have a goBILDA 13.7:1 435 RPM motor. You want the motor to spin at 217.5 RPM. That's 50% speed. What you do is send 50% of the voltage to the motor right? So do a motor.setPower(0.5) which sends 6v (technically, not really. The motor speed is controlled with PWM but let's just pretend here) to the motor. However, this is the real world. That motor isn't going to go exactly 217.5 RPM. Due to physical tolerances, electrical noise, magic dust, etc, that motor will have a ±10% tolerance (according to goBILDA's own specs. Source: @ethand on the discord). Meaning, we send 6v to the motor but in reality that motor can be spinning anywhere from 174 to 261 RPM. Quite a big range! But this is the best open-loop control can give us. We just send a value and hope it works. We never actually know if it's running at the speed we desire.
+> Let's take the FTC example of wanting to control the velocity of your motor. Let's start with open-loop control. Open-loop essentially means you're "guestimating" the value you need. You have an existing mathematical model of some components. And then you shove your value through that equation and hope that value works. So going back to our velocity control. Let's say you have a goBILDA 13.7:1 435 RPM motor. You want the motor to spin at 217.5 RPM. That's 50% speed. What you do is send 50% of the voltage to the motor right? So do a motor.setPower(0.5) which sends 6v (technically, not really. The motor speed is controlled with PWM but let's just pretend here) to the motor. However, this is the real world. That motor isn't going to go exactly 217.5 RPM. Due to physical tolerances, electrical noise, magic dust, etc, that motor will have a ±10% tolerance (according to goBILDA's own specs. Source: @ethand on the discord). Meaning, we send 6v to the motor but in reality that motor can be spinning anywhere from 174 to 261 RPM. Quite a big range! But this is the best open-loop control can give us. We just send a value and hope it works. We never actually know if it's running at the speed we desire.
 
-What if we want to be more accurate? Say if you want a consistent velocity for your 2020-21 Ultimate Goal disc shooter. Or accurate motion profiling. Well, most FTC motors will have encoders built-in. This allows you to measure the position of the shaft. But, velocity can also be derived. We can use this velocity data to actively correct our voltage output. This is what is meant by "closing the loop." Having feedback from the encoder allows us to slightly tweak the voltage we output and lower it if the motor is going too fast or raise it if the motor is going too slow. This is often done through a PID controller, although fancier methods such as LQR do exist.
+> What if we want to be more accurate? Say if you want a consistent velocity for your 2020-21 Ultimate Goal disc shooter. Or accurate motion profiling. Well, most FTC motors will have encoders built-in. This allows you to measure the position of the shaft. But, velocity can also be derived. We can use this velocity data to actively correct our voltage output. This is what is meant by "closing the loop." Having feedback from the encoder allows us to slightly tweak the voltage we output and lower it if the motor is going too fast or raise it if the motor is going too slow. This is often done through a PID controller, although fancier methods such as LQR do exist.
 
 ## Spline Paths
 Spline paths are trajectories generated using [spline curves](https://en.wikipedia.org/wiki/Spline_(mathematics)). Spline curves are piecewise polynomials that connect multiple points continuously (smoothly). These benefit autonomous trajectories because they allow an object to follow a path while changing the heading without making a point turn. Spline curves are ideal for non-holonomic drive trains. For Road Runner, spline paths will be utilised frequently as they allow continuous paths.
@@ -25,10 +26,18 @@ Spline paths are trajectories generated using [spline curves](https://en.wikiped
 ## Geometry
 Ensure to review the Geometry section of the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) page to learn about the Robot Coordinate System and units for poses.
 
-# Configuration
-# Odometry
-# Tuning
-# The RoadRunner interface
-# Creating solid Autonomous
+# Components
+>[!TIP]
+>Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner and BunyipsLib components interact with each other.
 
-###### Credit for materials on this page goes to the creators of RoadRunner at ACME Robotics!
+## RoadRunner Drives
+### MecanumDrive
+### TankDrive
+## Localizers
+### 
+## Accumulators
+### 
+# Tuning
+# Tips and Troubleshooting
+
+###### Credit for materials on this page goes to the creators of RoadRunner at ACME Robotics (https://rr.brott.dev/), and the resources at https://learnroadrunner.com/!
