@@ -19,7 +19,7 @@ public class MyOpMode extends BunyipsOpMode {
 ```
 For Autonomous, a separate extension is used called `AutonomousBunyipsOpMode`, which extends `BunyipsOpMode` but instead implemements a queue for the Task system, as detailed below. Further information regarding OpModes is covered in the [Creating OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) section, which you can review later.
 
-# Robot Subsystems
+# Robot subsystems
 Subsystems are the basic unit of robot organisation in the task-based paradigm. They can also be used without the paradigm, offering a multi-paradigm approach for different skill level programmers. A subsystem is an abstraction for a collection of robot hardware that operates together as a unit.
 
 Subsystems encapsulate this hardware, “hiding” it from the rest of the robot code (e.g. tasks and public methods) and restricting access to it except through the subsystem’s public methods. Restricting the access in this way provides a single convenient place for code that might otherwise be duplicated in multiple places (such as scaling motor outputs or checking limit switches) if the subsystem internals were exposed. It also allows changes to the specific details of how the subsystem works (the “implementation”) to be isolated from the rest of robot code, making it far easier to make substantial changes if/when the design constraints change.
@@ -53,7 +53,7 @@ public class MySubsystem extends BunyipsSubsystem {
 >[!CAUTION]
 >A built-in safety feature of BunyipsLib is by encapsulating hardware, the state of hardware will always be known. Thus, it is important to know if you are creating your own subsystems to **only propagate changes to the hardware inside of the `periodic()` method**, otherwise functionality such as `disable()` may continue dangerous calls to hardware and cause unpredictable behaviours.
 
-# The Task and Command System
+# Tasks
 Tasks are actions the robot can perform. This paradigm is known as the command-based paradigm and is used in BunyipsLib as the core of the Autonomous actions system, and can optionally be used in TeleOp as part of the command-based scheduler.
 
 Tasks are small snippets of code designed to carry out one action, while holding state to whether the task is finished. These tasks can be run in a polling fashion to allow for multiple tasks to occur at the same time. Tasks may be scheduled directly or attached to subsystems to run in the context of the `Scheduler` class.
@@ -106,7 +106,7 @@ Task taskOne = new RunForTask(Seconds.of(3), () -> {}, () -> telemetry.log("done
 Task taskTwo = new RunForTask(Seconds.of(5), () -> {}, () -> telemetry.log("done 2!"));
 ```
 
-### Parallel Task Group
+### Parallel task group
 A parallel task group runs all the tasks inside of it at the same time, where the group will finish when all the internally composed tasks are finished. The timeout of this task group is represented by the maximum timeout of all the tasks.
 ```java
 new ParallelTaskGroup(
@@ -121,7 +121,7 @@ taskOne.with(taskTwo); // Alternative construction
 // done 2!
 ```
 
-### Sequential Task Group
+### Sequential task group
 A sequential task group runs through each task inside of it one by one, until every task is finished. It is important to consider if a task has a finish condition before allocating it into a SequentialTaskGroup, as it may stall the group if a task is not implemented to finish. The timeout of this task group is represented by the sum of all task timeouts.
 ```java
 new SequentialTaskGroup(
@@ -136,7 +136,7 @@ taskOne.then(taskTwo); // Alternative construction
 // done 2!
 ```
 
-### Deadline Task Group
+### Deadline task group
 A deadline task group is similar to a parallel task group, but will early finish all the tasks in the group when the *first task in the group finishes*.
 ```java
 new DeadlineTaskGroup(
@@ -149,7 +149,7 @@ taskOne.during(taskTwo); // Alternative construction
 // done 1!
 // done 2!
 ```
-### Race Task Group
+### Race task group
 A race task group is similar to a parallel task group, but will early finish all the tasks in the group if *any task in the group finishes*.
 ```java
 new RaceTaskGroup(
