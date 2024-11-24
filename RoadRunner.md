@@ -74,7 +74,7 @@ drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, 
 Tuning is the most significant step when using RoadRunner. Tuning allows the correct coefficients to be selected for feedforward, feedback, and localization controls. As of RoadRunner v1.0.0, the tuning process has been simplified down to several regressions, eliminating the need for the overly complex tuning process of older versions. The official docs for tuning is located at https://rr.brott.dev/docs/v1-0/tuning/.
 
 >[!TIP]
->Many of the tuning procedures requires the use of FtcDashboard. Review FtcDashboard in the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
+>Many of the tuning procedures requires the use of FtcDashboard. Various OpModes throughout the tuning process will expose static properties that will appear under the Configuration tab. If you change some of these values for derived tuning OpModes, you may need to reinitialise the respective OpMode. Review FtcDashboard in the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
 
 To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.tuning/-road-runner-tuning-op-mode/index.html). You will be given access to one method override, which should return the `RoadRunnerDrive` instance you wish to tune.
 
@@ -161,8 +161,8 @@ DriveModel driveModel = new DriveModel.Builder()
     // ...
     .setInPerTick(distIn / ticksTravelled)
     // Alternative methods of setting inPerTick (not recommended, as a raw decimal inPerTick value is required for later tuning):
-    .setDistPerTick(Inches.of(distIn), ticksTravelled)
-    .setComputedInPerTick(tpr, gearRatio, wheelDiameter)
+    // .setDistPerTick(Inches.of(distIn), ticksTravelled)
+    // .setComputedInPerTick(tpr, gearRatio, wheelDiameter)
     .build();
 ```
 
@@ -173,6 +173,12 @@ DriveModel driveModel = new DriveModel.Builder()
 ###### Goal: determine `DriveModel` field `lateralInPerTick` empirically
 This routine is simply a version of `ForwardPushTest` that measures leftward motion instead of forward motion. Set the robot up as before, slowly push it left, and set `lateralInPerTick` to the distance divided by ticks. The value you get should be positive.
 
+```java
+DriveModel driveModel = new DriveModel.Builder()
+    // ...
+    .setLateralInPerTick(distIn / ticksTravelled)
+    .build();
+```
 You can use the same utility methods from previously for setting custom unit per ticks, but do note a raw decimal `lateralInPerTick` value for these parameters is required for tuning later.
 
 The measured value includes the inevitable strafing slip (previous versions compensated for this explicitly with lateralMultiplier), so you should expect it to be smaller than laterInPerTick by a modest amount.
