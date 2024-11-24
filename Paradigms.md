@@ -234,6 +234,10 @@ Vector2d rotated = Rotation2d.exp(Math.PI / 2).times(vec);
 Variants such as the `PoseVelocity2d` and `Dual` mode geometry objects appear as per RoadRunner.
 ### PoseVelocity2d
 The most common variant is the PoseVelocity2d, which is used to control drivebases. A PoseVelocity2d is the velocity variant of the Pose2d. You can construct one with the utility method `Geometry.vel(x, y, theta)`, or by calling `new` on the object and passing in a linear velocity and angular velocity (in units inches/sec, and rads/sec).
+### Twist2d
+A twist is a delta step in pose, used primarily in the `Localizer` interface as a Dual object. A twist is represented by a line, and angle.
+### Dual objects
+Each Geometry object mentioned here as a Dual variant, which simply means it stores more information regarding the pose, including derivatives up to an nth power. While rare, constructing Dual objects may be needed for constant value functions. To construct these objects, you can use the `XDual.constant(X, n)` function, where X is the variant (Pose2d, etc., or it can be `DualNum`), and n is the number of derivatives to fill. Constructing a dual object manually will require a parameter (respect to variable, usually `Time` or `Arclength`), and you can construct the required derivatives there.
 
 # Done with theory?
 Have a look at the [robot configuration](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration), then have a look at [composing OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) and using some of the built-in [subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) to control hardware.
