@@ -21,6 +21,7 @@ To demonstrate the connection between subsystems and OpMode interactions, a simp
 >These examples use a RobotConfig that uses the hardware-only approach. By using a subsystem approach, you don't have to declare any subsystems at the OpMode level, and you simply have to call `robot.subsystem` to access these subsystems after the config has been initialised. A hardware-only approach is used here to highlight subsystem interaction.
 
 ## Iterative TeleOp
+The iterative TeleOp is the simplest form and is fairly self-explanatory. Most input/output reactionary code is handled with minimal levels of abstraction.
 ```java
 /**
  * A basic TeleOp that doesn't use command-based functions.
@@ -28,10 +29,10 @@ To demonstrate the connection between subsystems and OpMode interactions, a simp
  */
 @TeleOp
 public class BasicTeleOp extends BunyipsOpMode {
-    private final ExampleConfig config = new ExampleConfig();
+    private final Robot config = new Robot();
 
     // All subsystems must be instantiated during onInit(), otherwise the HardwareMap will be null and the robot will not be happy with you as hardware references are not loaded yet
-    private CartesianMecanumDrive drive;
+    private SimpleMecanumDrive drive;
     private HoldableActuator arm;
     private DualServos claws;
 
@@ -85,24 +86,23 @@ public class BasicTeleOp extends BunyipsOpMode {
 ```
 
 ## Command-based TeleOp
-Subsystems and tasks/commands are a paradigm of BunyipsLib graciously borrowed from FRC. You may read more about how this paradigm is used in BunyipsLib [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Command-&-Task-system). It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to an entire paradigm.
+Subsystems are able to operate based on the BunyipsLib Task system. It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to the complete paradigm as explained in the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) section.
 
-Below is a TeleOp using these systems, assuming you are not using RoadRunner for your drive. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in their appropriate wiki section.
+>[!TIP]
+>The Task paradigm is strongly recommended to use as it allows you to perform complex driver automation with ease! Tasks are also doubly used in the operation of Autonomous OpModes. While simple OpModes are easier to model against an iterative paradigm, more complex OpModes and ones with default behaviours benefit from a command-based paradigm.
+
+Below is a TeleOp implementing the same functionality as the iterative TeleOp. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
+
+Using the hardware-only RobotConfig example:
 ```java
-import org.murraybridgebunyips.bunyipslib.CommandBasedBunyipsOpMode;
-import org.murraybridgebunyips.bunyipslib.Controller;
-import org.murraybridgebunyips.bunyipslib.Controls;
-import org.murraybridgebunyips.bunyipslib.drive.CartesianMecanumDrive;
-import org.murraybridgebunyips.bunyipslib.subsystems.DualServos;
-import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
-
 /**
  * Basic Command-based TeleOp.
+ * This is modelled after the basic robot from the robot configuration page.
  */
 public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
-    private final ExampleConfig config = new ExampleConfig();
+    private final Robot config = new Robot();
 
-    private CartesianMecanumDrive drive;
+    private SimpleMecanumDrive drive;
     private HoldableActuator arm;
     private DualServos claws;
 
@@ -110,26 +110,24 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
     protected void onInitialise() {
         config.init();
 
-        // Similar instantiation of subsystems from the iterative approach
-        drive = new CartesianMecanumDrive(config.front_left, config.front_right, config.back_left, config.back_right);
+        // Same instantiation of subsystems from the iterative approach
+        drive = new SimpleMecanumDrive(config.front_left, config.back_left, config.back_right, config.front_right);
         arm = new HoldableActuator(config.arm);
-        claws = new DualServos(config.left_claw, config.right_claw, 0.0, 1.0, 0.0, 1.0);
+        claws = new DualServos(config.left_claw, config.right_claw);
     }
 
     @Override
     protected void assignCommands() {
-        // Command-Based OpModes uses tasks. Most functions, unless they're explicitly tasks, have task and non-task variants,
+        // Command-based OpModes uses tasks. Most functions, unless they're explicitly tasks, have task and non-task variants,
         // allowing for use in both kinds of TeleOp. Tasks are accessed through the `tasks` field, which is available on all common subsystems.
-        // Subsystem conventions are to be explained in another section.
         operator().whenPressed(Controls.X)
                 .run(claws.tasks.toggleLeft());
         operator().whenPressed(Controls.B)
                 .run(claws.toggleTask(DualServos.ServoSide.RIGHT));
 
-        // Defines default tasks that will run on the appropriate subsystem when no other task needs to run on this subsystem
-        // These paradigms are explained further in the command-based section.
-        arm.setDefaultTask(linearActuator.tasks.control(() -> -gamepad2.lsy));
-        drive.setDefaultTask(new HolonomicDriveTask(gamepad1, drive, () -> false));
+        // Defines default tasks that will run on the appropriate subsystem when no other task needs to run on this subsystem.
+        arm.setDefaultTask(arm.tasks.control(() -> -gamepad2.lsy));
+        drive.setDefaultTask(new HolonomicDriveTask(gamepad1, drive));
     }
 
     // periodic() is similar to the activeLoop(), allowing you to integrate any other constant loop code as well without being limited
