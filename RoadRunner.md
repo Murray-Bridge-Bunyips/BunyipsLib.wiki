@@ -106,7 +106,7 @@ public class RoadRunnerTuning extends RoadRunnerTuningOpMode {
 
 When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tuning OpMode. Use Gamepad 1 to select an OpMode using d-pad up, d-pad down, and A to select. This choice is remembered by a static variable and auto-selected when play is pressed, so if you hover over an OpMode, it will execute when the play button is pressed.
 
-RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients. **These coefficients should be built as one object each for each type, and defined locally wherever your drive is defined to pass them in as arguments.**
+RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients. **These coefficients should be built into one cumulative object per constants class, and defined locally wherever your drive is defined to pass them in as arguments (such as in RobotConfig).**
 
 ## HardwareTester (optional)
 ###### Goal: Hardware sanity check
