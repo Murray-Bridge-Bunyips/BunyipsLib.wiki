@@ -10,6 +10,10 @@ This paradigm is known as _RobotHardware_ in FTC.
 Sample RobotConfig classes are provided below. It is used by creating a file that extends `RobotConfig`.
 
 Various strategies of RobotConfig exist, including hardware-only (public fields declaring hardware only), hardware + subsystem (public fields declaring hardware as an inner class and access to subsystems), and subsystem-only (only exposing encapsulated subsystems). These levels of encapsulation determine how much code and surface area on your config class should be exposed for use in your OpModes. In modern BunyipsLib, the hardware + subsystem approach is recommended.
+
+>[!NOTE]
+>These are very simple examples of RobotConfig! Chances are that you will be continually expanding, modifying, and changing around this file to accommodate for the settings and preferences you want your hardware to act. These examples are dedicated to showing the structure of a RobotConfig.
+
 ## Hardware + subsystem declaration (recommended)
 Public field exposure of an inner `Hardware` class, with top-level fields exposing various subsystems.
 ```java
@@ -270,3 +274,12 @@ public class Robot extends RobotConfig {
 ```
 > [!WARNING]
 > If you improperly configure a device, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
+
+## Significance of RobotConfig
+Many elements of BunyipsLib are related to the configuration of subsystems and various coefficients. These definitions should be kept in the RobotConfig, and various elements of the Wiki will reference a RobotConfig when referring to configuration aspects.
+
+These include:
+* PID/system controllers
+* RoadRunner coefficients
+* Subsystem configuration
+* Always-init actions
