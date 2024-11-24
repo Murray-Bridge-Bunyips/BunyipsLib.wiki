@@ -165,3 +165,6 @@ taskOne.race(taskTwo); // Alternative construction
 ```
 
 Several other utility methods exist on the `Task` class to compose the task to include wait durations (`after`), minimum execution duration (`forAtLeast`), and other useful compositions. Review the `Task` class methods and accompanying Javadoc to see options.
+
+# Done with theory?
+Have a look at the [robot configuration](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration), then have a look at [composing OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) and using some of the built-in [subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) to control hardware.
