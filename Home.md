@@ -15,7 +15,7 @@ For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bu
 
 If you're a more **advanced Java/Kotlin programmer**, go [here](https://murray-bridge-bunyips.github.io/BunyipsLib/) to read the accompanying API documentation.
 
-You can navigate this wiki with the sidebar to access examples, tutorials, and information about BunyipsLib.
+You can navigate this wiki with the sidebar to access examples, tutorials, and information about BunyipsLib. Note that all examples and code written throughout this wiki will be written in Java.
 
 ***
 
