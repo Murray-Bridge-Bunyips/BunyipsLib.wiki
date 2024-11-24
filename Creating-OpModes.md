@@ -1,5 +1,5 @@
 >[!IMPORTANT]
->Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration-and-Setup) page to learn how to make such a file.
+>Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration) page to learn how to make such a file.
 
 The most vital component of a BunyipsLib OpMode is the abstract OpMode variant that is chosen. Various OpMode abstractions exist for different purposes, but all pool towards the same ideas. Instead of extending a LinearOpMode, you choose from a variant that suits your application the best. Below is a table of the three OpModes bases used in competition.
 | OpMode variant | Extends      | Purpose | Use cases |
@@ -13,13 +13,11 @@ There also exists some utility abstract OpModes that can be used but are not des
 | -------------- | -------      | ------- | --------- |
 | ColourTunerOpMode | BunyipsOpMode | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad |
 | RoadRunnerTuningOpMode | LinearOpMode | Uses a telemetry menu to select from the various RoadRunner 0.5 tuning OpModes | RoadRunner tuning from one OpMode only
-| PathRecorderOpMode | BunyipsOpMode | Records RoadRunner poses over time to make a continuous spline | Differential drive gamepad-to-spline pathing |
 
-# Creating a Simple TeleOp
-There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp.
+# Creating a simple TeleOp
+To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
 
 ## Iterative TeleOp
-Below is a basic teleop that doesn't use command-based functions. It also assumes you aren't using RoadRunner for your drive. It is recommended to use RoadRunner, which you may read about in the RoadRunner section.
 ```java
 import org.murraybridgebunyips.bunyipslib.BunyipsOpMode;
 import org.murraybridgebunyips.bunyipslib.drive.CartesianMecanumDrive;
@@ -28,7 +26,7 @@ import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
 
 /**
  * A basic TeleOp that doesn't use command-based functions.
- * This is modelled after a basic robot with a Mecanum drive, arm, and two claws (appropriate season of CENTERSTAGE)
+ * This is modelled after the basic robot from the robot configuration page.
  */
 @TeleOp
 public class BasicTeleOp extends BunyipsOpMode {
@@ -94,7 +92,7 @@ import org.murraybridgebunyips.bunyipslib.subsystems.DualServos;
 import org.murraybridgebunyips.bunyipslib.subsystems.HoldableActuator;
 
 /**
- * Basic Command-Based TeleOp.
+ * Basic Command-based TeleOp.
  */
 public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
     private final ExampleConfig config = new ExampleConfig();
