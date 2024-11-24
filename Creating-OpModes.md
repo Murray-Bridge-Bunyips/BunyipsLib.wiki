@@ -129,7 +129,7 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
         operator().whenPressed(Controls.X)
                 .run(claws.tasks.toggleLeft());
         operator().whenPressed(Controls.B)
-                .run(claws.toggleTask(DualServos.ServoSide.RIGHT));
+                .run(claws.tasks.toggleRight());
 
         // Defines default tasks that will run on the appropriate subsystem when no other task needs to run on this subsystem.
         arm.setDefaultTask(arm.tasks.control(() -> -gamepad2.lsy));
