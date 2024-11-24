@@ -228,14 +228,26 @@ Then to remove those points, press the “e” key or the “exclude” button a
 </div>
 <br>
 If you mess up and accidentally exclude non-outlier points, select them and press “i” or click the include button to bring them back into the calculation.
+<br>
 
-Set these `kS` and `kV` values as copied from the webpage to your `MotionProfile`:
+Set these `kS` and `kV` values as copied from the webpage into your `MotionProfile`:
 ```java
 MotionProfile motionProfile = new MotionProfile.Builder()
         .setKv(...)
         .setKs(...)
         .build();
 ```
+
+## LateralRampLogger (mecanum with dead wheels only)
+###### Goal: determine `DriveModel` field `lateralInPerTick` empirically
+If all is configured correctly, the logger OpMode will move the robot to the left, increasing in speed as it goes (similar to `ForwardRampLogger`). Stop it at any point, keeping in mind that longer runs will collect more data.
+
+When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. The slope reported is `lateralInPerTick`.
+
+>[!IMPORTANT]
+>A multiplicative factor alone unfortunately doesn’t adequately capture the strafing behavior of most robots. It’s common to see a plot with a plateau in the beginning:<div align="center"><img src="https://github.com/user-attachments/assets/a0c80375-9a0e-47c1-93dd-89a112cb6d76" width="50%" /></div>
+There’s nothing much to be done about the poor fit during tuning. Future versions of Road Runner may change the strafing model to get a better fit (progress will be tracked on [this issue](https://github.com/acmerobotics/road-runner-ftc/issues/4)).
+
 
 # Path Follower Mode (Mecanum)
 # Task Builder
