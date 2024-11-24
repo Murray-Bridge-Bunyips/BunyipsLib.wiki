@@ -28,16 +28,17 @@ buildscript {
    }
 }
 ```
-Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.gradle).
+Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/00b2cb5023f2208f236757a5b6a98b1135684ade/build.gradle).
 
 After you've done this, go to your `build.dependencies.gradle` file located in your top-level
 directory and paste the following dependencies in the `dependencies {}` block:
 
 ```gradle
+implementation "com.acmerobotics.roadrunner:ftc:0.1.14"
+implementation "com.acmerobotics.roadrunner:core:1.0.0"
+implementation "com.acmerobotics.roadrunner:actions:1.0.0"
+implementation "com.acmerobotics.dashboard:dashboard:0.4.16"
 implementation 'org.apache.commons:commons-math3:3.6.1'
-implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.7'
-implementation 'com.acmerobotics.roadrunner:core:0.5.6'
-implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
 ```
 
 Finally, add this to the top `repositories {}` block in the same file:
