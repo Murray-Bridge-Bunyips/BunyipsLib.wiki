@@ -50,7 +50,7 @@ public class MySubsystem extends BunyipsSubsystem {
 }
 ```
 
->[!IMPORTANT]
+>[!CAUTION]
 >A built-in safety feature of BunyipsLib is by encapsulating hardware, the state of hardware will always be known. Thus, it is important to know if you are creating your own subsystems to **only propagate changes to the hardware inside of the `periodic()` method**, otherwise functionality such as `disable()` may continue dangerous calls to hardware and cause unpredictable behaviours.
 
 # The Task and Command System
