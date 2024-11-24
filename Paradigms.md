@@ -64,9 +64,9 @@ public class MyTask extends Task {
 ## Groups
 Individual tasks are capable of accomplishing a large variety of robot functions, but the simple three-state format can quickly become cumbersome when more advanced functionality requiring extended sequences of robot functions or coordination of multiple robot subsystems is required. In order to accomplish this, users are encouraged to use the powerful task group functionality included in BunyipsLib.
 
-As the name suggests, task groups are combinations of multiple tasks. The act of combining multiple objects (such as tasks) into a bigger object is known as [composition](https://en.wikipedia.org/wiki/Object_composition). Task groups compose multiple tasks into a composite task. This allows code to be kept much cleaner and simpler, as the individual component tasks may be written independently of the code that combines them, greatly reducing the amount of complexity at any given step of the process.
+As the name suggests, task groups are combinations of multiple tasks. The act of combining multiple objects (such as tasks) into a bigger object is known as composition. Task groups compose multiple tasks into a composite task. This allows code to be kept much cleaner and simpler, as the individual component tasks may be written independently of the code that combines them, greatly reducing the amount of complexity at any given step of the process.
 
-Most importantly, however, task groups are themselves tasks - they implement `Task`. This allows task groups to be [recursively composed](https://en.wikipedia.org/wiki/Object_composition#Recursive_composition) - that is, a task group may contain other task groups as components.
+Most importantly, however, task groups are themselves tasks - they implement `Task`. This allows task groups to be recursively composed - that is, a task group may contain other task groups as components.
 
 Since the subsystem task attachment system is designed to hold a one-to-one relationship, Task groups *cannot* be attached to subsystems. The tasks that internally compose a Task group will instead be attached to subsystems as they are executed, as per the implementation of the Scheduler. Users must take care in commanding the same subsystem to perform multiple tasks.
 
