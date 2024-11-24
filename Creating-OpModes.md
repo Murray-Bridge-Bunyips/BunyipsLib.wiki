@@ -75,6 +75,12 @@ public class BasicTeleOp extends BunyipsOpMode {
             claws.toggle(DualServos.ServoSide.RIGHT);
         }
 
+        // Some example telemetry can be added too. All telemetry is automatically piped through FtcDashboard and uses a custom format string.
+        // The Utilities section explains this in more detail.
+        // Uses .big() for HTML formatting. All telemetry objects made through .add() return a HtmlItem.
+        telemetry.add("Left Claw: %", claws.isOpen(DualServos.ServoSide.LEFT) ? "Open" : "Closed").big();
+        telemetry.add("Right Claw: %", claws.isOpen(DualServos.ServoSide.RIGHT) ? "Open" : "Closed").big();
+
         // These send stateful updates to the hardware and are required when working with subsystems yourself.
         // *NO* hardware state should be modified if update is not called.
         // You can also call BunyipsSubsystem.updateAll(); to do this in one line
@@ -134,9 +140,8 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
     // by the abstraction of CommandBasedBunyipsOpMode.
     @Override
     protected void periodic() {
-        // Uses .big() for HTML formatting. All telemetry objects made through .add() return a HtmlItem.
-        telemetry.add("Left Claw: " + (claws.isOpen(DualServos.ServoSide.LEFT) ? "Open" : "Closed")).big();
-        telemetry.add("Right Claw: " + (claws.isOpen(DualServos.ServoSide.RIGHT) ? "Open" : "Closed")).big();
+        telemetry.add("Left Claw: %", claws.isOpen(DualServos.ServoSide.LEFT) ? "Open" : "Closed").big();
+        telemetry.add("Right Claw: %", claws.isOpen(DualServos.ServoSide.RIGHT) ? "Open" : "Closed").big();
     }
 }
 ```
