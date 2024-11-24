@@ -23,6 +23,14 @@ To demonstrate the connection between subsystems and OpMode interactions, a simp
 ## Iterative TeleOp
 The iterative TeleOp is the simplest form and is fairly self-explanatory. Most input/output reactionary code is handled with minimal levels of abstraction.
 ```java
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.BunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.DualServos;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.HoldableActuator;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive.SimpleMecanumDrive;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+
 /**
  * A basic TeleOp that doesn't use command-based functions.
  * This is modelled after the basic robot from the robot configuration page.
@@ -101,6 +109,13 @@ Below is a TeleOp implementing the same functionality as the iterative TeleOp. N
 
 Using the hardware-only RobotConfig example:
 ```java
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.CommandBasedBunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.DualServos;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.HoldableActuator;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive.SimpleMecanumDrive;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.HolonomicDriveTask;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+
 /**
  * Basic Command-based TeleOp.
  * This is modelled after the basic robot from the robot configuration page.
