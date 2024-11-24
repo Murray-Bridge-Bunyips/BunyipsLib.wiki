@@ -28,15 +28,25 @@ Ensure to review the Geometry section of the [Paradigms](https://github.com/Murr
 
 # Components
 >[!TIP]
->Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner and BunyipsLib components interact with each other.
-
-## RoadRunner Drives
-### MecanumDrive
-#### MecanumGains
-### TankDrive
-#### TankGains
+>Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner drive and BunyipsLib components interact with each other.
 ## Localizers
-### 
+The four main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these four standard localizers below.
+### MecanumLocalizer (default for MecanumDrive)
+Uses the IMU and four Mecanum wheel encoders to localize the robot. Does not require localizer-specific parameters.
+### TankLocalizer (default for TankDrive)
+Uses the left and right sets of wheel encoders to localize the robot. Does not require localizer-specific parameters.
+### ThreeWheelLocalizer
+Uses three dead wheels (two parallel, one perpendicular) to localize the robot. Offers faster loop times compared to the TwoWheelLocalizer. Uses an instance of `ThreeWheelLocalizer.Params` to define the `par0Ticks`, `par1Ticks`, and `perpXTicks` fields (found during Tuning).
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/d6db6447-2910-43bd-ba9c-b361ea83e434" width="50%">
+</div>
+
+### TwoWheelLocalizer
+Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize the robot. Uses an instance of `TwoWheelLocalizer.Params` to define the `parYTicks` and `perpXTicks` fields (found during Tuning).
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/e9c3feed-cc0d-4f2a-9007-0a8efd8da987" width="50%" />
+</div>
+
 ## Accumulators
 ### Accumulator (default)
 Accumulates pose based on updates by the Localizer and performs no other changes.
@@ -46,7 +56,51 @@ Uses a configured `AprilTag` processor to relocalize the robot pose, internally 
 A standard accumulator with restrictions/clamps on where the robot pose is able to be positioned, such as restricting the pose to the field to allow for relocalization by running into a wall.
 ### PeriodicIMUAccumulator
 Periodically polls the IMU every time period you define to set the current pose of the robot to the IMU heading. Useful for relocalizing three-wheel odometry.
+
+## Setting Localizers and Accumulators
+To set a desired localizer and accumulator, pass them as arguments to the `withLocalizer()` and `withAccumulator()` methods.
+An example for a `MecanumDrive` using a `ThreeWheelLocalizer` and `PeriodicIMUAccumulator` is shown using a generic RobotConfig:
+```java
+// definitions for driveModel, motionProfile, mecanumGains, and localiserParams are defined during tuning
+drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, hw.imu, hardwareMap.voltageSensor)
+        .withLocalizer(new ThreeWheelLocalizer(driveModel, localiserParams, hw.dwleft, hw.dwright, hw.dwx))
+        .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
+```
 # Tuning
+Tuning is the most significant step when using RoadRunner. Tuning allows the correct coefficients to be selected for feedforward, feedback, and localization controls. As of RoadRunner v1.0.0, the tuning process has been simplified down to several regressions, eliminating the need for the overly complex tuning process of older versions. The official docs for tuning is located at https://rr.brott.dev/docs/v1-0/tuning/.
+
+>[!TIP]
+>Many of the tuning procedures requires the use of FtcDashboard. Review FtcDashboard in the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
+
+To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.tuning/-road-runner-tuning-op-mode/index.html). You will be given access to one method override, which should return the `RoadRunnerDrive` instance you wish to tune.
+
+>[!IMPORTANT]
+>If you are using a custom Accumulator, consider switching back to the default by temporarily commenting it out! Accumulators other than the default are not useful in the tuning process and can cause your tuning to be inaccurate or wrong. Ensure to set the Localizer you wish to use.
+
+```java
+import androidx.annotation.NonNull;
+
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.RoadRunnerDrive;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.tuning.RoadRunnerTuningOpMode;
+
+@TeleOp(name = "RoadRunner Tuning")
+public class RoadRunnerTuning extends RoadRunnerTuningOpMode {
+    @NonNull
+    @Override
+    protected RoadRunnerDrive getDrive() {
+        Robot robot = new robot();
+        robot.init(this);
+        return robot.drive; // robot.drive is using a standard Accumulator, with Localizer configured
+    }
+}
+```
+
+>[!CAUTION]
+>If you're using a RobotConfig (like the example above), you must pass `this` as a parameter to `init()`, as the config is not being run from the context of a BunyipsOpMode. A helpful exception will be thrown if you forget this parameter.
+# Path Follower Mode (Mecanum)
+# Task Builder
 # Tips and Troubleshooting
 
 ###### Credit for materials on this page goes to the creators of RoadRunner at ACME Robotics (https://rr.brott.dev/), and the resources at https://learnroadrunner.com/!
