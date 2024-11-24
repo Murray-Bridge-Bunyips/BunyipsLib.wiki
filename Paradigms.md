@@ -172,7 +172,7 @@ Several other utility methods exist on the `Task` class to compose the task to i
 Several utility classes offered from the RoadRunner library are used in various places to represent geometry on the robot. These classes are also used within BunyipsLib to centralise functionality and to only rely on one source of reference frame. Elementary knowledge of vectors is the only prerequisite.
 
 >[!TIP]
->The `Geometry` util class has assistance methods for managing geometry objects.
+>The `Geometry` util class has assistance methods for managing geometry objects, and the `Cartesian` and `Controls` classes handle conversion from Cartesian/gamepad vectors to Robot vectors.
 
 ## Reference frame
 The reference frame of the robot is based on the Robot Coordinate System, which is mapped as +X being forward, +Y being left, and +θ being anticlockwise. This reference frame is derived from being situated facing forward on the Unit Circle, and is used in all implementations of vector and pose operations across BunyipsLib. A figure is shown below mapping this relationship from a birds-eye view of a robot.
