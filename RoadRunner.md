@@ -374,6 +374,7 @@ This routine follows a basic spline from the centre of the field to the tile on 
 ## Path follower mode
 ## Error thresholds
 # Task Builder
+# Pose Mapping
 # Tips and Troubleshooting
 
 
