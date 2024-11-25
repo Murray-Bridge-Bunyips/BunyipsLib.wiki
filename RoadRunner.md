@@ -273,7 +273,7 @@ DriveModel driveModel = new DriveModel.Builder()
 ```
 
 ### Dead Wheels
-###### Goal: determine `DriveModel` field `trackWidthTicks` and odometry wheel locations (`perpXTicks`, etc.) empirically
+###### Goal: determine `DriveModel` field `trackWidthTicks` and odometry `Params` fields (`perpXTicks`, etc.) empirically
 
 Go to http://192.168.43.1:8080/tuning/dead-wheel-angular-ramp.html and click the “Latest” button. Copy the kS and kV values from ForwardRampLogger into the appropriate boxes and click the “update” button. Use the instructions from the `ForwardRampLogger` analysis to fill in `trackWidthTicks` in `DriveModel` and the wheel position in your localizer `Params` object.
 
@@ -302,12 +302,48 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 >[!IMPORTANT]
 >To get an accurate `trackWidthTicks` value, you need accurate values for `kS` and `kV`. 
 
-## TODO: man fft
+## ManualFeedforwardTuner (all)
+###### Goal: Fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
+This routine repeatedly drives forward and back `DISTANCE` units, giving you an opportunity to finalize the feedforward parameters.
+
+To adjust the feedforward components on the dashboard, under the Configuration tab adjust the "[RR] Tuning" subsection fields `tuningMotionProfile_kS`, `tuningMotionProfile_kV`, and `tuningMotionProfile_kA` entries. A refresh of the page while the OpMode is active may be required if these fields are null or not visible.
+
+Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMode, and graph vref against v0. Set kA to a small value like 0.0000001 and slowly increase it by a factor of ten until it starts affecting the plot. Try to make the two lines in chart as close together as possible.
+
+>[!TIP]
+>At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
+
+## ManualFeedbackTuner (all)
+###### Goal: Tune the `MecanumGains`/`TankGains` coefficients
+This routine also goes back and forth DISTANCE units but using combined feedforward and feedback.
+
+Use this opportunity to tune the feedforward parameters of your trajectory following controller.
+
+>[!TIP]
+>If the robot goes off course, you can take over control by holding down the right bumper. Releasing will start following a straight line trajectory from the current robot pose forward.
+
+### MecanumDrive
+There are two gains for each travel direction (forward, lateral, heading). The first (“position gain”) is like the proportional term of a position PID, and the second (“velocity gain”) is like the derivative term of a position PID. Here are some tips:
+- Focus on tuning one parameter at a time.
+- Start by setting a small value like 1 and adjust from there.
+- Nudge the robot to introduce disturbances and watch them be corrected.
+- Skip the velocity gains unless you know what you’re doing.
+
+### TankDrive
+The two Ramsete gains shouldn’t need much tuning. According to the [FRC Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/ramsete.html), “Larger values of bBar make convergence more aggressive like a proportional term whereas larger values of zeta provide more damping in the response.”
+
+## SplineTest (all)
+This routine follows a basic spline from the centre of the field to the tile on the far left wall. This step verifies all steps of tuning.
+>[!IMPORTANT]
+>The Spline Test is simply a normal trajectory! You can test your own trajectories and get straight into Autonomous if you'd like if this path is implausible.
+
+**You're all done!** Ensure the values for tuning are saved to the robot configuration. If you make any major hardware changes to the robot, including weight changes, tuning may have to be done again. Tuning is a process that gets faster the more you do it, so get used to it.
 
 # Extra Mecanum Options
 ## Path follower mode
 ## Error thresholds
 # Task Builder
 # Tips and Troubleshooting
+
 
 ###### Credit for materials on this page goes to the creators of RoadRunner at ACME Robotics (https://rr.brott.dev/), and the resources at https://learnroadrunner.com/!
