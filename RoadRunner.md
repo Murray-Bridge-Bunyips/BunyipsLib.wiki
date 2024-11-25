@@ -1,7 +1,7 @@
 RoadRunner (Road Runner) is a motion planning library, written for the FTC robotics competition. Designed primarily for autonomous robotic movement, it allows for complex path following and generation while maintaining control of velocity and acceleration. This enables bots to have more accurate and advanced path following capabilities.
 
 >[!NOTE]
->RoadRunner is a significant portion of BunyipsLib, offering geometry utilities and forming the backbone for the trajectory builder. Several modifications have been made to the library to provide modular configuration steps, a type-safe unit system, an all-in-one tuning OpMode, and complete integrations with the core BunyipsLib [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms).
+>RoadRunner is a significant portion of BunyipsLib, offering geometry utilities and forming the backbone for the trajectory builder. Several modifications have been made to the library to provide modular configuration steps, a type-safe unit system, an all-in-one tuning OpMode, and complete integrations with the core BunyipsLib [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms). This article is the largest, as it is the most significant, so take some time to read up about the processes to familiarise yourself.
 
 # Terminology
 ## "Odometry" vs "Dead wheels"
