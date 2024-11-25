@@ -326,8 +326,11 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 >[!IMPORTANT]
 >To get an accurate `trackWidthTicks` value, you need accurate values for `kS` and `kV`. 
 
+## LocalizationTest (all)
+###### Goal: 
+
 ## ManualFeedforwardTuner (all)
-###### Goal: Fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
+###### Goal: fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
 This routine repeatedly drives forward and back `DISTANCE` units, giving you an opportunity to finalize the feedforward parameters.
 
 To adjust the feedforward components on the dashboard, under the Configuration tab adjust the "[RR] Tuning Parameters" subsection fields `tuningMotionProfile_kS`, `tuningMotionProfile_kV`, and `tuningMotionProfile_kA` entries. A refresh of the page while the OpMode is active may be required if these fields are null or not visible.
@@ -338,7 +341,7 @@ Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMod
 >At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
 
 ## ManualFeedbackTuner (all)
-###### Goal: Tune the `MecanumGains`/`TankGains` coefficients
+###### Goal: tune the `MecanumGains`/`TankGains` coefficients
 This routine also goes back and forth DISTANCE units but using combined feedforward and feedback.
 
 Use this opportunity to tune the feedforward parameters of your trajectory following controller.
@@ -363,13 +366,21 @@ These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tun
 >A browser page refresh may be required if you only see null fields for the tank gains. The MecanumGains fields should remain null.
 
 ## SplineTest (all)
+###### Goal: verify complete tuning process
 This routine follows a basic spline from the centre of the field to the tile on the far left wall. This step verifies all steps of tuning.
 >[!IMPORTANT]
 >The Spline Test is simply a normal trajectory! You can test your own trajectories and get straight into Autonomous if you'd like if this path is implausible.
 
 **You're all done!** Ensure the values for tuning are saved to the robot configuration. If you make any major hardware changes to the robot, including weight changes, tuning may have to be done again. Tuning is a process that gets faster the more you do it, so get used to it.
 
-# Additional Parameters
+# Adjusting Robot Constraints
+After configuring and tuning your robot, you should set up the suitable constraints. These are exposed as fields on `MotionProfile`, and include setting your maximum default velocity and acceleration constraints. An object below shows the setting of new defaults.
+```java
+```
+>[!TIP]
+>Using the `LocalizationTest`
+
+The base defaults for RoadRunner are a max velocity of 40 in/s, symmetric accel limit of 30 in/s, max angular velocity of 170 deg/s, and max angular acceleration of 180 deg/s.
 # Extra Mecanum Options
 ## Path follower mode
 ## Error thresholds
