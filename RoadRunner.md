@@ -68,7 +68,31 @@ drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, 
 ```
 
 ## Defining LazyImu
+RoadRunner is the only place in BunyipsLib where the `LazyImu` instance has to be used for defining the IMU. Instead of defining an IMU in your config as an `IMU` instance, you will need to define it as a `LazyImu`. A `LazyImu` wraps an `IMU` instance and delays initialisation until the `.get()` method is called on it.
+
+>[!NOTE]
+>The `LazyImu` does not support construction via passing in an instance of an already instantiated `IMU` instance, so the `LazyImu` must be defined at the config level. The underlying instance can still be accessed via the `.get()` call.
+
+To define a `LazyImu` in a RobotConfig, you can use the `getLazyImu()` method. See the official [IMU configuration guide](https://ftc-docs.firstinspires.org/en/latest/programming_resources/imu/imu.html#configure-imu) for specific IMU initialisation orientations.
+```java
+hw.imu = getLazyImu(
+        "imu",
+        new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.UP, // Use the correct orientation depending on your robot!
+                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT
+        )
+);
+```
+
 ## Defining Dead Wheels
+Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRunner, this is represented by the `RawEncoder`.
+In RobotConfig, to define dead wheels, you can simply use the `getHardware()` method.
+```java
+// Deadwheels may be connected to motor ports as well! This is perfectly fine to do as directionality is unaffected on the actual motor.
+hw.dwleft = getHardware("br", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
+hw.dwright = getHardware("fl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
+hw.dwx = getHardware("bl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.REVERSE));
+```
 
 # Tuning
 Tuning is the most significant step when using RoadRunner. Tuning allows the correct coefficients to be selected for feedforward, feedback, and localization controls. As of RoadRunner v1.0.0, the tuning process has been simplified down to several regressions, eliminating the need for the overly complex tuning process of older versions. The official docs for tuning is located at https://rr.brott.dev/docs/v1-0/tuning/.
@@ -175,9 +199,9 @@ This routine is simply a version of `ForwardPushTest` that measures leftward mot
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
-    // ...
-    .setLateralInPerTick(distIn / ticksTravelled)
-    .build();
+        // ...
+        .setLateralInPerTick(distIn / ticksTravelled)
+        .build();
 ```
 You can use the same utility methods from previously for setting custom unit per ticks, but do note a raw decimal `lateralInPerTick` value for these parameters is required for tuning later.
 
@@ -246,9 +270,9 @@ When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and 
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
-    // ...
-    .setLateralInPerTick(lateralInPerTick)
-    .build();
+        // ...
+        .setLateralInPerTick(lateralInPerTick)
+        .build();
 ```
 
 >[!IMPORTANT]
@@ -267,9 +291,9 @@ Go to http://192.168.43.1:8080/tuning/drive-encoder-angular-ramp.html and click 
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
-    // ...
-    .setTrackWidthTicks(trackWidthTicks)
-    .build();
+        // ...
+        .setTrackWidthTicks(trackWidthTicks)
+        .build();
 ```
 
 ### Dead Wheels
@@ -281,9 +305,9 @@ Go to http://192.168.43.1:8080/tuning/dead-wheel-angular-ramp.html and click the
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
-    // ...
-    .setTrackWidthTicks(trackWidthTicks)
-    .build();
+        // ...
+        .setTrackWidthTicks(trackWidthTicks)
+        .build();
 
 // For three-wheel
 ThreeWheelLocalizer.Params localiserParams = new ThreeWheelLocalizer.Params.Builder()
