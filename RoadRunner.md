@@ -395,10 +395,13 @@ MotionProfile motionProfile = new MotionProfile.Builder()
 ```
 
 >[!TIP]
->Using the `LocalizationTest` can assist in determining the maximum constraints of your robot, by looking at the PoseVelocity2d field that shows up in telemetry.
+>Using the `LocalizationTest` can assist in determining the maximum constraints of your robot, by looking at the PoseVelocity2d field that shows up in telemetry. All reported geometry units are in inches.
 
 The base defaults for RoadRunner are a max velocity of 40 in/s, symmetric accel limit of 30 in/s, max angular velocity of 170 deg/s, and max angular acceleration of 180 deg/s.
+
 # Extra Mecanum Options
+For the `MecanumDrive`, some additional options exist due to holonomic properties and since the Mecanum drive is the most commonly used drive. Further configurations may exist for future drives, but is up to the [Release cycle](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki#release-cycle).
+
 ## Path follower mode
 ## Error thresholds
 # Task Builder
