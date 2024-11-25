@@ -30,6 +30,8 @@ This wiki will cover more advanced features, such as vision, odometry, Autonomou
 
 Without this prerequisite, it will feel like learning calculus before you can count.
 
+## Release cycle
+
 ## Core ethos
 Many teams resort to other libraries to build highly effective OpModes. With many robots we built among our teams, we found a lot of the code we used was very repetitive, effectively rehashing the same components and subsystems. We also noticed many solutions offered by libraries, such as RoadRunner, were designed to be one-use. Static constants that apply to one robot, requiring multiple codebases to manage various teams. Design patterns that were highly one-and-done. For most teams, this is fine, but we wanted to do better.
 
