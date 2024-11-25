@@ -327,7 +327,12 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 >To get an accurate `trackWidthTicks` value, you need accurate values for `kS` and `kV`. 
 
 ## LocalizationTest (all)
-###### Goal: 
+###### Goal: verify robot localization
+Running the LocalizationTest, you should be able to control the robot using Gamepad 1.
+Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
+
+>[!WARNING]
+>If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly!
 
 ## ManualFeedforwardTuner (all)
 ###### Goal: fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
@@ -375,10 +380,22 @@ This routine follows a basic spline from the centre of the field to the tile on 
 
 # Adjusting Robot Constraints
 After configuring and tuning your robot, you should set up the suitable constraints. These are exposed as fields on `MotionProfile`, and include setting your maximum default velocity and acceleration constraints. An object below shows the setting of new defaults.
+
 ```java
+MotionProfile motionProfile = new MotionProfile.Builder()
+        // .setKv(...)
+        // .setKs(...)
+        // .setKa(...)
+        .setMaxWheelVel(FieldTilesPerSecond.of(2))
+        .setMinProfileAccel(FieldTilesPerSecondPerSecond.of(-4))
+        .setMaxProfileAccel(FieldTilesPerSecondPerSecond.of(8))
+        .setMaxAngVel(DegreesPerSecond.of(180))
+        .setMaxAngAccel(DegreesPerSecondPerSecond.of(270))
+        .build();
 ```
+
 >[!TIP]
->Using the `LocalizationTest`
+>Using the `LocalizationTest` can assist in determining the maximum constraints of your robot, by looking at the PoseVelocity2d field that shows up in telemetry.
 
 The base defaults for RoadRunner are a max velocity of 40 in/s, symmetric accel limit of 30 in/s, max angular velocity of 170 deg/s, and max angular acceleration of 180 deg/s.
 # Extra Mecanum Options
