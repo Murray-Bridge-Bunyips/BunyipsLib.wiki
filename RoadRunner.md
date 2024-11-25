@@ -306,7 +306,7 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 ###### Goal: Fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
 This routine repeatedly drives forward and back `DISTANCE` units, giving you an opportunity to finalize the feedforward parameters.
 
-To adjust the feedforward components on the dashboard, under the Configuration tab adjust the "[RR] Tuning" subsection fields `tuningMotionProfile_kS`, `tuningMotionProfile_kV`, and `tuningMotionProfile_kA` entries. A refresh of the page while the OpMode is active may be required if these fields are null or not visible.
+To adjust the feedforward components on the dashboard, under the Configuration tab adjust the "[RR] Tuning Parameters" subsection fields `tuningMotionProfile_kS`, `tuningMotionProfile_kV`, and `tuningMotionProfile_kA` entries. A refresh of the page while the OpMode is active may be required if these fields are null or not visible.
 
 Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMode, and graph vref against v0. Set kA to a small value like 0.0000001 and slowly increase it by a factor of ten until it starts affecting the plot. Try to make the two lines in chart as close together as possible.
 
@@ -328,9 +328,15 @@ There are two gains for each travel direction (forward, lateral, heading). The f
 - Start by setting a small value like 1 and adjust from there.
 - Nudge the robot to introduce disturbances and watch them be corrected.
 - Skip the velocity gains unless you know what you’re doing.
+These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tuningMecanumGains_XXX`.
+>[!NOTE]
+>A browser page refresh may be required if you only see null fields for these gains. The TankGains fields should remain null.
 
 ### TankDrive
 The two Ramsete gains shouldn’t need much tuning. According to the [FRC Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/ramsete.html), “Larger values of bBar make convergence more aggressive like a proportional term whereas larger values of zeta provide more damping in the response.”
+These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tuningTankGains_XXX`.
+>[!NOTE]
+>A browser page refresh may be required if you only see null fields for these gains. The MecanumGains fields should remain null.
 
 ## SplineTest (all)
 This routine follows a basic spline from the centre of the field to the tile on the far left wall. This step verifies all steps of tuning.
@@ -339,6 +345,7 @@ This routine follows a basic spline from the centre of the field to the tile on 
 
 **You're all done!** Ensure the values for tuning are saved to the robot configuration. If you make any major hardware changes to the robot, including weight changes, tuning may have to be done again. Tuning is a process that gets faster the more you do it, so get used to it.
 
+# Additional Parameters
 # Extra Mecanum Options
 ## Path follower mode
 ## Error thresholds
