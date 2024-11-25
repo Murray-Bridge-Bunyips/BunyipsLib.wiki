@@ -402,11 +402,21 @@ The base defaults for RoadRunner are a max velocity of 40 in/s, symmetric accel 
 # Extra Mecanum Options
 For the `MecanumDrive`, some additional options exist due to holonomic properties and since the Mecanum drive is the most commonly used drive. Further configurations may exist for future drives, but is up to the [Release cycle](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki#release-cycle).
 ## Path follower mode
+###### Implements https://rr.brott.dev/docs/v1-0/guides/path-following/
+To switch the paradigm from a time-based follower to a displacement trajectory follower, which will set the target to the closest point on the path (similar to Pure Pursuit), you can add an additional parameter to the `MecanumGains` object.
+```java
+MecanumGains mecanumGains = new MecanumGains.Builder()
+        // ...
+        .setPathFollowing(true)
+        .build();
+```
+All built trajectories will now follow the displacement follower, which may provide faster pushing towards the goal rather than performing a full motion profile per standard RoadRunner. Review more about this mode on the official docs linked above.
 
 ## Error thresholds
-
+###### Implements https://rr.brott.dev/docs/v1-0/guides/extra-correction/
 # Task Builder
 # Pose Mapping
+###### Implements https://rr.brott.dev/docs/v1-0/guides/pose-mapping/
 # Tips and Troubleshooting
 
 
