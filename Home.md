@@ -31,6 +31,9 @@ This wiki will cover more advanced features, such as vision, odometry, Autonomou
 Without this prerequisite, it will feel like learning calculus before you can count.
 
 ## Release cycle
+The release cycle of BunyipsLib follows a variant of semantic versioning, where changes are reflected by the change in numbering to the version. Features and other integrations to our library are based on what we need as a team, and while it does not include every possible built-in subsystem or feature for every conceivable robot component, it makes it so that BunyipsLib has many new features being integrated to fit our club needs.
+
+BunyipsLib is expected to work up until the [2027 control systems migration](https://www.firstinspires.org/sites/default/files/uploads/resource_library/frc/frc-ftc-RFP-2027-robot-controller.pdf), where new paradigms will replace the entire FTC control system (new "Mobile Robot Controller"). It may be the case after the 2027 migration, WPILib or another powerful library will take place and provide the features BunyipsLib provides today.
 
 ## Core ethos
 Many teams resort to other libraries to build highly effective OpModes. With many robots we built among our teams, we found a lot of the code we used was very repetitive, effectively rehashing the same components and subsystems. We also noticed many solutions offered by libraries, such as RoadRunner, were designed to be one-use. Static constants that apply to one robot, requiring multiple codebases to manage various teams. Design patterns that were highly one-and-done. For most teams, this is fine, but we wanted to do better.
