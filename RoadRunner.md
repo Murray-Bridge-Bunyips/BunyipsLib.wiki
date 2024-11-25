@@ -401,9 +401,10 @@ The base defaults for RoadRunner are a max velocity of 40 in/s, symmetric accel 
 
 # Extra Mecanum Options
 For the `MecanumDrive`, some additional options exist due to holonomic properties and since the Mecanum drive is the most commonly used drive. Further configurations may exist for future drives, but is up to the [Release cycle](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki#release-cycle).
-
 ## Path follower mode
+
 ## Error thresholds
+
 # Task Builder
 # Pose Mapping
 # Tips and Troubleshooting
