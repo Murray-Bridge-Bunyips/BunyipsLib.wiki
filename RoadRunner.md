@@ -330,13 +330,13 @@ There are two gains for each travel direction (forward, lateral, heading). The f
 - Skip the velocity gains unless you know what you’re doing.
 These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tuningMecanumGains_XXX`.
 >[!NOTE]
->A browser page refresh may be required if you only see null fields for these gains. The TankGains fields should remain null.
+>A browser page refresh may be required if you only see null fields for the Mecanum gains. The TankGains fields should remain null.
 
 ### TankDrive
 The two Ramsete gains shouldn’t need much tuning. According to the [FRC Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/ramsete.html), “Larger values of bBar make convergence more aggressive like a proportional term whereas larger values of zeta provide more damping in the response.”
 These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tuningTankGains_XXX`.
 >[!NOTE]
->A browser page refresh may be required if you only see null fields for these gains. The MecanumGains fields should remain null.
+>A browser page refresh may be required if you only see null fields for the tank gains. The MecanumGains fields should remain null.
 
 ## SplineTest (all)
 This routine follows a basic spline from the centre of the field to the tile on the far left wall. This step verifies all steps of tuning.
