@@ -484,7 +484,7 @@ If you wish to map the pose anyways, explicitly pass the pose parameter (the use
 You can review more about how the pose map impacts the coordinates on the official docs linked above.
 
 # Tips and Troubleshooting
-## 1. When I run a trajectory, the robot races off into a random direction!
+### 1. When I run a trajectory, the robot races off into a random direction!
 This can be due to a few problems, the most common offender is **failing to set the initial pose of the robot**. By default, the robot pose is situated at (x=0,y=0,r=0), the center of the field.
 ```java
 // ❌ Initial pose not set, the robot will use feedback controllers to aggressively correct forward-left then return back to the origin
