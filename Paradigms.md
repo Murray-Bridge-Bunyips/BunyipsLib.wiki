@@ -169,7 +169,10 @@ taskOne.race(taskTwo); // Alternative construction
 ### Deferred task (DynamicTask)
 While not a task group in the conventional sense, the `DynamicTask` is still a composed task. The DynamicTask takes in a lambda function that returns a task, effectively a reference to building a task, and then executes the construction process when the task is executed.
 
-This is useful for tasks that rely on runtime conditions to function properly.
+>[!TIP]
+>`AutonomousBunyipsOpMode` supports the addition of DynamicTasks easily with a variant to the `add()` method called `defer()`
+
+Deferred tasks are useful for tasks that rely on runtime conditions to function properly.
 ```java
 // let reportCurrentTimeTask() be a task that returns the delta time of the task runtime since construction
 Task a = reportCurrentTimeTask(); // time = 0s
