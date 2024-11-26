@@ -431,7 +431,7 @@ drive = new MecanumDrive(/* ... */)
                InchesPerSecond.of(0.1), // min translational vel consideration threshold
                Degrees.of(0.5), // max angular error
                DegreesPerSecond.of(2) // min angular vel consideration threshold
-       ))
+       ));
 ```
 >[!TIP]
 >To disable extra error thresholding, you can use `.withErrorThresholds(ErrorThresholds.NONE)`
