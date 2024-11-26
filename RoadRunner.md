@@ -648,10 +648,10 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
 ```
 
 https://github.com/user-attachments/assets/a2996379-dcf0-4d09-bd0b-7a49ebbfa0dd
->Note: asymmetric deacceleration is not displayed in this specific visualisation, `splineToSplineHeading` does not impact this
+>Note: asymmetric deacceleration is not displayed in this specific visualisation; `splineToSplineHeading` does not impact this
 
 ## Integrating with tasks
-Once your trajectory has been built using the builder methods above, there are a few more builder and finialising methods you can use to transform this into a `Task` to use. The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib.
+Once your trajectory has been built using the builder methods above, there are a few more builder and finalising methods you can use to transform this into a `Task` to use. The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib.
 ### 1. `withTimeout(Measure<Time>)`
 
 This method manually sets the timeout of the constructed task group. By default, this timeout is set to the trajectory time (if using timed trajectories), or is infinite if you're using the path follower.
