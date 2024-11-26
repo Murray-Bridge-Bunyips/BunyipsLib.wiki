@@ -166,6 +166,25 @@ taskOne.race(taskTwo); // Alternative construction
 // <note: if task 2 finished before task 1, task 1 would be finished when task 2 is finished>
 ```
 
+### Deferred task (DynamicTask)
+While not a task group in the conventional sense, the `DynamicTask` is still a composed task. The DynamicTask takes in a lambda function that returns a task, effectively a reference to building a task, and then executes the construction process when the task is executed.
+
+This is useful for tasks that rely on runtime conditions to function properly.
+```java
+// let reportCurrentTimeTask() be a task that returns the delta time of the task runtime since construction
+Task a = reportCurrentTimeTask(); // time = 0s
+Task b = new DynamicTask(this::reportCurrentTimeTask); // passing a reference to the task instead, time is not defined yet
+
+// delay 1s
+a.run(); // time = 1s
+// delay 1s
+a.run(); // time = 2s
+b.run(); // time = 0s
+// delay 1s
+a.run(); // time = 3s
+b.run(); // time = 1s
+```
+
 Several other utility methods exist on the `Task` class to compose the task to include wait durations (`after`), minimum execution duration (`forAtLeast`), and other useful compositions. Review the `Task` class methods and accompanying Javadoc to see options.
 
 # Geometry
