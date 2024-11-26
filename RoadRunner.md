@@ -448,23 +448,23 @@ Now that your robot is fully configured and ready to go, creating trajectories a
 ## Builder methods
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
-1. `withTimeout(Measure<Time>)`
+### 1. `withTimeout(Measure<Time>)`
 
 This method manually sets the timeout of the constructed task group. By default, this timeout is set to the trajectory time (if using timed trajectories), or is infinite if you're using the path follower.
 
-2. `withName(String)`
+### 2. `withName(String)`
 
 This method sets the name of the trajectory to show up in telemetry and other places. By default, this will be a description of the trajectory segments, which could get long and messy! Making names for your trajectories can help provide more concise telemetry.
 
-3. `build()`
+### 3. `build()`
 
 This method returns the built trajectory as an `ActionTask`. This `Task` functions as any other task. The built task is attached to the `BunyipsSubsystem` it was built on.
 
-4. `withPriority(AutonomousBunyipsOpMode.TaskPriority)`
+### 4. `withPriority(AutonomousBunyipsOpMode.TaskPriority)`
 
 For AutonomousBunyipsOpMode, you can mention where the `addTask()` call will add the trajectory in the queue. This functions equivaneltly to the `addFirst`, and `addLast` methods of AutonomousBunyipsOpMode.
 
-5. `addTask()`
+### 5. `addTask()`
 
 This method is a utility that will auto-build the trajectory and attempt to add it to the `AutonomousBunyipsOpMode` task queue statically. This reduces the need to call `add(drive.makeTrajectory().build())`, although if used in composition with other tasks, `build()` will still need to be used (see below). This method throws an exception if not used in the context of an AutonomousBunyipsOpMode.
 
