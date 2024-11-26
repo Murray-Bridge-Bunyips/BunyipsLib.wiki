@@ -89,7 +89,7 @@ hw.imu = getLazyImu(
 Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRunner, this is represented by the `RawEncoder`.
 In RobotConfig, to define dead wheels, you can simply use the `getHardware()` method.
 ```java
-// Deadwheels may be connected to motor ports as well! This is perfectly fine to do as directionality is unaffected on the actual motor.
+// Deadwheels can be connected to ports with other motors on them! This is perfectly fine to do as directionality is unaffected on the actual motor.
 hw.dwleft = getHardware("br", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
 hw.dwright = getHardware("fl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
 hw.dwx = getHardware("bl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.REVERSE));
