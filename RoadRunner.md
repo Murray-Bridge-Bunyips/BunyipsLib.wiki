@@ -477,7 +477,7 @@ drive.makeTrajectory()
 ```
 
 >[!TIP]
->The `Vel` and `Accel` utility classes can assist with making constraints.
+>The `Vel` and `Accel` utility classes can assist with making constraints. Custom constraints can also be made as per [this](https://rr.brott.dev/docs/v1-0/guides/variable-constraints/#custom-constraints) section of the official docs (in units of inches).
 
 ## Builder methods
 ### `waitFor(Double, Time)` and `waitSeconds(Double)`
@@ -617,7 +617,7 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
 https://github.com/user-attachments/assets/34f5eb1b-ac76-4de2-af46-d9c0b479d838
 
 ### `splineToConstantHeading(Vector2d, Distance, Double, Angle)`
-Moves to the specified coordinates in a spline path while keeping the robot heading constant.
+Moves to the specified coordinates in a spline path while keeping the robot heading constant. Changing the shape of the spline can be done by adjusting the last angle parameter (tangent).
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
         .setTangent(0, Degrees)
@@ -626,6 +626,17 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
 ```
 
 https://github.com/user-attachments/assets/4c723ba4-77da-4b69-8d04-e91dd9e9c17c
+
+### `splineToLinearHeading(Vector2d, Distance, Double, Angle)`
+Moves to the specified coordinates in a spline path while linearly interpolating robot heading seperately. Changing the shape of the spline can be done by adjusting the last angle parameter (tangent). The second angle adjusts the interpolation of the robot heading.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
+        .setTangent(0, Degrees)
+        .splineToLinearHeading(new Vector2d(48, 48), Inches, 0, Degrees, 90, Degrees)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/4de15d21-602f-450b-9033-ce5542b0a211
 
 
 
