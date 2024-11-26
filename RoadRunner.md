@@ -445,7 +445,7 @@ You can review more about this correction on the official docs linked above.
 # Task Builder
 Now that your robot is fully configured and ready to go, creating trajectories and making them into Task instances is the next step.
 
-## Builder methods
+## Construction
 In order to construct a trajectory, a `TaskBuilder` instance is used. This instance can be accessed through any RoadRunner drive using the `makeTrajectory` method.
 
 The following commands use a builder pattern to construct a RoadRunner path. The methods elaborated here can be combined to form full trajectories. References found throughout this section come from the [Cookbook](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html), with additions to include the unit system of BunyipsLib.
@@ -454,13 +454,32 @@ The following commands use a builder pattern to construct a RoadRunner path. The
 > See the accompanying API documentation for this builder [here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner/-task-builder/index.html).
 
 ### Unit system
-All builder methods support BunyipsLib units, to allow for units other than the inch and radian to be used. These are optional parameters - passing in regular parameters as per the standard RoadRunner `TrajectoryBuilder` will work for most of the old methods (most examples shown in the [Complete Reference Guide](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html) work as-is).
+All builder methods support BunyipsLib units, to allow for units other than the inch and radian to be used. These are optional parameters - passing in regular parameters as per the standard RoadRunner `TrajectoryBuilder` will work for most of the old methods (most examples shown in the [Complete Reference Guide](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html) work as-is). Kotlin users using the builder may need to pass in hints to the parameters if using implicit arguments (e.g. `Vector2d(0, 0), heading = PI / 2`)
 
 >[!IMPORTANT]
->The only exceptions to builder methods come from ones that take in `Pose2d` instances, which have been adjusted to use a drop-in `Vector2d` and `Double` component as two arguments instead of one. This change was made as `Pose2d` instances could not be adjusted if their units needed conversion.
+>The only changed construction to builder methods come from ones that take in `Pose2d` instances, which have been adjusted to use a drop-in `Vector2d` and `Double` component as two arguments instead of one. This change was made as `Pose2d` instances could not be adjusted if their units needed conversion. See also the changes to constraints.
 
-All references here will use the unit system - implicit construction without units assumes inches and radians as per standard RoadRunner.
+All references here will use the unit system - implicit construction without units assumes inches and radians as per standard RoadRunner. 
 
+### Constraints changes
+Since there are now many overloads required for a unit system, the parameters to pass in new velocity and acceleration constraints has been moved back into two builder methods, `setVelConstraints` and `setAccelConstraints` (also `reset` methods to revert to default).
+
+These work the same as they did in RoadRunner 0.5.6. By setting constraints, all future builder calls will now respect those constraints, as shown:
+```java
+drive.makeTrajectory()
+        .setVelConstraints(Vel.ofMax(5, InchesPerSecond))
+        // builder instructions here will respect 5 inches per second max velocity, default ang vel
+        .setAccelConstraints(Accel.ofMax(2, InchesPerSecondPerSecond).andMin(-2, InchesPerSecondPerSecond)
+        // builder instructions here will respect 5 in/s PLUS plus-minus 2 in/s/s accel constraints, default ang vel+accel
+        .resetVelConstraints()
+        .resetAccelConstraints()
+        // back to default constraints
+```
+
+>[!TIP]
+>The `Vel` and `Accel` utility classes can assist with making constraints.
+
+## Builder methods
 ### `waitFor(Double, Time)` and `waitSeconds(Double)`
 >[!CAUTION]
 >Ensure that you are using `waitFor`/`waitSeconds` and not `wait()`. All Java objects have a `wait()` function which causes the current thread to wait until another thread invokes a `notify()` or `notifyAll()` method. See further details in the [Oracle JavaDoc](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#wait()). We don't care for this function, but it does show up as a suggestion.
