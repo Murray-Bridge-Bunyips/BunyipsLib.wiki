@@ -493,8 +493,27 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees) // starts at 0,0 f
         .turn(-30, Degrees) // 30 degrees CW
         .waitFor(5, Seconds) // Robot will wait 5 seconds before continuing
         .turn(30, Degrees) // 30 degrees CCW
-        .addTask(); // result shown below
+        .addTask(); // result below
 ```
+https://github.com/user-attachments/assets/6e4d2f0a-c5ac-4071-a709-851086d89c39
+
+### `turnTo(Double, Angle)`
+Turns the robot to the specified angle. This is a global operation, so calling `turnTo(90, Degrees)` twice will turn the robot to 90 degrees and then by 0 degrees as it is already at 90 degrees.
+
+>[!IMPORTANT]
+>By default, the robot will turn in the shortest direction to the specified heading. For 180-degree turns, this is ambiguous, so you can add or subtract a very small value (`+ 1.0e-6`) to flip the direction. This seems cursed, but it is the best method.
+
+```java
+// implicit unit demonstration
+drive.makeTrajectory(new Vector2d(0, 0), Math.PI / 6) // both can be omitted as they are already inches and radians
+        .turnTo(Math.PI) // radians is the default unit so the type can be omitted
+        .turnTo(Math.PI / 6) // 30 degrees in radians
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/b407b6b5-5976-4dc6-863a-d91582f01308
+
+
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
