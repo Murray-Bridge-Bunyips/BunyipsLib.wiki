@@ -576,7 +576,37 @@ drive.makeTrajectory(initial) // initial parameter can actually be omitted here 
     .strafeTo(new Vector2d(0, 0))
     .addTask();
 ```
+
 >[!TIP]
 >Always use FtcDashboard and the Field view to see what the robot is attempting. The blue circle when a trajectory is active indicates where the robot thinks it is, and the green circle is what the robot is trying to do.
+
+### 2. The implicit constructor makes a trajectory from where the robot was initially, not where it is now!
+The implicit `makeTrajectory()` call will capture the current pose of the robot **at the time the trajectory is created.**
+This means if you call it expecting to be progressed along the path at the new robot pose, the entire trajectory will try
+to correct back to wherever the initial pose was.
+
+This is not ideal, and requires you to pass in an actual pose where the trajectory should start from.
+
+#### Solution 1. Pass a pose to the builder
+This is the proper way to resolve this problem, as the implicit pose is far too stale to use if you experience this problem.
+
+You can review splicing poses between builders in the above section, or you can simply supply the start yourself.
+Solution 2 offers a solution if knowing the current pose is not possible.
+
+#### Solution 2. Use a task deferral
+It is much more recommended to use Solution 1 when dealing with pose splicing, however, you can use a `DynamicTask` (or the `defer` method of `AutonomousBunyipsOpMode` or `Task`) if desired to start the trajectory from the robot's current position.
+
+>[!WARNING]
+>Task deferrals are tasks that are built at runtime, so the trajectory is not evaluated until the task is run. However, this approach may induce noticeable lag in your trajectories, as they need to build at runtime which can take some milliseconds.
+
+A deferral makes the value for lastKnownPosition correct to be the position of the robot, as the trajectory is evaluated with the last pose being set. An example is provided below for an `AutonomousBunyipsOpMode`.
+
+```java
+defer(() -> robot.drive.makeTrajectory() // initial pose will now be the current position of the robot when the task is run
+               // ...
+               .build()); // this DynamicTask is added to the queue and will build the task when it is run
+```
+
+Deferrals are also useful for other applications, such as making trajectories that are dependent on runtime information, such as the TEAM PROP from CENTERSTAGE.
 
 ###### Credit for materials on this page goes to the creators of RoadRunner at ACME Robotics (https://rr.brott.dev/), and the resources at https://learnroadrunner.com/!
