@@ -550,7 +550,17 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
 
 https://github.com/user-attachments/assets/2cfb01bb-f3d3-411f-82a3-f980867daff4
 
-###
+### ``strafeToLinearHeading(Vector2d, Distance, Double, Angle)`
+Moves to the specified coordinates while linearly interpolating heading between the current heading and specified target heading. Linear interpolation refers to constantly incrementing towards the target angle.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .strafeToLinearHeading(new Vector2d(36, 36), Inches, 90, Degrees)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/780f1369-dbdf-4ea8-871d-c8e88e7562e3
+
+### ``
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
         .addTask(); // result below
