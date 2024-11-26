@@ -450,11 +450,25 @@ In order to construct a trajectory, a `TaskBuilder` instance is used. This insta
 
 The following commands use a builder pattern to construct a RoadRunner path. The methods elaborated here can be combined to form full trajectories. References found throughout this section come from the [Cookbook](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html), with additions to include the unit system of BunyipsLib.
 
+>[!TIP]
+> See the accompanying API documentation for this builder [here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner/-task-builder/index.html).
+
+### Unit system
+All builder methods support BunyipsLib units, to allow for units other than the inch and radian to be used. These are optional parameters - passing in regular parameters as per the standard RoadRunner `TrajectoryBuilder` will work for most of the old methods (most examples shown in the [Complete Reference Guide](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html) work as-is).
+
+>[!IMPORTANT]
+>The only exceptions to builder methods come from ones that take in `Pose2d` instances, which have been adjusted to use a drop-in `Vector2d` and `Double` component as two arguments instead of one. This change was made as `Pose2d` instances could not be adjusted if their units needed conversion.
+
+All references here will use the unit system - implicit construction without units assumes inches and radians as per standard RoadRunner.
+
 ### `waitFor(Double, Time)` and `waitSeconds(Double)`
 >[!CAUTION]
 >Ensure that you are using `waitFor`/`waitSeconds` and not `wait()`. All Java objects have a `wait()` function which causes the current thread to wait until another thread invokes a `notify()` or `notifyAll()` method. See further details in the [Oracle JavaDoc](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#wait()). We don't care for this function, but it does show up as a suggestion.
 
 ```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .turn(
+        .waitFor(5, Seconds)
 ```
 
 ## Integrating with tasks
