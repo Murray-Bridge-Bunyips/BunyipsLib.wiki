@@ -447,7 +447,15 @@ Now that your robot is fully configured and ready to go, creating trajectories a
 
 ## Builder methods
 In order to construct a trajectory, a `TaskBuilder` instance is used. This instance can be accessed through any RoadRunner drive using the `makeTrajectory` method.
-Todo
+
+The following commands use a builder pattern to construct a RoadRunner path. The methods elaborated here can be combined to form full trajectories. References found throughout this section come from the [Cookbook](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html), with additions to include the unit system of BunyipsLib.
+
+### `waitFor(Double, Time)` and `waitSeconds(Double)`
+>[!CAUTION]
+>Ensure that you are using `waitFor`/`waitSeconds` and not `wait()`. All Java objects have a `wait()` function which causes the current thread to wait until another thread invokes a `notify()` or `notifyAll()` method. See further details in the [Oracle JavaDoc](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#wait()). We don't care for this function, but it does show up as a suggestion.
+
+```java
+```
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
