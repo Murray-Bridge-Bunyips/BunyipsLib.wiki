@@ -508,8 +508,8 @@ one.fresh() // starts at (10, 0, 0)
 ### Splicing using a `Reference<Pose2d>`
 Sometimes, calling fresh and manually managing builders is not ideal, especially if there are many nested/grouped tasks involved and you don't want to rearrange your code structure. You can optionally use a `Reference` from BunyipsLib which will store the end spliced pose inside of it when the trajectory is built.
 
-You must define your own Reference, then pass it into `build()` or `addTask()` for it to be filled. Chaining trajectories can be done with the same Reference.
-````java
+You must define your own `Reference`, then pass it into `build()` or `addTask()` for it to be filled. Chaining trajectories can be done with the same `Reference`.
+```java
 Reference<Pose2d> last = Reference.of(new Pose2d(0, 0, 0)); // initial pose
 
 drive.makeTrajectory(last.get())
