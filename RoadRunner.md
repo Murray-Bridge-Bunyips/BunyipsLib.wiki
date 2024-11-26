@@ -513,7 +513,32 @@ drive.makeTrajectory(new Vector2d(0, 0), Math.PI / 6) // both can be omitted as 
 
 https://github.com/user-attachments/assets/b407b6b5-5976-4dc6-863a-d91582f01308
 
+### `setTangent(Double, Angle)`
+Sets the path tangent to use for the next builder instructions. This allows the next called methods on the builder to be run at arbitrary tangents.
 
+### `setReversed(Boolean)`
+Flips the trajectory path direction to traverse it backwards instead of forwards. Useful for splines that should be run with the robot
+running in reverse. Without running in reverse, spline trajectories will attempt to keep tangent and can cause inefficient hooks to form on your trajectory, as shown below:
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .splineTo(Vector2d(-48, -24), Inches, -90, Degrees)
+        .splineTo(Vector2d(-48, 0), 180, Degrees)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/fd7ec15b-aa17-4759-b51a-0a349bfba38a
+
+These can be corrected for by using `setReversed`, as shown:
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .setReversed(true)
+        .splineTo(Vector2d(-48, -24), Inches, -90, Degrees) // this spline will run backwards
+        .setReversed(false)
+        .splineTo(Vector2d(-48, 0), 180, Degrees) // continue forward
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/a827a711-2aaa-42d4-a957-a14f823b4854
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
