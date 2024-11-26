@@ -160,3 +160,22 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
     }
 }
 ```
+
+# Creating Autonomous
+To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. This provides the `Task` infrastructure (like the ones used from the Command-Based TeleOp) to execute a queue of tasks sequentially. The key methods to know how to use in `AutonomousBunyipsOpMode` are:
+```java
+add(Task); // adds a task to the queue
+addAtIndex(Int, Task); // variant to add at a specific index (0 indexed), also supports Runnable instances
+run(Runnable); // implicitly constructs a RunTask to add to the queue, supports a second parameter for task name
+defer(Supplier<Task>); // implicitly constructs a DynamicTask to add to the queue
+deferAtIndex(Int, Supplier<Task>); // same as addAtIndex but with defer
+wait(Double, Time); // implicitly constructs a WaitTask to add to the queue
+addFirst(Task); // adds the task to the very head of the queue
+addLast(Task); // adds the task to the very tail of the queue
+removeAtIndex(Int); // remove a task at an index
+remove(Task); // remove a task instance from the queue
+// other variants exist such as deferLast, etc...
+```
+Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
+
+## Dynamic selection
