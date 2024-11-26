@@ -540,6 +540,22 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
 
 https://github.com/user-attachments/assets/a827a711-2aaa-42d4-a957-a14f823b4854
 
+### `strafeTo(Vector2d, Distance)` and `strafeToConstantHeading(Vector2d, Distance)`
+Moves to the specified coordinates while maintaining heading. `strafeTo` and `strafeToConstantHeading` are equivalent methods.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .strafeTo(new Vector2d(2, -2), FieldTiles) // 1 field tile is 24 inches
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/2cfb01bb-f3d3-411f-82a3-f980867daff4
+
+###
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .addTask(); // result below
+```
+
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
 ### 1. `withTimeout(Measure<Time>)`
