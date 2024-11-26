@@ -491,11 +491,14 @@ This can be due to a few problems, the most common offender is **failing to set 
 drive.makeTrajectory(new Pose2d(30, 30, 0))
     .strafeTo(new Vector2d(0, 0))
     .addTask();
+```
 
+Instead, use the `setPose` method to update the Accumulator first. If you're using a StartingConfiguration, this is as simple as setting the pose to the result of `.toFieldPose()`, then using an implicit `makeTrajectory()` call.
+```java
 // ✅ Initial pose is set, the robot will travel backwards and right in a continuous motion
 Pose2d initial = new Pose2d(30, 30, 0);
 drive.setPose(initial);
-drive.makeTrajectory(initial)
+drive.makeTrajectory(initial) // initial parameter can actually be omitted here as it is known implicitly
     .strafeTo(new Vector2d(0, 0))
     .addTask();
 ```
