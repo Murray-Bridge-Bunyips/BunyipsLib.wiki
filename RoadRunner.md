@@ -446,7 +446,9 @@ You can review more about this correction on the official docs linked above.
 Now that your robot is fully configured and ready to go, creating trajectories and making them into Task instances is the next step.
 
 ## Builder methods
-todo
+In order to construct a trajectory, a `TaskBuilder` instance is used. This instance can be accessed through any RoadRunner drive using the `makeTrajectory` method.
+Todo
+
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
 ### 1. `withTimeout(Measure<Time>)`
