@@ -434,13 +434,36 @@ drive = new MecanumDrive(/* ... */)
        ))
 ```
 >[!TIP]
->To disable error thresholding, you can use `.withErrorThresholds(ErrorThresholds.NONE)`
+>To disable extra error thresholding, you can use `.withErrorThresholds(ErrorThresholds.NONE)`
 
 You can review more about this correction on the official docs linked above.
 
 # Task Builder
+Now that your robot is fully configured and ready to go, creating trajectories and making them into Task instances is the next step.
+
 # Pose Mapping
 ###### Implements https://rr.brott.dev/docs/v1-0/guides/pose-mapping/
+In many seasons of FTC, the field is often a reflection or other transformation depending on what alliance the robot is located. This leads to two trajectories - often with the same coordinates but some inverted - to be developed.
+
+A pose map can alleviate the trouble of adjusting coordinates for mirrored or otherwise mappable trajectories.
+To use one, simply pass an extra argument into the `makeTrajectory` method on your RoadRunner drive.
+
+The PoseMap is especially useful in combination with the AutonomousBunyipsOpMode `selectedOpMode` used on a `StartingConfiguration`, as shown:
+```java
+// in the context of AutonomousBunyipsOpMode onReady
+StartingConfiguration.Position startingPosition = (StartingConfiguration.Position) selectedOpMode.require();
+
+PoseMap poseMap = startingPosition.isBlue() ? new SymmetricPoseMap() : new IdentityPoseMap();
+drive.makeTrajectory(initialPose, poseMap)
+    // trajectory here will be flipped depending on the selected alliance
+    .addTask();
+```
+
+>[!TIP]
+>There are three built-in PoseMaps, being the `IdentityPoseMap` (default), the `SymmetricPoseMap`, and `MirroredPoseMap`. The IdentityPoseMap performs no mapping, and is the default implicit option. The SymmetricPoseMap flips the alliance side rotationally, for fields such as the INTO THE DEEP field, while the MirroredPoseMap reflects over the alliance axis, such as the CENTERSTAGE field.
+
+You can review more about how the pose map impacts the coordinates on the official docs linked above.
+
 # Tips and Troubleshooting
 
 
