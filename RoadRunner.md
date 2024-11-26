@@ -647,7 +647,8 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
         .addTask(); // result below
 ```
 
-https://github.com/user-attachments/assets/da32cc0c-56a9-4fc4-8fb6-94224e1a4ec3
+https://github.com/user-attachments/assets/a2996379-dcf0-4d09-bd0b-7a49ebbfa0dd
+>Note: asymmetric deacceleration is not followed in this visualisation - it is applied in real paths
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
