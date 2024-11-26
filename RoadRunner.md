@@ -595,7 +595,39 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
 
 https://github.com/user-attachments/assets/0068c884-3e3c-481c-bdff-89fd7bf6bb32
 
-###
+### `splineTo(Vector2d, Distance, Double, Angle)`
+Moves to the specified coordinates in a spline path while following a tangential heading interpolator.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
+        .splineTo(new Vector2d(48, 48), Inches, 90, Degrees)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/29774687-48fa-4087-b41e-fecd58536544
+
+### `splineTo(Vector2d, Distance, Double, Angle)` with tangent
+Follows the spline while maintaining the tangent heading.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
+        .setTangent(0, Degrees) // spline heading is at 0 degrees
+        .splineTo(new Vector2d(48, 48), Inches, 90, Degrees)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/34f5eb1b-ac76-4de2-af46-d9c0b479d838
+
+### `splineToConstantHeading(Vector2d, Distance, Double, Angle)`
+Moves to the specified coordinates in a spline path while keeping the robot heading constant.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
+        .setTangent(0, Degrees)
+        .splineToConstantHeading(new Vector2d(48, 48), Inches, 90, Degrees)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/4c723ba4-77da-4b69-8d04-e91dd9e9c17c
+
+
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
