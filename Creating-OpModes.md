@@ -178,4 +178,6 @@ remove(Task); // remove a task instance from the queue
 ```
 Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
 
+## Simple tasks in Auto
 ## Dynamic selection
+## RoadRunner full Auto
