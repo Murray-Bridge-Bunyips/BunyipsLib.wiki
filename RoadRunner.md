@@ -585,7 +585,7 @@ The implicit `makeTrajectory()` call will capture the current pose of the robot 
 This means if you call it expecting to be progressed along the path at the new robot pose, the entire trajectory will try
 to correct back to wherever the initial pose was.
 
-This is not ideal, and requires you to pass in an actual pose where the trajectory should start from.
+This is not ideal, and there are two ways this problem can be solved:
 
 #### Solution 1. Pass a pose to the builder
 This is the proper way to resolve this problem, as the implicit pose is far too stale to use if you experience this problem.
