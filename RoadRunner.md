@@ -550,7 +550,7 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
 
 https://github.com/user-attachments/assets/2cfb01bb-f3d3-411f-82a3-f980867daff4
 
-### ``strafeToLinearHeading(Vector2d, Distance, Double, Angle)`
+### `strafeToLinearHeading(Vector2d, Distance, Double, Angle)`
 Moves to the specified coordinates while linearly interpolating heading between the current heading and specified target heading. Linear interpolation refers to constantly incrementing towards the target angle.
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
@@ -560,11 +560,40 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
 
 https://github.com/user-attachments/assets/780f1369-dbdf-4ea8-871d-c8e88e7562e3
 
-### ``
+### `strafeToSplineHeading(Vector2d, Distance, Double, Angle)`
+Moves to the specified coordinates while spline interpolating heading between the current heading and specified target heading. Spline
+interpolation refers to incrementing towards the angle in a curved fashion.
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .strafeToSplineHeading(new Vector2d(36, 36), Inches, 90, Degrees)
         .addTask(); // result below
 ```
+
+https://github.com/user-attachments/assets/cd105a64-47c7-4887-8989-79d79c917dbb
+
+### `lineToX(Double, Distance)` and `lineToXConstantHeading(Double, Distance)`
+>[!WARNING]
+>It is highly recommended to use a `strafeTo` with an X component rather than a `lineToX`! This is because if the heading is perpendicular to the robot is travelling, `lineToX` will throw an exception will be thrown as it is no longer orthogonal.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .lineToX(36, Inches)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/eac8be77-42a0-4af1-a485-85ac5142fa02
+
+### `lineToY(Double, Distance)` and `lineToYConstantHeading(Double, Distance)`
+>[!WARNING]
+>It is highly recommended to use a `strafeTo` with a Y component rather than a `lineToY`! This is because if the heading is perpendicular to the robot is travelling, `lineToY` will throw an exception will be thrown as it is no longer orthogonal.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
+        .lineToY(36, Inches)
+        .addTask(); // result below
+```
+
+https://github.com/user-attachments/assets/0068c884-3e3c-481c-bdff-89fd7bf6bb32
+
+###
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
