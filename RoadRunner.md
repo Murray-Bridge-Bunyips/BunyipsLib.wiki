@@ -469,7 +469,7 @@ These work the same as they did in RoadRunner 0.5.6. By setting constraints, all
 drive.makeTrajectory()
         .setVelConstraints(Vel.ofMax(5, InchesPerSecond))
         // builder instructions here will respect 5 inches per second max velocity, default ang vel
-        .setAccelConstraints(Accel.ofMax(2, InchesPerSecondPerSecond).andMin(-2, InchesPerSecondPerSecond)
+        .setAccelConstraints(Accel.ofMax(2, InchesPerSecondPerSecond).andMin(-2, InchesPerSecondPerSecond))
         // builder instructions here will respect 5 in/s PLUS plus-minus 2 in/s/s accel constraints, default ang vel+accel
         .resetVelConstraints()
         .resetAccelConstraints()
