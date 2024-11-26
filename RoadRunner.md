@@ -441,6 +441,10 @@ You can review more about this correction on the official docs linked above.
 # Task Builder
 Now that your robot is fully configured and ready to go, creating trajectories and making them into Task instances is the next step.
 
+## Builder methods
+## Chaining trajectories
+## Integrating with tasks
+
 # Pose Mapping
 ###### Implements https://rr.brott.dev/docs/v1-0/guides/pose-mapping/
 In many seasons of FTC, the field is often a reflection or other transformation depending on what alliance the robot is located. This leads to two trajectories - often with the same coordinates but some inverted - to be developed.
@@ -461,6 +465,17 @@ drive.makeTrajectory(initialPose, poseMap)
 
 >[!TIP]
 >There are three built-in PoseMaps, being the `IdentityPoseMap` (default), the `SymmetricPoseMap`, and `MirroredPoseMap`. The IdentityPoseMap performs no mapping, and is the default implicit option. The SymmetricPoseMap flips the alliance side rotationally, for fields such as the INTO THE DEEP field, while the MirroredPoseMap reflects over the alliance axis, such as the CENTERSTAGE field.
+
+## Implicit pose maps
+If using an implicit `makeTrajectory()` call (no pose argument) and you provide a PoseMap (`makeTrajectory(poseMap)`), an additional operation will be performed to doubly transform the pose to maintain global coordinates. This will pass the current pose of the robot into the pose mapping, then again when it is actually mapped to return to the original pose.
+
+>[!NOTE]
+>If your PoseMap is not idempotent, such that mapping the mapped pose does not return the original pose, this operation will fail. The default PoseMaps are idempotent.
+
+If you wish to map the pose anyways, explicitly pass the pose parameter (the used parameter in an implicit calling is `Storage.memory().lastKnownPosition`).
+
+>[!IMPORTANT]
+>_Why does this happen?_ When an implicit call to makeTrajectory() is made, it is assumed that the current pose of the robot at the time of calling will be used. As such, performing a PoseMap on this current pose will discard the fact that the current pose does not need to be mapped, and will cause unexpected behaviour.
 
 You can review more about how the pose map impacts the coordinates on the official docs linked above.
 
