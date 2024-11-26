@@ -628,7 +628,7 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
 https://github.com/user-attachments/assets/4c723ba4-77da-4b69-8d04-e91dd9e9c17c
 
 ### `splineToLinearHeading(Vector2d, Distance, Double, Angle)`
-Moves to the specified coordinates in a spline path while linearly interpolating robot heading seperately. Changing the shape of the spline can be done by adjusting the last angle parameter (tangent). The second angle adjusts the interpolation of the robot heading.
+Moves to the specified coordinates in a spline path while linearly interpolating robot heading separately. Changing the shape of the spline can be done by adjusting the last angle parameter (tangent). The second angle adjusts the linear interpolation target of the robot heading.
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
         .setTangent(0, Degrees)
@@ -638,7 +638,16 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
 
 https://github.com/user-attachments/assets/4de15d21-602f-450b-9033-ce5542b0a211
 
+### `splineToLinearHeading(Vector2d, Distance, Double, Angle)`
+Moves to the specified coordinates in a spline path while spline interpolating robot heading separately. Changing the shape of the spline can be done by adjusting the last angle parameter (tangent). The second angle adjusts the spline interpolation target of the robot heading.
+```java
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
+        .setTangent(0, Degrees)
+        .splineToSplineHeading(new Vector2d(48, 48), Inches, 0, Degrees, 90, Degrees)
+        .addTask(); // result below
+```
 
+https://github.com/user-attachments/assets/da32cc0c-56a9-4fc4-8fb6-94224e1a4ec3
 
 ## Integrating with tasks
 The `Action` system of RoadRunner has been transformed into the `Task` system of BunyipsLib. Once your trajectory has been built using the builder methods above, there are a few more builder methods you can use to transform this into a Task to use.
@@ -742,7 +751,7 @@ drive.makeTrajectory(initialPose, poseMap)
 If using an implicit `makeTrajectory()` call (no pose argument) and you provide a PoseMap (`makeTrajectory(poseMap)`), an additional operation will be performed to doubly transform the pose to maintain global coordinates. This will pass the current pose of the robot into the pose mapping, then again when it is actually mapped to return to the original pose.
 
 >[!NOTE]
->If your PoseMap is not idempotent, such that mapping the mapped pose does not return the original pose, this operation will fail. The default PoseMaps are idempotent.
+>If your PoseMap is not idempotent, such that mapping the mapped pose does not return the original pose, this operation will fail. The default three provided PoseMaps are idempotent.
 
 If you wish to map the pose anyways, explicitly pass the pose parameter (the used parameter in an implicit calling is `Storage.memory().lastKnownPosition`).
 
