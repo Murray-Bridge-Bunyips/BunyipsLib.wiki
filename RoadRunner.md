@@ -59,6 +59,7 @@ Periodically polls the IMU every time period you define to set the current pose 
 
 ## Setting Localizers and Accumulators
 To set a desired localizer and accumulator, pass them as arguments to the `withLocalizer()` and `withAccumulator()` methods.
+You do not have to call `withAccumulator` if you want to use a standard `Accumulator`, and you do not have to call `withLocalizer` if you want to use a standard `TankLocalizer` or `MecanumLocalizer` (depending on your drive instance)
 An example for a `MecanumDrive` using a `ThreeWheelLocalizer` and `PeriodicIMUAccumulator` is shown using a generic RobotConfig:
 ```java
 // definitions for driveModel, motionProfile, mecanumGains, and localiserParams are defined during tuning
@@ -410,10 +411,33 @@ MecanumGains mecanumGains = new MecanumGains.Builder()
         .setPathFollowing(true)
         .build();
 ```
-All built trajectories will now follow the displacement follower, which may provide faster pushing towards the goal rather than performing a full motion profile per standard RoadRunner. Review more about this mode on the official docs linked above.
+All built trajectories will now follow the displacement follower, which may provide faster pushing towards the goal rather than performing a full motion profile per standard RoadRunner. You can review more about this mode on the official docs linked above.
 
 ## Error thresholds
 ###### Implements https://rr.brott.dev/docs/v1-0/guides/extra-correction/
+Road Runner uses feedback control while following trajectories to correct for disturbances and end up in the desired final pose.
+However, the correction timing may be insufficient, as the feedback controllers may not have enough time to correct. Holonomic drivebases have the option of running the feedback controllers for some additional time after a trajectory has ended, to ensure the end pose is met.
+
+By default, BunyipsLib will allocate 0.5 seconds of extra stabilisation time, allowing a maximum error of 2 inches and 1 degree for stabilisation. There is an extra velocity cutoff where stabilisation will only propagate for velocities under 0.5 in/s and 5 deg/s.
+
+You can set your own error thresholding by passing an instance of `ErrorThresholds` into the MecanumDrive `withErrorThresholds`, as shown:
+```java
+drive = new MecanumDrive(/* ... */)
+       .withLocalizer(/* ... */)
+       .withAccumulator(/* ... */)
+       .withErrorThresholds(new ErrorThresholds(
+               Seconds.of(1), // stabilisation timeout buffer
+               Inches.of(1), // max translational error
+               InchesPerSecond.of(0.1), // min translational vel consideration threshold
+               Degrees.of(0.5), // max angular error
+               DegreesPerSecond.of(2) // min angular vel consideration threshold
+       ))
+```
+>[!TIP]
+>To disable error thresholding, you can use `.withErrorThresholds(ErrorThresholds.NONE)`
+
+You can review more about this correction on the official docs linked above.
+
 # Task Builder
 # Pose Mapping
 ###### Implements https://rr.brott.dev/docs/v1-0/guides/pose-mapping/
