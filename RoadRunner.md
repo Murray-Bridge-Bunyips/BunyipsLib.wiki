@@ -469,6 +469,59 @@ For AutonomousBunyipsOpMode, you can mention where the `addTask()` call will add
 This method is a utility that will auto-build the trajectory and attempt to add it to the `AutonomousBunyipsOpMode` task queue statically. This reduces the need to call `add(drive.makeTrajectory().build())`, although if used in composition with other tasks, `build()` will still need to be used (see below). This method throws an exception if not used in the context of an AutonomousBunyipsOpMode.
 
 ## Chaining trajectories
+In AutonomousBunyipsOpMode, trajectories often have to be chained among other tasks. For example, running two tasks at the same time with a drive instance can be accomplished with:
+```java
+add(
+    new ParallelTaskGroup(
+        drive.makeTrajectory(/* ... */)
+            // ...
+            .build(),
+        new OtherTask()
+    )
+)
+```
+or more concisely with the `Task` utility:
+```java
+add(drive.makeTrajectory(/* ... */)
+        // ...
+        .build()
+        .with(new OtherTask()));
+```
+functioning as any other task would in the BunyipsLib `Task` system.
+
+Sometimes, capturing the end pose of each spliced trajectory may be desired. This pose may be needed in two separate tasks between other robot actions, and there are two main ways of doing this.
+
+### Built-in `fresh()` method
+The `fresh()` method can be called on a `TaskBuilder` to return a new instance of a builder that is situated at the endpoint of the current builder, as shown:
+```java
+TaskBuilder one = drive.makeTrajectory(new Pose2d(0, 0, 0))
+        // ...
+        .lineToX(10);
+
+add(one.build()); // runs from (0,0,0) to (10,0,0)
+
+one.fresh() // starts at (10, 0, 0)
+        .lineToY(10)
+        .addTask(); // runs from (10,0,0) to (10,10,0)
+```
+
+### Splicing using a `Reference<Pose2d>`
+Sometimes, calling fresh and manually managing builders is not ideal, especially if there are many nested/grouped tasks involved and you don't want to rearrange your code structure. You can optionally use a `Reference` from BunyipsLib which will store the end spliced pose inside of it when the trajectory is built.
+
+You must define your own Reference, then pass it into `build()` or `addTask()` for it to be filled. Chaining trajectories can be done with the same Reference.
+````java
+Reference<Pose2d> last = Reference.of(new Pose2d(0, 0, 0)); // initial pose
+
+drive.makeTrajectory(last.get())
+        .lineToX(10)
+        .addTask(last); // saves last spliced pose (10,0,0) to last
+
+drive.makeTrajectory(last.get()) // last.get() returns Pose2d(10,0,0)
+        .lineToY(10)
+        .addTask(last); // runs from (10,0,0) to (10,10,0)
+
+// last.get() now returns Pose2d(10,10,0)
+```
 
 # Pose Mapping
 ###### Implements https://rr.brott.dev/docs/v1-0/guides/pose-mapping/
