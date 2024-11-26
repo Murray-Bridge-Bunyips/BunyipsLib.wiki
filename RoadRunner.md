@@ -481,13 +481,19 @@ drive.makeTrajectory()
 
 ## Builder methods
 ### `waitFor(Double, Time)` and `waitSeconds(Double)`
+Suspends the trajectory and waits for the inputted amount of time before continuing.
 >[!CAUTION]
 >Ensure that you are using `waitFor`/`waitSeconds` and not `wait()`. All Java objects have a `wait()` function which causes the current thread to wait until another thread invokes a `notify()` or `notifyAll()` method. See further details in the [Oracle JavaDoc](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#wait()). We don't care for this function, but it does show up as a suggestion.
 
+### `turn(Double, Angle)`
+Turns the robot +angle counter-clockwise by the specified angle. This is a delta operation, so calling `turn(90, Degrees)` twice will turn the robot a full 180 degrees at the end of its trajectory.
+
 ```java
-drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
-        .turn(
-        .waitFor(5, Seconds)
+drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees) // starts at 0,0 facing 30 degrees CCW
+        .turn(-30, Degrees) // 30 degrees CW
+        .waitFor(5, Seconds) // Robot will wait 5 seconds before continuing
+        .turn(30, Degrees) // 30 degrees CCW
+        .addTask(); // result shown below
 ```
 
 ## Integrating with tasks
