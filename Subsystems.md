@@ -24,7 +24,7 @@ SimpleMecanumDrive simpleMecanumDrive = new SimpleMecanumDrive(hw.fl, hw.bl, hw.
 ## [MecanumDrive](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-mecanum-drive/index.html) and [TankDrive](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-tank-drive/index.html)
 The standard MecanumDrive and TankDrive classes are used in conjunction with RoadRunner v1.0 to provide localization and tasks to run RoadRunner trajectories. These instances will always be running localization and accumulation in the background, and are moreso the standard drive instances to use in BunyipsLib. More information regarding trajectories is covered in the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) section.
 ```java
-// See RoadRunner section for more information on driveMode, motionProfile, IMU, and mecanumGains parameters,
+// See RoadRunner section for more information on driveModel, motionProfile, IMU, and mecanumGains parameters,
 // as well as configuring the localizer and accumulator using withLocalizer and withAccumulator.
 MecanumDrive mecanumDrive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, hw.lazyImu, hardwareMap.voltageSensor);
 TankDrive tankDrive = new TankDrive(driveModel, motionProfile, tankGains, Arrays.asList(hw.fl, hw.bl), Arrays.asList(hw.fr, hw.br), hw.lazyImu, hardwareMap.voltageSensor);
