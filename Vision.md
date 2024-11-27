@@ -55,8 +55,44 @@ This processor can then be attached to a `Vision` instance to receive updates, a
 
 ## Colour Processing
 ### [ColourThreshold](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-threshold/index.html)
+A modern processor for colour-processed object detection, including erosion, dilation, blur, thresholding, and Perspective-N-Point processing based on set thresholds. The ColourThreshold is abstract. To construct one, extend it, and call the various `set` methods in the constructor to configure your processor. Public static fields should be used to allow for FtcDashboard tuning with `@Config`. An example is provided below.
 >[!TIP]
->Integrated vision processors pre-calibrated for the INTO THE DEEP and CENTERSTAGE seasons are available in the `vision.processors` package.
+>Integrated vision processors pre-calibrated for the INTO THE DEEP and CENTERSTAGE seasons are available in the `vision.processors` package. Below is an excerpt from one of the integrated vision processors.
+```java
+@Config
+public class YellowSample extends ColourThreshold {
+    public static Scalar LOWER_YCRCB = new Scalar(0, 150, 0);
+    public static Scalar UPPER_YCRCB = new Scalar(255, 255, 90);
+    public static double MIN_AREA = 10; // min threshold percent
+    public static double MAX_AREA = 20; // max threshold percent
+    public static boolean SHOW_MASKED_INPUT = false;
+
+    public YellowSample() {
+        setColourSpace(ColourSpace.YCrCb); // using ycrcb colour space
+        setContourAreaMinPercent(() -> MIN_AREA);
+        setContourAreaMaxPercent(() -> MAX_AREA);
+        setLowerThreshold(() -> LOWER_YCRCB);
+        setUpperThreshold(() -> UPPER_YCRCB);
+        setBoxColour(Color.YELLOW); // outline
+        setShowMaskedInput(() -> SHOW_MASKED_INPUT); // camera view filter mask
+        setErodeSize(3.5); // px
+        setDilateSize(3.5); // px
+        setBlurSize(3); // px
+        setExternalContoursOnly(true); // no nested contours
+        setPnP(Centimeters.of(9), Centimeters.of(3.5)); // real world obj dimensions
+    }
+
+    @Override
+    @NonNull
+    public String getId() {
+        return "yellowsample"; // used for processor selection on FtcDashboard and to tie data to an ID
+    }
+}
+```
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/9f7dca3a-b84f-4a5b-9f14-cf34c4ecd308" width="50%" />
+</div>
+
 #### [MultiColourThreshold](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-multi-colour-threshold/index.html)
 #### [ColourTunerOpMode](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-colour-tuner-op-mode/index.html)
 ### [ColourLocator](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-locator/index.html)
