@@ -197,10 +197,20 @@ However, this approach is highly repetitive and can get confusing for your drive
 3. When the user selects the button, the `onReady` function is called with a `Reference` to the object they selected (and was passed into `setOpModes`) and the selected button
 4. The logic in the `onReady` function that you will implement handles the different cases for OpModes, including alliance side, position, etc.
 
+If `setOpModes` is not defined, `onReady` is called instantly after `onInitialise` and the corresponding `Reference` is null.
+
 `setOpModes` is an easy way of defining your own `UserSelection` and running it asynchronously, waiting for it to finish in the init-phase. See the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)) to learn about the internals and asynchronous nature of the selection process (which can also be used to define an init-task in TeleOp for any user selections, although rarer).
 
 >[!NOTE]
 >This user selection process does not affect any other tasks that occur during init! It runs completely separately and will not affect the process of your init procedure. `onReady` is guaranteed to be called as soon as the `UserSelection` object is finished (whether by button or init completion)
+
+An example using strings is shown below.
+```java
+```
+
+The `StartingConfiguration` class can also be used, as `UserSelection` supports any type of object. This class provides more information than a simple string, and can hold information such as Alliance, Initial Pose, and any other additional user flags. An example is provided below.
+```java
+```
 
 ## RoadRunner-integrated full Auto
 Review the RoadRunner page for how to set up and tune a RoadRunner drive to make trajectories.
