@@ -103,6 +103,30 @@ MultiColourThreshold mct = new MultiColourThreshold(new BlueSample(), new Neutra
 </div>
 
 #### [ColourTunerOpMode](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-colour-tuner-op-mode/index.html)
+Utility OpMode for `ColourThreshold` processors to tune the thresholds live with the help of a gamepad. Does not require FtcDashboard as it can run purely with the Camera Stream! To make one of these tuning OpModes, simply supply your camera instance and desired ColourThresholds to tune:
+```java
+@TeleOp(name = "Tune Colours", group = "Utility")
+public class TuneColours extends ColourTunerOpMode {
+    @NonNull
+    @Override
+    protected CameraName setCamera() {
+        return hardwareMap.get(WebcamName.class, "webcam");
+    }
+
+    @NonNull
+    @Override
+    protected ColourThreshold[] setThresholdsToTune() {
+        return new ColourThreshold[]{
+                new BlueSample(),
+                new NeutralSample(),
+                new RedSample()
+        };
+    }
+}
+```
+
+Instructions will show on telemetry regarding the adjustment of tuning using the gamepad when this OpMode is run.
+
 ### [ColourLocator](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-locator/index.html)
 ### [ColourSensor](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-sensor/index.html)
 
