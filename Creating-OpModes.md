@@ -248,6 +248,9 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
 }
 ```
 
+>[!CAUTION]
+>Methods such as `forAtLeast`, `until`, and any other task composing action will **not** be added to the queue if you compose it using the return value of `add`, rather than inside of the parameter. Be careful with your use of brackets!
+
 ## Dynamic selection
 Sometimes, the starting position of the robot needs to be known, or other information only available at runtime needs to be accounted for in your OpModes. These are called OpMode variants, and the conventional way of doing this was by creating a fully separate OpMode with a different name.
 
