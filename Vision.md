@@ -94,6 +94,14 @@ public class YellowSample extends ColourThreshold {
 </div>
 
 #### [MultiColourThreshold](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-multi-colour-threshold/index.html)
+Composite `ColourThreshold` that combines the results of thresholds to provide them in one singular instance.
+```java
+MultiColourThreshold mct = new MultiColourThreshold(new BlueSample(), new NeutralSample(), new RedSample());
+```
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/1ff99cf0-dfec-4acd-ac82-8db68788dda3" width="50%" />
+</div>
+
 #### [ColourTunerOpMode](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-colour-tuner-op-mode/index.html)
 ### [ColourLocator](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-locator/index.html)
 ### [ColourSensor](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-sensor/index.html)
