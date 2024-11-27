@@ -273,7 +273,10 @@ public class Robot extends RobotConfig {
 }
 ```
 > [!WARNING]
-> If you improperly configure a device, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
+> If you try to call `getHardware` on a device that doesn't exist, a warning will be displayed on the Driver Station at runtime. This will not crash your OpMode as it usually would (as BunyipsLib will try to handle this exception and continue execution), but it is important to configure these devices properly.
+
+>[!CAUTION]
+>When defining hardware, you must put the object as a class member **AND initialise it in the `onRuntime()` method**. Your hardware will be null otherwise, so don't forget.
 
 ## Significance of RobotConfig
 Many elements of BunyipsLib are related to the configuration of subsystems and various coefficients. These definitions - if relevant - should be kept in the RobotConfig, and various elements of the Wiki will reference a RobotConfig when referring to configuration aspects.
