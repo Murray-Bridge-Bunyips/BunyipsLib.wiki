@@ -9,6 +9,13 @@ Vision is a key component of FTC challenges, often reserved for the most advance
 Review the API docs for Vision (linked above) to see all the available methods for managing processor instances.
 
 ## [Processor](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-processor/index.html)
+The `Processor` is the key part of the Vision system, and represents a `VisionProcessor` from the SDK. It exposes OpenCV methods for you to use, as well as providing utilities for camera dimensions, a bitmap for FtcDashboard, and a system for data throughput using a generic type.
+
+A `VisionData` derivative is returned by all processors in the `getData` method, which are lists of data classes that are periodically updated as the processor instance is updated. A flowchart is provided to show this connection.
+
+
+
+Processors are abstract and are extended into general-purpose processors. BunyipsLib has a few integrated processors that provide all the vision processing you would ever need (see below section) as a simple component you instantiate.
 
 ## [SwitchableVisionSender](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-switchable-vision-sender/index.html)
 The SwitchableVisionSender is used internally by the Vision instance through the preview methods to stream a camera feed to the dashboard.
