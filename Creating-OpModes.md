@@ -179,5 +179,30 @@ remove(Task); // remove a task instance from the queue
 Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
 
 ## Simple tasks in Auto
+This example will use a `HoldableActuator` and `SimpleMecanumDrive` to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section. 
+```java
+```
+
 ## Dynamic selection
-## RoadRunner full Auto
+Sometimes, the starting position of the robot needs to be known, or other information only available at runtime needs to be accounted for in your OpModes. These are called OpMode variants, and the conventional way of doing this was by creating a fully separate OpMode with a different name.
+
+However, this approach is highly repetitive and can get confusing for your drive team. Instead, the `setOpModes` function of `AutonomousBunyipsOpMode` can assist in dynamic selection of OpModes.
+
+>[!TIP]
+>It is recommended to follow a convention for Autonomous OpModes, being that one OpMode should be named the *objective* of the OpMode, such as "Place Two Samples", rather than "Auto Left", which describes where the robot is, not what it will do. To describe location, the dynamic selection system should be used, not the other way around.
+
+`setOpModes` works as follows:
+1. Objects, which can be enum values, strings, or most commonly `StartingConfiguration` objects are passed to the `setOpModes` function in init
+2. The user is prompted to select a value with a gamepad button on OpMode initialisation, if any `setOpModes` calls were made
+3. When the user selects the button, the `onReady` function is called with a `Reference` to the object they selected (and was passed into `setOpModes`) and the selected button
+4. The logic in the `onReady` function that you will implement handles the different cases for OpModes, including alliance side, position, etc.
+
+`setOpModes` is an easy way of defining your own `UserSelection` and running it asynchronously, waiting for it to finish in the init-phase. See the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)) to learn about the internals and asynchronous nature of the selection process (which can also be used to define an init-task in TeleOp for any user selections, although rarer).
+
+>[!NOTE]
+>This user selection process does not affect any other tasks that occur during init! It runs completely separately and will not affect the process of your init procedure. `onReady` is guaranteed to be called as soon as the `UserSelection` object is finished (whether by button or init completion)
+
+## RoadRunner-integrated full Auto
+Review the RoadRunner page for how to set up and tune a RoadRunner drive to make trajectories.
+```java
+```
