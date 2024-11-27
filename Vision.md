@@ -128,6 +128,13 @@ public class TuneColours extends ColourTunerOpMode {
 Instructions will show on telemetry regarding the adjustment of tuning using the gamepad when this OpMode is run.
 
 ### [ColourLocator](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-locator/index.html)
+BunyipsLib port of the SDK-integrated `ColorBlobLocatorProcessor`. The `ColourThreshold` is the modern version of this with more features and the ability to tune it dynamically. Since this is instance-based, the ID for this processor is denoted by `colourlocatorX`, where X is the ID of the processor starting from 0 and increments once per construction per OpMode.
+
+The [ColourBlob](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.data/-colour-blob/index.html) is used as the data class for this processor.
+
 ### [ColourSensor](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-sensor/index.html)
+BunyipsLib port of the SDK-integrated `PredominantColorProcessor`. Since this is instance-based, the ID for this processor is denoted by `coloursensorX`, where X is the ID of the processor starting from 0 and increments once per construction per OpMode.
+
+The [ColourSample](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.data/-colour-sample/index.html) is used as the data class for this processor.
 
 # Applications
