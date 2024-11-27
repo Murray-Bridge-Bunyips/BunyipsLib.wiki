@@ -401,4 +401,81 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 ## RoadRunner-integrated full Auto
 Review the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) page for how to set up and tune a RoadRunner drive to make trajectories.
 ```java
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Degrees;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Inches;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Milliseconds;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Radians;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration.blueLeft;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration.redLeft;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.acmerobotics.roadrunner.Vector2d;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.groups.ParallelTaskGroup;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration;
+
+@Autonomous(name = "Roads Are Being Run")
+public class RoadRunnerAuto extends AutonomousBunyipsOpMode {
+    private final Robot robot = new Robot();
+
+    @Override
+    protected void onInitialise() {
+        robot.init();
+        setOpModes(
+                blueLeft().tile(3.5).backward(Inches.of(2)), // Center of blue wall, touching
+                redLeft().tile(3.5).backward(Inches.of(2)) // Center of red wall, touching
+        );
+    }
+
+    @Override
+    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+        if (selectedOpMode == null) return;
+        StartingConfiguration.Position position = (StartingConfiguration.Position) selectedOpMode.require();
+
+        // Set the initial pose to the one specified by the user
+        robot.drive.setPose(position.toFieldPose());
+
+        // We can now build trajectories!
+        robot.drive.makeTrajectory()
+                .strafeTo(new Vector2d(24, 24), Inches)
+                .addTask(); // util to add the trajectory to the task list directly
+
+        // Or we can build trajectories with more complex paths and other actions to run in parallel
+        add(robot.drive.makeTrajectory(new Vector2d(24, 24), Inches, 0, Degrees)
+                // Do stuff
+                .splineToSplineHeading(new Vector2d(48, 48), Inches, 90, Degrees, 45, Degrees)
+                .build()
+                // Compose with ParallelTaskGroup and SequentialTaskGroup
+                .with(robot.actuator.tasks.goTo(600).then(robot.claws.tasks.openBoth())));
+
+        // Review the RoadRunner section for more information on how to use RoadRunner, and Paradigms
+        // to familiarise yourself with task composition.
+
+        // Closing the left claw is a great idea!
+        add(robot.claws.tasks.closeLeft());
+        // Just kidding, let's not queue that
+        removeLast();
+
+        // Servos set instantly, the tasks are instant, let's make a minimum delay so we can place things properly
+        add(robot.claws.tasks.closeBoth().forAtLeast(500, Milliseconds));
+
+        // Time to dance (this task is very useless in the real world), unless you have a need for an infinite
+        // task that homes the arm in both directions all the time
+        Task danceForever = robot.actuator.tasks.ceil().then(robot.actuator.tasks.home()).repeatedly();
+        // Get groovy
+        add(new ParallelTaskGroup(
+                danceForever,
+                robot.drive.makeTrajectory()
+                        .turn(9000, Radians) // May cause dizziness
+                        .build()
+        ));
+    }
+}
 ```
