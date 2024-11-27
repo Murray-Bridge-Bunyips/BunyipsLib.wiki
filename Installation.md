@@ -1,3 +1,6 @@
+>[!NOTE]
+>[BunyipsFTC](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC) users (members of the MBHS Student Robotics Club), BunyipsLib is already installed into the BunyipsFTC repo. All you need to do is create a new Gradle configuration for your robot by following the steps [here](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/00b2cb5023f2208f236757a5b6a98b1135684ade/TeamCode/Common/src/main/java/au/edu/sa/mbhs/studentrobotics/common/README.md). Other repositories should follow the installation instructions.
+
 BunyipsLib is distributed via a `git submodule`. This allows for direct source code modification by
 you, as BunyipsLib should work harmoniously with your codebase.
 
