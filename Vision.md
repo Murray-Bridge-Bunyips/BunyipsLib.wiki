@@ -49,6 +49,9 @@ AprilTag aprilTag = new AprilTag(builder -> {
 ```
 
 This processor can then be attached to a `Vision` instance to receive updates, and passed into the `AprilTagRelocalizingAccumulator` to relocalise.
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/607f4c5e-e9ed-4dbd-89cf-d73aaa5c05b8" width="50%" />
+</div>
 
 ## Colour Processing
 ### [ColourThreshold](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-threshold/index.html)
