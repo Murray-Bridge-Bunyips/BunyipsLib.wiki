@@ -13,7 +13,10 @@ The `Processor` is the key part of the Vision system, and represents a `VisionPr
 
 A `VisionData` derivative is returned by all processors in the `getData` method, which are lists of data classes that are periodically updated as the processor instance is updated. A flowchart is provided to show this connection.
 
-
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/4fb42a1c-638b-4845-9230-26645af9eb8d" width="80%" />
+</div>
+<br>
 
 Processors are abstract and are extended into general-purpose processors. BunyipsLib has a few integrated processors that provide all the vision processing you would ever need (see below section) as a simple component you instantiate.
 
