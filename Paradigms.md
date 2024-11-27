@@ -23,7 +23,7 @@ For Autonomous, a separate extension is used called `AutonomousBunyipsOpMode`, w
 
 A flowchart is provided to demonstrate the overhead connection between components from the SDK and components of BunyipsLib.
 <div align="center">
-    <img src="https://github.com/user-attachments/assets/dd727c4b-185e-45ec-888c-ac2a0a028c27" width="65%" />
+    <img src="https://github.com/user-attachments/assets/dd727c4b-185e-45ec-888c-ac2a0a028c27" width="80%" />
 </div>
 
 # Robot subsystems
