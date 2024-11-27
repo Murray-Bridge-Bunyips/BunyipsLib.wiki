@@ -11,6 +11,10 @@ Review the API docs for Vision (linked above) to see all the available methods f
 ## [Processor](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-processor/index.html)
 
 ## [SwitchableVisionSender](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-switchable-vision-sender/index.html)
+The SwitchableVisionSender is used internally by the Vision instance through the preview methods to stream a camera feed to the dashboard.
+It can be used manually, however, it is designed to run on another thread and due care is advised if you choose to do this manually. The `Threads` utility is used by `Vision` internally to provide the streaming service.
+
+Multiple instances of `Vision` are supported by the SwitchableVisionSender, and all registered processors and vision instances can be dynamically updated by index via an FtcDashboard configuration field.
 
 # Vision processors
 ## AprilTag
