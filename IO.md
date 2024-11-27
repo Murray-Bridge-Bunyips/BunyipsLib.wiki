@@ -11,3 +11,6 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 # Output
 ## Telemetry
 ## FtcDashboard
+## PID (Proportional-Integral-Derivative) controllers
+## Feedforward controllers
+## The Motor class
