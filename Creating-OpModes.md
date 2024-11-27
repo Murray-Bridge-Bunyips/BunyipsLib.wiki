@@ -181,6 +181,71 @@ Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLi
 ## Simple tasks in Auto
 This example will use a `HoldableActuator` and `SimpleMecanumDrive` (from an external example RobotConfig) to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section. 
 ```java
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Second;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.RunForTask;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.WaitTask;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.util.Geometry;
+
+@Autonomous(name = "Simple Auto")
+public class SimpleAuto extends AutonomousBunyipsOpMode {
+    private final Robot robot = new Robot();
+
+    @Override
+    protected void onInitialise() {
+        // Standard initialisation
+        robot.init();
+    }
+
+    @Override
+    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+        // Since we are not using setOpModes, the above parameters can be ignored
+
+        // Tasks should be added here, for example, this routine drives forward for 1 second
+        // Time drive is not advised for competition, but is useful for demonstration purposes
+        // 1. Queue a RunTask to set the power of the drive to 1
+        run(() -> robot.simpleDrive.setPower(Geometry.vel(1, 0, 0))); // setPower calls are non-blocking
+        // 2. Queue a WaitTask to wait for 1 second
+        wait(1, Second);
+        // 3. Queue a RunTask to set the power of the drive to 0
+        run(() -> robot.simpleDrive.setPower(Geometry.zeroVel()));
+
+        // The above code can also be written as a single RunForTask:
+        add(new RunForTask(Seconds.of(1),
+                () -> robot.simpleDrive.setPower(Geometry.vel(1, 0, 0)),
+                () -> robot.simpleDrive.setPower(Geometry.zeroVel())));
+
+        // More usefully, you can use tasks built-in to BunyipsLib, such as HoldableActuator ones
+        add(robot.actuator.tasks.goTo(400)); // Queues a task to go to 400 ticks then proceeds
+        add(robot.actuator.tasks.home()); // After going up to 400, home back to 0
+
+        // And as seen in the Paradigms, you can compose any type of task. All you have to do is wrap it in `add`
+        // Do note that add() returns the task back to you, but any changes such as composing it then will NOT
+        // be reflected in the task queue. This is because add has already fired
+        add(robot.actuator.tasks.goTo(400)).withTimeout(Seconds.of(3)); // This will work since timeouts are not task composure
+        add(robot.actuator.tasks.goTo(400)
+                .with(new WaitTask(3, Seconds))); // This will work since the WaitTask is composed with the goTo task
+        add(robot.actuator.tasks.goTo(400))
+                .with(new WaitTask(3, Seconds)); // WARNING! This will not compose since the add has already fired!
+
+        // Be very careful with your use of brackets and chaining, as it can lead to unexpected behaviour.
+    }
+
+    @Override
+    protected void periodic() {
+        // You can define any other standard activeLoop code here, just like CommandBasedBunyipsOpMode
+        // This method is optional and can be removed if not needed
+    }
+}
 ```
 
 ## Dynamic selection
