@@ -52,6 +52,7 @@ Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize 
 Accumulates pose based on updates by the Localizer and performs no other changes.
 ### AprilTagRelocalizingAccumulator
 Uses a configured `AprilTag` processor to relocalize the robot pose, internally uses Kalman filters to smoothen out and fuse readings.
+Read more about this accumulator configuration in the [Vision](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Vision) section.
 ### BoundedAccumulator
 A standard accumulator with restrictions/clamps on where the robot pose is able to be positioned, such as restricting the pose to the field to allow for relocalization by running into a wall.
 ### PeriodicIMUAccumulator
