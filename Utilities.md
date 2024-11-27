@@ -7,6 +7,8 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 # HTML and `Text`
 # Catch-all exception handler
 # Logcat
+# Memory
+# Filters
 # External programs
 ## RoadRunner Path Generator
 ## RoadRunner MeepMeep Path Visualiser
