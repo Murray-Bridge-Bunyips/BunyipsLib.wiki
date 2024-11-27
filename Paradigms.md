@@ -21,6 +21,11 @@ public class MyOpMode extends BunyipsOpMode {
 ```
 For Autonomous, a separate extension is used called `AutonomousBunyipsOpMode`, which extends `BunyipsOpMode` but instead implemements a queue for the Task system, as detailed below. Further information regarding OpModes is covered in the [Creating OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) section, which you can review later.
 
+A flowchart is provided to demonstrate the overhead connection between components from the SDK and components of BunyipsLib.
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/dd727c4b-185e-45ec-888c-ac2a0a028c27" width="65%" />
+</div>
+
 # Robot subsystems
 Subsystems are the basic unit of robot organisation in the task-based paradigm. They can also be used without the paradigm, offering a multi-paradigm approach for different skill level programmers. A subsystem is an abstraction for a collection of robot hardware that operates together as a unit.
 
