@@ -179,7 +179,7 @@ remove(Task); // remove a task instance from the queue
 Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
 
 ## Simple tasks in Auto
-This example will use a `HoldableActuator` and `SimpleMecanumDrive` to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section. 
+This example will use a `HoldableActuator` and `SimpleMecanumDrive` (from an external example RobotConfig) to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section. 
 ```java
 ```
 
@@ -206,6 +206,51 @@ If `setOpModes` is not defined, `onReady` is called instantly after `onInitialis
 
 An example using strings is shown below.
 ```java
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+
+@Autonomous(name = "My Cool Auto")
+public class MyAuto extends AutonomousBunyipsOpMode {
+    @Override
+    protected void onInitialise() {
+        // Do any other forms of normal initialisation here
+        
+        // List of options for the user to select from
+        setOpModes("Variant 1", "Variant 2", "Variant 3");
+    }
+
+    // onReady will be called once after the user has made a selection, or the START button is pressed, whichever comes first
+    @Override
+    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+        if (selectedOpMode == null) {
+            // User did not make a selection and pressed the start button
+            // Handle this case here
+            return;
+        }
+        
+        // Otherwise, we can cast the selectedOpMode to the correct type
+        // Reference.require() and Reference.get() are the same, but .require() throws an exception if the value is null 
+        String res = (String) selectedOpMode.require();
+        
+        switch (res) {
+            case "Variant 1":
+                // Do something
+                break;
+            case "Variant 2":
+                // Do something
+                break;
+            case "Variant 3":
+                // Do something
+                break;
+        }
+    }
+}
 ```
 
 The `StartingConfiguration` class can also be used, as `UserSelection` supports any type of object. This class provides more information than a simple string, and can hold information such as Alliance, Initial Pose, and any other additional user flags. An example is provided below.
