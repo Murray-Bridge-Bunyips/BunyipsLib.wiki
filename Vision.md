@@ -30,6 +30,26 @@ Multiple instances of `Vision` are supported by the SwitchableVisionSender, and 
 There are various integrated OpenCV processors to assist in the creation of OpModes. This includes all integrated vision pipelines to the SDK, such as AprilTag, and basic colour processing. The ColourThreshold is the BunyipsLib upgraded version of the basic colour locator.
 
 ## [AprilTag](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-april-tag/index.html)
+Scans for AprilTags and provides their data in the form of an AprilTagData instance.
+The AprilTagData schema can be found [here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.data/-april-tag-data/index.html). This instance can also be used for relocalization as per a `AprilTagRelocalizingAccumulator`, however, the robot-camera pose needs to be set. An example below demonstrates this process.
+```java
+AprilTag defaultAprilTag = new AprilTag(); // no parameters, using all defaults
+AprilTag aprilTag = new AprilTag(builder -> {
+    // extra builder parameters can optionally go in this lambda, including configuring the camera location for relocalization
+    builder.setSuppressCalibrationWarnings(true); // other builder config of the AprilTagProcessor can be done too
+    // utility builder for robot camera pose
+    builder = AprilTag.setCameraPose(builder)
+            .forward(Centimeters.of(20)) // define where the camera is
+            .left(Centimeters.of(20))
+            .up(Centimeters.of(7))
+            .yaw(Degrees.of(90))
+            .apply();
+    return builder;
+});
+```
+
+This processor can then be attached to a `Vision` instance to receive updates, and passed into the `AprilTagRelocalizingAccumulator` to relocalise.
+
 ## Colour Processing
 ### [ColourThreshold](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.processors/-colour-threshold/index.html)
 >[!TIP]
