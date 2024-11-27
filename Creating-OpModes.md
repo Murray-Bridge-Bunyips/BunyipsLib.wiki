@@ -255,6 +255,79 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 
 The `StartingConfiguration` class can also be used, as `UserSelection` supports any type of object. This class provides more information than a simple string, and can hold information such as Alliance, Initial Pose, and any other additional user flags. An example is provided below.
 ```java
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Degrees;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Inches;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Meters;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Millimeters;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration.blueLeft;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration.redRight;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.acmerobotics.roadrunner.Pose2d;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import java.util.Set;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Angle;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Distance;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Measure;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration;
+
+@Autonomous(name = "My Cool Auto With Cool Position Variants")
+public class MyAuto extends AutonomousBunyipsOpMode {
+    @Override
+    protected void onInitialise() {
+        // Do any other forms of normal initialisation here
+
+        // Use the StartingConfiguration logic to "build" a starting location for the robot
+        setOpModes(
+                // First argument (blueLeft, etc) is the Origin Wall (which also determines alliance colour)
+                // tile() is the tile number, starting at 1 to be in the center of the Blue Left Wall
+                //    optionally, the translate() method can be used to define a distance from the Blue Left Wall
+                // backward() is how far back the robot is from the center of the tile
+                // rotate() is the +counter-clockwise rotation of the robot from facing out into the field from the wall
+                // flag() can be used to add any extra information to the selection
+                blueLeft().tile(2).backward(Inches.of(2)).rotate(Degrees.of(90)).flag("Park"),
+                // repeat for other starting locations
+                redRight().translate(Meters.of(2)).backward(Millimeters.of(40)).rotate(Degrees.of(180))
+        );
+    }
+
+    @Override
+    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+        if (selectedOpMode == null) {
+            // Edge case: the user has not selected an opmode
+            return;
+        }
+        
+        // Cast to the correct type, which will be StartingConfiguration.Position for these
+        StartingConfiguration.Position position = (StartingConfiguration.Position) selectedOpMode.require();
+        
+        // You now have access to various methods to help construct your Auto, such as:
+        StartingConfiguration.Alliance alliance = position.getAlliance(); // the alliance colour
+        boolean isBlue = position.isBlue(); // on the blue alliance
+        boolean isRed = position.isRed(); // on the red alliance
+        
+        StartingConfiguration.Origin originWall = position.getOrigin(); // the wall the robot is starting from
+        boolean isLeft = position.isLeft(); // origin is left side of field
+        boolean isRight = position.isRight(); // origin is right side of field
+        
+        Measure<Distance> horizontalTranslation = position.getHorizontalTranslation(); // how far from the origin wall
+        Measure<Distance> backward = position.getBackwardTranslation(); // how far back from the center of the tile
+        Measure<Angle> rotation = position.getCcwRotation(); // how much the robot is rotated from facing out into the field
+        // Alternatively, and more usefully:
+        Pose2d robotStartingPose = position.toFieldPose(); // for relocalisation with RoadRunner
+        
+        String informativeString = position.toVerboseString(); // a string that describes the position (normal
+                                                               // toString() is also available, it will return a HTML formatted string)
+        Set<Object> extraUserFlags = position.getFlags(); // any extra flags the user has set
+    }
+}
 ```
 
 ## RoadRunner-integrated full Auto
