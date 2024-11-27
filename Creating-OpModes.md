@@ -399,6 +399,6 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 ```
 
 ## RoadRunner-integrated full Auto
-Review the RoadRunner page for how to set up and tune a RoadRunner drive to make trajectories.
+Review the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) page for how to set up and tune a RoadRunner drive to make trajectories.
 ```java
 ```
