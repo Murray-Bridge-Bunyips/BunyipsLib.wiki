@@ -19,9 +19,12 @@ You can review the API documentation of this interface [here](https://bunyipslib
 
 The main implementations of this interface are PID (feedback), and various feedforward controllers.
 
+>[!TIP]
+>System controllers can be tuned dynamically easily with the help of the `setCoefficients` method! Simply call it in an active loop environment to update your controllers with static variables (class annotated with `@Config`), and you can tune your PID in real time on FtcDashboard.
+
 ### PID (Proportional-Integral-Derivative) controllers
 >[!CAUTION]
->`PIDController` (and variants `PDController` and `PController`) are actually just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
+>`PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
 
 ### Feedforward controllers
 While PID is a feedback controller, feedforward controllers take known kinematic properties of a system and assist the system's output to rely less on pure feedback. This can reduce oscillation as an error can be corrected before the error is created. In BunyipsLib, there are three feedforward controllers ported from WPILib that can be used. Each of these controllers have sets of new coefficients that can be tuned to model your system kinematically.
