@@ -466,8 +466,8 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 The StartingConfiguration object returns HTML formatted strings on the default `toString()` method, thus for a OpMode configuration such as:
 ```java
 setOpModes(
-    blueRight().tile(3.5).back(Inches.of(1)),
-    redRight().tile(3.5).back(Inches.of(1))
+    redRight().tile(3.5).back(Inches.of(1)),
+    blueRight().tile(3.5).back(Inches.of(1))
 );
 ```
 it will be shown up on the Driver Station as:
