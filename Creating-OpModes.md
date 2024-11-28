@@ -165,6 +165,67 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
 }
 ```
 
+## Standard TeleOp
+This example is an extract from an INTO THE DEEP robot. It uses a command-based paradigm and subsystem definition at the RobotConfig, following the best ways to construct an OpMode for TeleOp.
+```java
+/**
+ * TeleOp for Vance.
+ *
+ * @author Lachlan Paul, 2024
+ */
+@TeleOp(name = "TeleOp")
+@Config
+public class VanceTeleOp extends CommandBasedBunyipsOpMode {
+    /**
+     * Field-centric mode.
+     */
+    public static boolean FC = true;
+    private final Vance robot = new Vance();
+
+    @Override
+    protected void onInitialise() {
+        robot.init();
+
+        // Allow the user to select whether they want Field Centric at init (default yes)
+        Threads.start("sel", new UserSelection<>((m) -> {
+            if (m == null) {
+                FC = true;
+                return;
+            }
+            FC = m.equals("FIELD-CENTRIC");
+        }, "FIELD-CENTRIC", "ROBOT-CENTRIC"));
+        setInitTask(new WaitUntilTask(() -> !Threads.isRunning("sel")));
+
+        gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
+    }
+
+    @Override
+    protected void assignCommands() {
+        operator().whenPressed(Controls.X)
+                .run(robot.claws.tasks.toggleBoth());
+        operator().whenPressed(Controls.Y)
+                .run(robot.clawRotator.tasks.toggle());
+        operator().whenPressed(Controls.B)
+                .run(robot.basketRotator.tasks.toggle());
+        operator().whenRising(Controls.Analog.RIGHT_TRIGGER, (v) -> v == 1.0)
+                .run(robot.verticalLift.tasks.home());
+
+        // TransferSample is a custom Task that performs a SequentialTaskGroup of other Tasks
+        operator().whenPressed(Controls.RIGHT_BUMPER)
+                .run(new TransferSample(robot.verticalLift, robot.horizontalLift, robot.clawRotator, robot.basketRotator, robot.claws, true));
+
+        HolonomicVectorDriveTask hvdt = new HolonomicVectorDriveTask(gamepad1, robot.drive, () -> FC);
+        robot.drive.setDefaultTask(hvdt);
+        driver().whenPressed(Controls.A)
+                .run("Reset FC Offset", () -> hvdt.resetFieldCentricOrigin(robot.drive.getPose()));
+
+        robot.verticalLift.setDefaultTask(robot.verticalLift.tasks.control(() -> -gamepad2.rsy));
+        robot.horizontalLift.setDefaultTask(robot.horizontalLift.tasks.control(() -> -gamepad2.lsy));
+    }
+}
+```
+>Courtesy of Lachlan Paul CSS (Robot "Vance", FTC 22407)
+
 # Creating Autonomous
 To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. This provides the `Task` infrastructure (like the ones used from the Command-Based TeleOp) to execute a queue of tasks sequentially. The key methods to know how to use in `AutonomousBunyipsOpMode` are:
 ```java
