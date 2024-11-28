@@ -13,6 +13,12 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 ## FtcDashboard
 ## The Motor class
 ## The System Controller
+Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
+
+You can review the API documentation of this interface [here](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control/-system-controller/index.html).
+
+The main implementations of this interface are PID (feedback), and various feedforward controllers.
+
 ### PID (Proportional-Integral-Derivative) controllers
 >[!CAUTION]
 >`PIDController` (and variants `PDController` and `PController`) are actually just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
