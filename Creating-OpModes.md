@@ -2,17 +2,21 @@
 >Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration) page to learn how to make such a file. You will also want to be familiar with the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) and [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) used in these examples.
 
 The most vital component of a BunyipsLib OpMode is the abstract OpMode variant that is chosen. Various OpMode abstractions exist for different purposes, but all pool towards the same ideas. Instead of extending a LinearOpMode, you choose from a variant that suits your application the best. Below is a table of the three OpModes bases used in competition.
-| OpMode variant | Extends      | Purpose | Use cases |
+| Abstract OpMode variant | Extends      | Purpose | Use cases |
 | -------------- | -------      | ------- | --------- |
 | BunyipsOpMode  | LinearOpMode | All-use utility-driven OpMode | Any, primarily procedural TeleOp
 | AutonomousBunyipsOpMode | BunyipsOpMode | Autonomous with a built-in task queue system | Autonomous OpModes
 | CommandBasedBunyipsOpMode | BunyipsOpMode | Integrated with the `Scheduler`, allows built-in command-based paradigms | TeleOp w/ commands
 
-There also exists some utility abstract OpModes that can be used but are not designed for competition.
-| OpMode variant | Extends      | Purpose | Use cases |
+There also exists some utility OpModes that can be used but are not designed for competition.
+| OpMode variant | Abstract?      | Purpose | Use cases |
 | -------------- | -------      | ------- | --------- |
-| ColourTunerOpMode | BunyipsOpMode | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad |
-| RoadRunnerTuningOpMode | LinearOpMode | Uses a telemetry menu to select from the various RoadRunner 0.5 tuning OpModes | RoadRunner tuning from one OpMode only
+| HardwareTester | No | Scans the HardwareMap to provide controls on most hardware objects without needing to make a new OpMode | Rapid debugging of new hardware without a TeleOp
+| RoadRunnerTuningOpMode | Yes | Uses a telemetry menu to select from the various RoadRunner v1.0 tuning OpModes | RoadRunner tuning from one OpMode only
+| ColourTunerOpMode | Yes | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad
+| ResetEncoders | No | Resets all motor encoders on the robot back to 0 | Manual homing of all arms pre-OpMode
+| ResetLastKnowns | No | Clears the `Storage.memory().lastKnownPosition` field | Clearing any transient state of last known position
+| ResetRobotControllerLights | No | Resets the Robot Controller lights that may have been set by an OpMode | Automatic resets not possible due to lockout of Lynx devices on OpMode shutdown
 
 # Creating a simple TeleOp
 To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example *hardware-only* robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
