@@ -107,6 +107,10 @@ CompositeController c = pid.compose(ff, (a, b) -> a + b); // second arguments di
                                                           // can use this BiFunction here (or Double::sum)
 
 motor.setRunToPositionController(c); // use c as you usually would
+
+// Note: when calling setCoefficients on this new controller, the coefficients are now determined as the
+// union of coefficients, much as if you were to call setCoefficients on both controllers one after the other.
+c.setCoefficients(kP, kI, kD, kF, kS, kV, kA); // pidf + simplemotorfeedforward
 ```
 
 >[!NOTE]
