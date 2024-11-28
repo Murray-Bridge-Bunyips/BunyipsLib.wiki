@@ -463,6 +463,18 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 }
 ```
 
+The StartingConfiguration object returns HTML formatted strings on the default `toString()` method, thus for a OpMode configuration such as:
+```java
+setOpModes(
+    blueRight().tile(3.5).back(Inches.of(1)),
+    redRight().tile(3.5).back(Inches.of(1))
+);
+```
+it will be shown up on the Driver Station as:
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/ed9af78c-4e7d-4e8b-af4f-814afc5bdc06" width="70%" />
+</div>
+
 ## RoadRunner-integrated full Auto
 Review the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) page for how to set up and tune a RoadRunner drive to make trajectories.
 ```java
