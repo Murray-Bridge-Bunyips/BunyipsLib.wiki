@@ -14,7 +14,7 @@ There also exists some utility OpModes that can be used but are not designed for
 | HardwareTester | No | Scans the HardwareMap to provide controls on most hardware objects without needing to make a new OpMode | Rapid debugging of new hardware without a TeleOp
 | RoadRunnerTuningOpMode | Yes | Uses a telemetry menu to select from the various RoadRunner v1.0 tuning OpModes | RoadRunner tuning from one OpMode only
 | ColourTunerOpMode | Yes | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad
-| ResetEncoders | No | Resets all motor encoders on the robot back to 0 | Manual homing of all arms pre-OpMode
+| ResetEncoders | No | Software resets all motor encoders on the robot back to 0 | Manual homing of all arms pre-OpMode
 | ResetLastKnowns | No | Clears the `Storage.memory().lastKnownPosition` field | Clearing any transient state of last known position
 | ResetRobotControllerLights | No | Resets the Robot Controller lights that may have been set by an OpMode | Automatic resets not possible due to lockout of Lynx devices on OpMode shutdown
 
