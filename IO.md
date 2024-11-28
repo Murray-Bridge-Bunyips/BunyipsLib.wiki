@@ -84,6 +84,9 @@ ArmFeedforward af = new ArmFeedforward(
 );
 ```
 
+>[!TIP]
+>To tune `kCos`, set all other coefficients to zero and increase `kCos` slowly at an endpoint until the arm can hold itself relatively in place. Ensure that it is able to hold itself in place for all angles it can be suspended from.
+
 As with SimpleMotorFeedforward, the angular velocity and acceleration suppliers can be set to zero (returning `DegreesPerSecond.zero()` and `DegreesPerSecondPerSecond.zero()`) if you don't plan on using kV or kA.
 
 #### Composing Feedforward with Feedback
