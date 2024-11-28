@@ -23,6 +23,14 @@ The main implementations of this interface are PID (feedback), and various feedf
 >System controllers can be tuned dynamically easily with the help of the `setCoefficients` method! Simply call it in an active loop environment to update your controllers with static variables (class annotated with `@Config`), and you can tune your PID in real time on FtcDashboard.
 
 ### PID (Proportional-Integral-Derivative) controllers
+The main feedback controller is the PID(F) controller. The PID controller is the most well-known controller in control theory, allowing errors in a system to be corrected. The F in the PIDF controller is an additional parameter similar to a static friction gain (`kS`), as described in the feedforward sections. It is not usually considered a feedback element as it is technically a feedforward element.
+
+>[!TIP]
+>To learn more about the PID controller, have a look at this [GM0](https://gm0.org/en/latest/docs/software/concepts/control-loops.html) page.
+
+The equation used for a PIDF controller is:
+$$f(t)=K_p\cdot e(t)+K_i\cdot \int_{0}^{t}e(\tau)d\tau+K_d+\frac{d}{dt}e(t)+K_f \cdot s_p,\quad e(t)=s_p - p_v$$, where $s_p$ is the setpoint, or target value, and $p_v$ is the process value, or current state of the system.
+
 >[!CAUTION]
 >`PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
 
