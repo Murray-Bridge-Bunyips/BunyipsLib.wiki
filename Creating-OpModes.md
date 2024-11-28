@@ -472,7 +472,7 @@ setOpModes(
 ```
 it will be shown up on the Driver Station as:
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/ed9af78c-4e7d-4e8b-af4f-814afc5bdc06" width="70%" />
+  <img src="https://github.com/user-attachments/assets/ed9af78c-4e7d-4e8b-af4f-814afc5bdc06" width="40%" />
 </div>
 
 ## RoadRunner-integrated full Auto
