@@ -24,7 +24,7 @@ Feedforward is added to the end of your feedback output controller, such that `o
 >[!TIP]
 >Be sure to use the same process as your feedback controllers using FtcDashboard to tune quickly! The composing controllers section below will elaborate on how `setCoefficients` calls work with multiple controllers.
 
-#### SimpleMotorFeedforward
+#### [SimpleMotorFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-simple-motor-feedforward/index.html)
 ###### Simple permanent-magnet DC motor feedforward.
 The SimpleMotorFeedforward is used for any simple motor with static friction, velocity, and acceleration gains.
 The equation used for SimpleMotorFeedforward is:
@@ -43,8 +43,8 @@ Note that if you're not using `kV` or `kA`, you don't need to supply velocity or
 >[!TIP]
 >If possible, use an ElevatorFeedforward or ArmFeedforward to model your system! This feedforward is a general feedforward used if there are no better kinematic models. The other two feedforward controllers also have SimpleMotorFeedforward components, so nothing is lost.
 
-#### ElevatorFeedforward
-###### Simple elevator feedforward modelled as a lift _constantly_ acting against the force of gravity.
+#### [ElevatorFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-elevator-feedforward/index.html)
+###### Elevator feedforward modelled as a lift _constantly_ acting against the force of gravity.
 The ElevatorFeedforward is the same as the SimpleMotorFeedforward but includes an extra gain for the constant force of gravity.
 The equation used is:
 $$f(t)=K_s \cdot \text{sgn}(v(t)) + K_v \cdot v(t) + K_a \cdot a(t) + K_g$$
@@ -62,7 +62,27 @@ ElevatorFeedforward ef = new ElevatorFeedforward(
 ```
 As with SimpleMotorFeedforward, the velocity and acceleration suppliers can be set to zero if you don't plan on using kV or kA.
 
-#### ArmFeedforward
+#### [ArmFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-arm-feedforward/index.html)
+###### Rotating arm modelled as a motor acting against the force of gravity on a beam suspended at an angle.
+The ArmFeedforward is an essential feedforward for rotating arms that may experience asymmetric weight balance if used with pure feedback control. The Arm feedforward uses a cosine to the angle of the arm, effectively gain scheduling more correction at the endpoints and zeroing the extra correction when the arm is vertical.
+The equation used for an ArmFeedforward is:
+$$f(t)=K_s \cdot \text{sgn}(v(t)) + K_v \cdot v(t) + K_a \cdot a(t) + K_{\text{cos}} \cdot \cos(s(t))$$
+
+>[!NOTE]
+>This feedforward is the only one that requires the use of the BunyipsLib unit system! In the example provided below, an `EncoderTicks.Generator` will be used to convert encoder ticks into angles. Review the [docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-encoder-ticks/index.html) for `EncoderTicks.Generator` for more configuration options, such as adding a gear reduction.
+
+```java
+EncoderTicks.Generator angleGenerator = EncoderTicks.createGenerator(motor);
+ArmFeedforward af = new ArmFeedforward(
+        0.0, // kS
+        0.0, // kCos
+        0.0, // kV
+        0.0, // kA
+        angleGenerator::getAngle,
+        angleGenerator::getAngularVelocity,
+        angleGenerator::getAngularAcceleration
+);
+```
 
 As with SimpleMotorFeedforward, the angular velocity and acceleration suppliers can be set to zero (returning `DegreesPerSecond.zero()` and `DegreesPerSecondPerSecond.zero()`) if you don't plan on using kV or kA.
 
