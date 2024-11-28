@@ -90,3 +90,13 @@ ArmFeedforward af = new ArmFeedforward(
 As with SimpleMotorFeedforward, the angular velocity and acceleration suppliers can be set to zero (returning `DegreesPerSecond.zero()` and `DegreesPerSecondPerSecond.zero()`) if you don't plan on using kV or kA.
 
 #### Composing Feedforward with Feedback
+The `CompositeController` can be used to compose different `SystemController` instances.
+This new controller is in itself a `SystemController` instance, allowing you to pass it to the `Motor` class or wherever else as a singular instance. To compose, you can use the `.compose()` method on an existing SystemController, or use the standard constructor for `CompositeController`:
+```java
+PIDController pid = new PIDController(/* ... */);
+SimpleMotorFeedforward ff = new SimpleMotorFeedforward(/* ... */);
+CompositeController c = pid.compose(ff, (a, b) -> a + b); // second arguments dictates how these controllers should be composed. usually you want to just add them so you can use this BiFunction here (or Double::sum)
+```
+
+>[!NOTE]
+>Composing a PID controller with a feedforward controller will set the `pidf()` method of the `SystemController` to return the internal instance of the PID controller. Using two PIDs together is not supported and `pidf()` will throw an exception.
