@@ -12,18 +12,19 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 ## Telemetry
 ## FtcDashboard
 ## The Motor class
-## PID (Proportional-Integral-Derivative) controllers
+## The System Controller
+### PID (Proportional-Integral-Derivative) controllers
 >[!CAUTION]
 >`PIDController` (and variants `PDController` and `PController`) are actually just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
 
-## Feedforward controllers
+### Feedforward controllers
 While PID is a feedback controller, feedforward controllers take known kinematic properties of a system and assist the system's output to rely less on pure feedback. This can reduce oscillation as an error can be corrected before the error is created. In BunyipsLib, there are three feedforward controllers ported from WPILib that can be used. Each of these controllers have sets of new coefficients that can be tuned to model your system kinematically.
 
 Feedforward is added to the end of your feedback output controller, such that `output = pid + ff`. A `CompositeController` will assist in the merging process of feedback and feedforward.
 >[!TIP]
 >Be sure to use the same process as your feedback controllers using FtcDashboard to tune quickly! The composing controllers section below will elaborate on how `setCoefficients` calls work with multiple controllers.
 
-### SimpleMotorFeedforward
+#### SimpleMotorFeedforward
 ###### Simple permanent-magnet DC motor feedforward.
 The SimpleMotorFeedforward is used for any simple motor with static friction, velocity, and acceleration gains.
 The equation used for SimpleMotorFeedforward is:
@@ -42,7 +43,7 @@ Note that if you're not using `kV` or `kA`, you don't need to supply velocity or
 >[!TIP]
 >If possible, use an ElevatorFeedforward or ArmFeedforward to model your system! This feedforward is a general feedforward used if there are no better kinematic models. The other two feedforward controllers also have SimpleMotorFeedforward components, so nothing is lost.
 
-### ElevatorFeedforward
+#### ElevatorFeedforward
 ###### Simple elevator feedforward modelled as a lift _constantly_ acting against the force of gravity.
 The ElevatorFeedforward is the same as the SimpleMotorFeedforward but includes an extra gain for the constant force of gravity.
 The equation used is:
@@ -61,8 +62,8 @@ ElevatorFeedforward ef = new ElevatorFeedforward(
 ```
 As with SimpleMotorFeedforward, the velocity and acceleration suppliers can be set to zero if you don't plan on using kV or kA.
 
-### ArmFeedforward
+#### ArmFeedforward
 
 As with SimpleMotorFeedforward, the angular velocity and acceleration suppliers can be set to zero (returning `DegreesPerSecond.zero()` and `DegreesPerSecondPerSecond.zero()`) if you don't plan on using kV or kA.
 
-### Composing Feedforward with Feedback
+#### Composing Feedforward with Feedback
