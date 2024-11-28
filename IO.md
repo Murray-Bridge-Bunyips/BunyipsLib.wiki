@@ -96,6 +96,8 @@ This new controller is in itself a `SystemController` instance, allowing you to 
 PIDController pid = new PIDController(/* ... */);
 SimpleMotorFeedforward ff = new SimpleMotorFeedforward(/* ... */);
 CompositeController c = pid.compose(ff, (a, b) -> a + b); // second arguments dictates how these controllers should be composed. usually you want to just add them so you can use this BiFunction here (or Double::sum)
+
+motor.setRunToPositionController(c); // use c as you usually would
 ```
 
 >[!NOTE]
