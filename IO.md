@@ -99,8 +99,11 @@ public class FixedServoOpMode extends LinearOpMode {
 FtcDashboard also supports gamepad input, however, the binding system can be axially incorrect and using a modified version of the client will be required. The wiki does not cover this process.
 
 A live camera preview is possible by calling `.startPreview()` on a `Vision` instance, which will start a new `SwitchableVisionSender`.
-## Telemetry
 
+>[!CAUTION]
+>FtcDashboard is **not legal for use during official matches as per rule R706** (as of CM 2024 V6). It is otherwise permitted for use in the pits, or in any workshop environment. You can disable the dashboard from accepting connections by running the `Enable/Disable Dashboard` OpMode in the TeleOp list.
+
+## Telemetry
 
 ## The System Controller
 Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
