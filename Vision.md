@@ -136,5 +136,3 @@ The [ColourBlob](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib
 BunyipsLib port of the SDK-integrated `PredominantColorProcessor`. Since this is instance-based, the ID for this processor is denoted by `coloursensorX`, where X is the ID of the processor starting from 0 and increments once per construction per OpMode.
 
 The [ColourSample](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision.data/-colour-sample/index.html) is used as the data class for this processor.
-
-# Applications
