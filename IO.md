@@ -169,7 +169,7 @@ protected void onRuntime() {
 }
 ```
 
-`Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling and voltage compensation. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
+`Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling, voltage compensation, and gain scheduling using an interpolated lookup table. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
 
 >[!NOTE]
 >`Motor` works by taking the desired mode and otherwise ignoring it on the actual motor, the underlying object of the _actual_ motor on the firmware is always running in `RUN_WITHOUT_ENCODER` mode, allowing maximum speed control by your control algorithm.
