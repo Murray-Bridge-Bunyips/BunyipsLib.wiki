@@ -11,7 +11,7 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 # Output
 ## Telemetry
 ## FtcDashboard
-## The Motor class
+
 ## The System Controller
 Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
 
@@ -132,3 +132,44 @@ c.setCoefficients(kP, kI, kD, kF, kS, kV, kA); // pidf + simplemotorfeedforward
 
 >[!NOTE]
 >Composing a PID controller with a feedforward controller will set the `pidf()` method of the `SystemController` to return the internal instance of the PID controller. Using two PIDs together is not supported and `pidf()` will throw an exception.
+
+## The Motor class
+For effectively every application in FTC, you will be reaching for a motor object to interface with a motor connected to a port.
+By default, you will be utilising the `DcMotor` (and extension variant `DcMotorEx`).
+These motor interfaces come with four separate modes, as described in the official [Javadoc](https://ftctechnh.github.io/ftc_app/doc/javadoc/com/qualcomm/robotcore/hardware/DcMotor.RunMode.html).
+>[!IMPORTANT]
+>While the raw power mode is called `RUN_WITHOUT_ENCODER`, it does not imply the motor will run with encoders not tracking - it simply means it will not use encoders to regulate power output internally.
+
+In subsystems such as the HoldableActuator, the `RUN_TO_POSITION` mode is used to run a motor from its current position to a target position.
+The `DcMotor` class regulates the default implementation of `RUN_TO_POSITION`. However, this run mode has a few major limiting factors.
+1. Limited update cycle locked at 20Hz
+
+While the RUN_TO_POSITION PID controller is run at the firmware level, not affecting the main loop times, it is - for some reason - **hard locked at a 20Hz update cycle**. This is very slow for a PID controller, and can cause unexpected behaviours due to too slow of a polling time. [This video](https://youtu.be/fusr9eTceEo?t=133) describes how polling interval affects the output of a PID controller.
+
+2. Coefficients are limited
+
+Since the controller is built into the hub, the coefficients for it can be changed but custom terms such as `kG`, `kF`, etc cannot be added to the system on the controller level. This means all you have for a `RUN_TO_POSITION` is a `kP` term that sets a velocity gain, which is very slow and hard to work with.
+
+### Solution: The [`Motor`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html)
+Without having to rewrite the internal code structures using `RUN_TO_POSITION`, BunyipsLib provides a drop-in replacement for the DcMotor. It leverages the same API surface as the DcMotor to provide `SystemController` access, as shown in the previous section.
+
+Simply pass through a system controller using the methods `setRunToPositionController` or `setRunUsingEncoderController` for either mode (one is for the RUN_TO_POSITION positional tracking, one is for velocity tracking RUN_USING_ENCODERS), and calls to `setPower` will update these controllers.
+
+>[!NOTE]
+>Since `Motor` is not bound by the locked 20Hz update loop, and instead your OpMode loop time, update cycles can easily be tripled! Blazing!
+
+Using a RobotConfig allows an extremely simple way of getting a Motor instance up and running.
+```java
+// You can access Motor directly as if you were to get a DcMotor!
+protected void onRuntime() {
+    hw.motor = getHardware(Motor.class, "motor", d -> {
+        // perform initialisation as normal, while setting your system controllers!
+        // do note an exception will be thrown if you try to use a system controller on a Motor that has not been set.
+    });
+}
+```
+
+`Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling and voltage compensation. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
+
+>[!NOTE]
+>`Motor` works by taking the desired mode and otherwise ignoring it on the actual motor, the underlying object of the _actual_ motor on the firmware is always running in `RUN_WITHOUT_ENCODER` mode, allowing maximum speed control by your control algorithm.
