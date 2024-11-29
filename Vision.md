@@ -20,6 +20,9 @@ A `VisionData` derivative is returned by all processors in the `getData` method,
 
 Processors are abstract and are extended into general-purpose processors. BunyipsLib has a few integrated processors that provide all the vision processing you would ever need (see below section) as a simple component you instantiate.
 
+>[!TIP]
+>Every `Processor` has a `getData()` method. Use it to extract meaningful data from your processors to use them in tasks and other applications!
+
 ## [SwitchableVisionSender](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-switchable-vision-sender/index.html)
 The SwitchableVisionSender is used internally by the Vision instance through the preview methods to stream a camera feed to the dashboard.
 It can be used manually, however, it is designed to run on another thread and due care is advised if you choose to do this manually. The `Threads` utility is used by `Vision` internally to provide the streaming service.
