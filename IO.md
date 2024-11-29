@@ -9,8 +9,98 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 ## Optimising
 
 # Output
-## Telemetry
 ## FtcDashboard
+FtcDashboard is an external dependency used within BunyipsLib to accelerate development. It is essential in the operation of several systems, including RoadRunner tuning, live vision previews, field overlay, and live adjustment of variables.
+
+>[!IMPORTANT]
+>FtcDashboard can be accessed on the URL http://192.168.43.1:8080/dash for a Control Hub while connected to the robot.
+
+Configuration variables are special fields that the dashboard client can seamlessly modify while the app is running. To mark a field as a config variable, declare it `static` and not `final` and annotate the enclosing class with `@Config`.
+
+```java
+@Config
+public class RobotConstants {
+    public static int MAGIC_NUMBER = 32;
+    public static PIDCoefficients TURNING_PID = new PIDCoefficients();
+    // other constants
+}
+```
+It’s conventional to name variables in uppercase and treat them as constants inside the code. While saved dashboard changes instantly apply to the code fields, code-side changes only propagate to the client on explicit refresh.
+
+Also, keep the copy semantics of Java primitives in mind when using this feature. Why does the following OpMode fail to observe position offset changes during operation?
+
+```java
+public class ServoArm {
+    private Servo servo;
+    private double posOffset;
+
+    public ServoArm(HardwareMap hardwareMap, double posOffset) {
+        this.servo = hardwareMap.get(Servo.class, "servo");
+        this.posOffset = posOffset;
+    }
+
+    public void setPosition(double pos) {
+        servo.setPosition(posOffset + pos);
+    }
+}
+
+@TeleOp
+@Config
+public class StaleServoOpMode extends LinearOpMode {
+    public static double SERVO_POS_OFFSET = 0.27;
+
+    @Override
+    public void runOpMode() {
+        ServoArm arm = new ServoArm(hardwareMap, SERVO_POS_OFFSET);
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+            arm.setPosition(-gamepad1.left_stick_y);
+        }
+    }
+}
+```
+
+The value of `SERVO_POS_OFFSET` is read once at the start of the OpMode to pass to the `ServoArm` constructor. The field `posOffset` gets an independent copy of `SERVO_POS_OFFSET`; it only gets the new `SERVO_POS_OFFSET` when the OpMode is reinitialised.
+
+With some slight adjustments, position offset modifications can appear truly live,
+
+```java
+@Config
+public class ServoArm {
+    public static double POS_OFFSET = 0.27;
+
+    private Servo servo;
+
+    public ServoArm(HardwareMap hardwareMap) {
+        this.servo = hardwareMap.get(Servo.class, "servo");
+    }
+
+    public void setPosition(double pos) {
+        servo.setPosition(POS_OFFSET + pos);
+    }
+}
+
+public class FixedServoOpMode extends LinearOpMode {
+    @Override
+    public void runOpMode() {
+        ServoArm arm = new ServoArm(hardwareMap);
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+            arm.setPosition(-gamepad1.left_stick_y);
+        }
+    }
+}
+```
+
+FtcDashboard also supports gamepad input, however, the binding system can be axially incorrect and using a modified version of the client will be required. The wiki does not cover this process.
+
+A live camera preview is possible by calling `.startPreview()` on a `Vision` instance, which will start a new `SwitchableVisionSender`.
+## Telemetry
+
 
 ## The System Controller
 Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
