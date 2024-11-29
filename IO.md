@@ -14,6 +14,9 @@ FtcDashboard is an external dependency used within BunyipsLib to accelerate deve
 
 >[!IMPORTANT]
 >FtcDashboard can be accessed on the URL http://192.168.43.1:8080/dash for a Control Hub while connected to the robot.
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/a2d24631-2142-4619-8fbc-dbc4bb6b9f2f" width="60%" />
+</div>
 
 Configuration variables are special fields that the dashboard client can seamlessly modify while the app is running. To mark a field as a config variable, declare it `static` and not `final` and annotate the enclosing class with `@Config`.
 
