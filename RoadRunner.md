@@ -351,7 +351,7 @@ In this case, **increase DISTANCE of ManualFeedforwardTuner in FtcDashboard or d
 >[!TIP]
 >At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
 
->[!TIP]
+>[!IMPORTANT]
 >If you see bumps on your graph when the robot is decelerating, as shown below, this is normal. <div align="center"><img src="https://github.com/user-attachments/assets/f0674c4f-5c82-44d3-ba3a-5b52c83df1f1" width="35%" /></div><br>
 It is caused by a fundamental hardware issue with the Control and Expansion Hubs that makes deceleration weird. There's nothing you can do about it; just try to get the plates and slopes to match up as closely as possible.
 
