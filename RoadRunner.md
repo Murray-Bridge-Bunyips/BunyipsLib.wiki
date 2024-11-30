@@ -702,6 +702,18 @@ add(drive.makeTrajectory(/* ... */)
 ```
 functioning as any other task would in the BunyipsLib `Task` system.
 
+Trajectories can also be composed with other `Action` or `Task` instances to run at specific events, similar to composing them into a Parallel/Sequential TaskGroup as shown above. The methods are built into the RoadRunner builder and include:
+### `stopAndAdd(Action)` and `stopAndAdd(InstantFunction)`
+Stops the current trajectory and queues an Action or Task to run next after the previous trajectory instruction.
+### `afterDisp(Double, Distance, Action)` and `afterDisp(Double, Distance, InstantFunction)`
+Schedules an Action/Task or function to execute in parallel starting at a displacement after the previous trajectory instruction. The
+action start is clamped to the span of the current trajectory.
+### `afterTime(Double, Time, Action)` and `afterTime(Double, Time, InstantFunction)`
+Schedules an Action/Task or function to execute in parallel starting at an interval after the previous trajectory instruction.
+
+>[!TIP]
+>Either the builder pattern or manual composition into tasks works, but do note that task names can more easily be extracted if using the BunyipsLib approach, meanwhile some task scheduling requirements may benefit from using the RoadRunner integrations.
+
 Sometimes, capturing the end pose of each spliced trajectory may be desired. This pose may be needed in two separate tasks between other robot actions, and there are two main ways of doing this.
 
 ### Built-in `fresh()` method
