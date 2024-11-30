@@ -466,7 +466,7 @@ The following commands use a builder pattern to construct a RoadRunner path. The
 All builder methods support BunyipsLib units, to allow for units other than the inch and radian to be used. These are optional parameters - passing in regular parameters as per the standard RoadRunner `TrajectoryBuilder` will work for most of the old methods (most examples shown in the [Complete Reference Guide](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html) work as-is). Kotlin users using the builder may need to pass in hints to the parameters if using implicit arguments (e.g. `Vector2d(0, 0), heading = PI / 2`)
 
 >[!IMPORTANT]
->The only changed construction to builder methods come from ones that take in `Pose2d` instances, which have been adjusted to use a drop-in `Vector2d` and `Double` component as two arguments instead of one. This change was made as `Pose2d` instances could not be adjusted if their units needed conversion. See also the changes to constraints.
+>The major changes made to the BunyipsLib task builder vs. the standard RoadRunner one is that the BunyipsLib one provides unit overloads and delegates constraints to builder settings (explained below), and some methods that take in instances of `Pose2d` now have extra overloads for `Vector2d` and `Double`, as `Pose2d` instances cannot be unit converted and must be in inches + radians.
 
 All references here will use the unit system - implicit construction without units assumes inches and radians as per standard RoadRunner. 
 
