@@ -712,7 +712,7 @@ action start is clamped to the span of the current trajectory.
 Schedules an Action/Task or function to execute in parallel starting at an interval after the previous trajectory instruction.
 
 >[!TIP]
->Either the builder pattern or manual composition into tasks works, but do note that task names can more easily be extracted if using the BunyipsLib approach, meanwhile some task scheduling requirements may benefit from using the RoadRunner integrations.
+>Either the builder pattern or manual composition into tasks are valid ways of performing this sort of parallelization, but do note the RoadRunner approach may cause issues with parallel hardware writes as the concurrency protections are not available.
 
 Sometimes, capturing the end pose of each spliced trajectory may be desired. This pose may be needed in two separate tasks between other robot actions, and there are two main ways of doing this.
 
