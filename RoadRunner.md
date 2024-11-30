@@ -702,7 +702,7 @@ add(drive.makeTrajectory(/* ... */)
 ```
 functioning as any other task would in the BunyipsLib `Task` system.
 
-Trajectories can also be composed with other `Action` or `Task` instances to run at specific events, similar to composing them into a Parallel/Sequential TaskGroup as shown above. The methods are built into the RoadRunner builder and include:
+Trajectories can also be composed with other `Action` or `Task` instances to run at specific events, similar to composing them into a Parallel/Sequential TaskGroup as shown above. The methods are built into the `TaskBuilder` and include:
 ### `stopAndAdd(Action)` and `stopAndAdd(InstantFunction)`
 Stops the current trajectory and queues an Action or Task to run next after the previous trajectory instruction.
 ### `afterDisp(Double, Distance, Action)` and `afterDisp(Double, Distance, InstantFunction)`
