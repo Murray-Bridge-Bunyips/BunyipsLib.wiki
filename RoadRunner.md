@@ -334,7 +334,7 @@ Running the LocalizationTest, you should be able to control the robot using Game
 Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
 
 >[!WARNING]
->If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly!
+>If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly! Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
 
 ## ManualFeedforwardTuner (all)
 ###### Goal: fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
@@ -344,8 +344,17 @@ To adjust the feedforward components on the dashboard, under the Configuration t
 
 Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMode, and graph vref against v0. Set kA to a small value like 0.0000001 and slowly increase it by a factor of ten until it starts affecting the plot. Try to make the two lines in chart as close together as possible.
 
+>[!WARNING]
+>Your tuning graph should plateau (flatten) at the top and bottom of the vref lines. An example of an improper vref graph is shown:<div align="center"><img src="https://github.com/user-attachments/assets/9f3ceff1-1808-47e6-bc23-c0704b4192c1" width="30%" /></div><br>
+In this case, **increase DISTANCE of ManualFeedforwardTuner in FtcDashboard or decrease your robot `maxWheelVel`**, to ensure a trapezoidal plateau is followed.
+
 >[!TIP]
 >At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
+
+>[!TIP]
+>If you see bumps on your graph as shown below, this is normal.
+
+This issue is caused by a fundamental hardware issue in the robot hubs that cannot be resolved. There is not much you can do about these bumps, so you can ignore them and tune the rest of the graph as best as you can.
 
 ## ManualFeedbackTuner (all)
 ###### Goal: tune the `MecanumGains`/`TankGains` coefficients
