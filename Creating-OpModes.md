@@ -194,7 +194,7 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
             }
             FC = m.equals("FIELD-CENTRIC");
         }, "FIELD-CENTRIC", "ROBOT-CENTRIC"));
-        setInitTask(new WaitUntilTask(() -> !Threads.isRunning("sel")));
+        setInitTask(Task.task().isFinished(() -> !Threads.isRunning("sel")));
 
         gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
     }
