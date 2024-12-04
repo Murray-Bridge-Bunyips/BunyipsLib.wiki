@@ -231,7 +231,7 @@ To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. Th
 ```java
 add(Task); // adds a task to the queue
 addAtIndex(Int, Task); // variant to add at a specific index (0 indexed), also supports Runnable instances
-run(Runnable); // implicitly constructs a RunTask to add to the queue, supports a second parameter for task name
+run(Runnable); // implicitly constructs a Lambda to add to the queue, supports a second parameter for task name
 defer(Supplier<Task>); // implicitly constructs a DynamicTask to add to the queue
 deferAtIndex(Int, Supplier<Task>); // same as addAtIndex but with defer
 wait(Double, Time); // implicitly constructs a WaitTask to add to the queue
@@ -277,11 +277,11 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
 
         // Tasks should be added here, for example, this routine drives forward for 1 second
         // Time drive is not advised for competition, but is useful for demonstration purposes
-        // 1. Queue a RunTask to set the power of the drive to 1
+        // 1. Queue a Lambda to set the power of the drive to 1
         run(() -> robot.simpleDrive.setPower(Geometry.vel(1, 0, 0))); // setPower calls are non-blocking
         // 2. Queue a WaitTask to wait for 1 second
         wait(1, Second);
-        // 3. Queue a RunTask to set the power of the drive to 0
+        // 3. Queue a Lambda to set the power of the drive to 0
         run(() -> robot.simpleDrive.setPower(Geometry.zeroVel()));
 
         // The above code can also be written as a single RunForTask:
