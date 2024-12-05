@@ -65,9 +65,20 @@ protected void activeLoop() {
 ```
 
 ## Encoders
+There exists two Encoder classes that you might use throughout BunyipsLib for encoder operations. Do note that normally, you won't have to interface or instantiate these encoder classes yourself, as the `Motor` class internally uses an `Encoder` and other use cases rely on the built-in encoder interface via `DcMotorEx`.
 
 >[!NOTE]
 >Unrelated to BunyipsLib, but high-resolution encoders, such as odometry pods, should be attached to **ports 0 and 3**, as Hubs only have two reliable quadrature encoder ports. Encoder counts will be missed for high resolution encoders on ports 1 and 2. You can read more about this [here](https://blog.eeshwark.com/robotblog/rev-hub-quadrature).
+
+The `Encoder` class in BunyipsLib has several features, including:
+- Independent setting of encoder direction (without setting motor power direction)
+- Accumulation, meaning a "last known position" can be set and tracked from there
+- Extraction of acceleration information (with a built-in low-pass filter)
+
+The other encoder class, offered by RoadRunner, the `RawEncoder`, is used for RoadRunner drive instances. It is not used elsewhere. More information can be found in the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) section.
+
+>[!NOTE]
+>Also unrelated to BunyipsLib directly, but if velocity readings on an encoder exceed 32767 ticks/sec, they will overflow. The Encoder interfaces presented here have correction methods (RoadRunner does it internally by wrapping the `RawEncoder` you supply into an `OverflowEncoder`), and the standard `BunyipsLib` encoder has the `useEncoderOverflowCorrection()` method to enable correction.
 
 ## IMU
 ## Limit Switches
