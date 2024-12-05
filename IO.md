@@ -84,10 +84,10 @@ The other encoder class, offered by RoadRunner, the `RawEncoder`, is used for Ro
 The Inertial Measurement Unit is essential for gathering heading information from a robot. It can be accessed with the `IMU` interface, as per the SDK.
 
 Some additional hardware device extensions exist for different applications throughout BunyipsLib:
-### `[IMUEx](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-i-m-u-ex/index.html)`
+### [`IMUEx`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-i-m-u-ex/index.html)
 Provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended.
 
-### `[DynIMU](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-dyn-i-m-u/index.html)`
+### [`DynIMU`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-dyn-i-m-u/index.html)
 Allows creating an IMU instance that is initialised lazily, from a pre-existing IMU interface that `initialize()` has not been called on. Also supports making a "null" IMU for applications where an IMU is required as a parameter but not available.
 
 ### `LazyImu`
