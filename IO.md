@@ -26,12 +26,15 @@ The most common mapping is to use quadratic controls, such that $$f(x)=x^2\cdot 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/636c5ad6-ee9c-42dc-938e-05aacedb5c54" width="33%" />
 </div>
+<br>
+
 This function is available as the built-in `UnaryFunction.SQUARE_KEEP_SIGN` instance.
 
 To apply this function, it is passed into the `set` method with either an analog stick, as shown before, or you can use an `AnalogGroup` to define it for both sticks, both triggers, or all analog controls.
 
 ```java
 gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
+// function applied to all future left_stick_y, left_stick_x, right_stick_x, right_stick_y accesses
 ```
 
 For buttons, this works similarly but instead uses a `Predicate<Boolean>` functional interface, for example:
