@@ -22,6 +22,14 @@ Processors are abstract and are extended into general-purpose processors. Bunyip
 
 >[!TIP]
 >Every `Processor` has a `getData()` method. Use it to extract meaningful data from your processors to use them in tasks and other applications!
+>```java
+>WhitePixel whitePixel = new WhitePixel(); // Your vision processor
+>
+>Vision vision = new Vision(robot.camera);
+>vision.init(whitePixel).start(whitePixel); // Initialise processor
+>
+>AlignToContourTask alignmentTask = new AlignToContourTask(robot.drive, whitePixel::getData); // Use in tasks
+>```
 
 ## [SwitchableVisionSender](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-switchable-vision-sender/index.html)
 The SwitchableVisionSender is used internally by the Vision instance through the preview methods to stream a camera feed to the dashboard.
