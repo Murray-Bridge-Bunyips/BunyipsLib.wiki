@@ -28,7 +28,7 @@ Processors are abstract and are extended into general-purpose processors. Bunyip
 >Vision vision = new Vision(robot.camera);
 >vision.init(whitePixel).start(whitePixel); // Initialise processor
 >
->AlignToContourTask alignmentTask = new AlignToContourTask(robot.drive, whitePixel::getData); // Use in tasks
+>AlignToContourTask task = new AlignToContourTask(robot.drive, whitePixel::getData); // Use in tasks
 >```
 
 ## [SwitchableVisionSender](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-switchable-vision-sender/index.html)
