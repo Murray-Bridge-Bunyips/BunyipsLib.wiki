@@ -34,7 +34,7 @@ To apply this function, it is passed into the `set` method with either an analog
 
 ```java
 gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
-// function applied to all future left_stick_y, left_stick_x, right_stick_x, right_stick_y accesses
+// function applied to all future gp1 left_stick_y, left_stick_x, right_stick_x, right_stick_y accesses
 ```
 
 For buttons, this works similarly but instead uses a `Predicate<Boolean>` functional interface, for example:
