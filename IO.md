@@ -65,10 +65,22 @@ protected void activeLoop() {
 ```
 
 ## Encoders
+
+>[!NOTE]
+>Unrelated to BunyipsLib, but high-resolution encoders, such as odometry pods, should be attached to **ports 0 and 3**, as Hubs only have two reliable quadrature encoder ports. Encoder counts will be missed for high resolution encoders on ports 1 and 2. You can read more about this [here](https://blog.eeshwark.com/robotblog/rev-hub-quadrature).
+
 ## IMU
 ## Limit Switches
+Limit switches are hardware devices that can be accessed through the `TouchSensor` class. It is defined like any other `HardwareDevice` and initialised like one.
+
+>[!NOTE]
+>Unrelated to BunyipsLib, but REV Touch Sensors use the N+1th port when configuring on the digital channels.
+
 ## Servos
 ## Optimising
+
+>[!NOTE]
+>Unrelated to BunyipsLib, the USB 2.0 port should never be used. This port shares the ground with the Wi-Fi chip on the hub, and static shock by this USB device will kill your robot connection.
 
 # Output
 ## FtcDashboard
