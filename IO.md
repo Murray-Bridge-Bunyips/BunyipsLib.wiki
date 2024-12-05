@@ -2,6 +2,65 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 
 # Input
 ## Gamepad
+Gamepad objects in BunyipsLib can be replaced with the more modern `Controller` class. This class provides customizability of bindings at the gamepad level, including setting your own unary functions for mapping, and predicates for button selection.
+
+>[!IMPORTANT]
+>`gamepad1` and `gamepad2` of `BunyipsOpMode` have been overridden to be `Controller` instances internally. No additional setup is required and this section will assume these gamepads are instances of `Controller`. For manual implementations, one will need to call the `update()` 
+method periodically.
+
+>[!TIP]
+>`Controller` provides shorthand aliases for gamepad inputs. See them in the [JavaDoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-controller/index.html).
+
+Unary functions can be mapped to gamepad inputs; for instance, gamepads are initially mapped to the standard identity/linear function `(x) -> x`:
+```java
+gamepad1.set(Controls.Analog.LEFT_STICK_Y, (x) -> x); // default behaviour
+```
+
+>[!IMPORTANT]
+>Unrelated to the `Controller`, but do note the y-sticks, including `left_stick_y`, and `right_stick_y`, are **inverted**, meaning pushing them fully up will return -1 and fully down 1. This is an SDK thing which I haven't quite worked out why it exists.
+
+>[!TIP]
+>There exists some built-in `UnaryFunction` instances you can use, including `IDENTITY`, `SQUARE`, `SQUARE_KEEP_SIGN`, `CUBE`, `CUBE_KEEP_SIGN`, and `NEGATE`.
+
+The most common mapping is to use quadratic controls, such that $$f(x)=x^2\cdot \text{sgn}(x)$$:
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/636c5ad6-ee9c-42dc-938e-05aacedb5c54" width="33%" />
+</div>
+This function is available as the built-in `UnaryFunction.SQUARE_KEEP_SIGN` instance.
+
+To apply this function, it is passed into the `set` method with either an analog stick, as shown before, or you can use an `AnalogGroup` to define it for both sticks, both triggers, or all analog controls.
+
+```java
+gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
+```
+
+For buttons, this works similarly but instead uses a `Predicate<Boolean>` functional interface, for example:
+```java
+gamepad2.set(Controls.A, (pressed) -> !pressed); // inverts gamepad2.a
+```
+
+You can also bind controls to other controls and even gamepads, for some reason.
+Might be useful for a system that switches around bindings depending on some condition.
+```java
+gamepad1.set(Controls.X, (p) -> gamepad2.x); // not sure why you'd do this, but it's possible
+gamepad1.set(Controls.Analog.LEFT_STICK_Y, (x) -> gamepad2.lsy);
+```
+
+Controller instances also have the `getDebounced` method, which will run rising-edge detection on a particular button. This detection initially ignores the first call to the method, which is a caveat that can be used in command-based TeleOp to make a trigger bind. Read the accompanying [JavaDoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-controller/index.html) for more info.
+
+```java
+// e.g.
+@Override
+protected void activeLoop() {
+    if (gamepad1.a) {
+        // executes every loop that A is held
+    }
+    if (gamepad1.getDebounced(Controls.A)) {
+        // only executes once per press
+    }
+}
+```
+
 ## Encoders
 ## IMU
 ## Limit Switches
