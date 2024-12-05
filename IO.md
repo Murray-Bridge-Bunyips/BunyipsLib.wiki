@@ -106,7 +106,29 @@ Sometimes, the `isPressed()` method on the TouchSensor will be inverted, so not 
 >`InvertibleTouchSensor` can be grabbed in a `RobotConfig` the same as you would a normal `TouchSensor` via `getHardware()`.
 
 ## Servos
+Servos in BunyipsLib can be controlled either with the stock `Servo` interface, or a `ProfiledServo` can be used.
+
+A `ProfiledServo` is the same as the regular `Servo` interface, but adds these additional features:
+- Motion profiling, allowing you to control the velocity and acceleration of a servo
+- Position threshold for hardware optimisations
+- Refresh rate for additional minor hardware optimisations
+
+An example of limiting a `ProfiledServo` instance to half speed (0.5 pos/sec, 1 pos/sec/sec) is shown, which internally uses a `TrapezoidalProfile`:
+```java
+// Units are measured in the servo position as given to setPosition() usually,
+// where 0 and 1 are left and right on the servo programmer
+profiledServo.setConstraints(new TrapezoidProfile.Constraints(0.5, 1.0));
+
+// Future calls to setPosition will follow the motion profile
+```
+
+>[!CAUTION]
+>As `ProfiledServo` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsSubsystems that handle `Servo` instances already do this internally.
+
 ## Optimising
+
+>[!NOTE]
+>For CRServos, you can use the SimpleRotator to get these optimisations (`Motor` extends `SimpleRotator` internally so you don't lose out on any optimisations)
 
 >[!NOTE]
 >Unrelated to BunyipsLib, the USB 2.0 port should never be used. This port shares the ground with the Wi-Fi chip on the hub, and static shock by this USB device will kill your robot connection.
@@ -386,6 +408,9 @@ protected void onRuntime() {
     });
 }
 ```
+
+>[!CAUTION]
+>In order to update the internal system controllers, it is important that **`setPower` is called periodically as part of the main loop**. Internal implementations in BunyipsLib that use motor instances already ensure that `setPower` is executed periodically.
 
 `Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling, voltage compensation, and gain scheduling using an interpolated lookup table. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
 
