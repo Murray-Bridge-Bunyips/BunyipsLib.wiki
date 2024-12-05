@@ -37,6 +37,8 @@ It can be used manually, however, it is designed to run on another thread and du
 
 Multiple instances of `Vision` are supported by the SwitchableVisionSender, and all registered processors and vision instances can be dynamically updated by index via an FtcDashboard configuration field.
 
+When running a `SwitchableVisionSender`, it will be streamed to FtcDashboard under the Camera view. You may need to rearrange your layout to see it.
+
 # Processors
 There are various integrated OpenCV processors to assist in the creation of OpModes. This includes all integrated vision pipelines to the SDK, such as AprilTag, and basic colour processing. The ColourThreshold is the BunyipsLib upgraded version of the basic colour locator.
 
