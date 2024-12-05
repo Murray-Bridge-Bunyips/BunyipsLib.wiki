@@ -135,7 +135,7 @@ General tips for PID include:
 * System not responding enough? Increase `kP`.
 * System oscillates too much but `kP` can't be adjusted? Increase `kD`.
 * Avoid `kI` where possible, a sufficiently tuned `PDController` will operate better than a `PIDController` with `kI` tuned due to integral windup
-* System acts weirdly around certain setpoints? Add a feedforward (using a feedforward controller below, or use `kF` for static friction)
+* System acts weirdly around certain setpoints? Add a feedforward (using a feedforward controller below, or use `kF` for a gain based on the setpoint)
 
 ### Feedforward controllers
 While PID is a feedback controller, feedforward controllers take known kinematic properties of a system and assist the system's output to rely less on pure feedback. This can reduce oscillation as an error can be corrected before the error is created. In BunyipsLib, there are three feedforward controllers ported from WPILib that can be used. Each of these controllers have sets of new coefficients that can be tuned to model your system kinematically.
