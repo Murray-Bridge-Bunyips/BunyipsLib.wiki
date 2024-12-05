@@ -108,6 +108,21 @@ A live camera preview is possible by calling `.startPreview()` on a `Vision` ins
 >FtcDashboard is **not legal for use during official matches as per rule R706** (as of CM 2024 V6). It is otherwise permitted for use in the pits, or in any workshop environment. You can disable the dashboard from accepting connections by running the `Enable/Disable Dashboard` OpMode in the TeleOp list.
 
 ## Telemetry
+By default, telemetry is broadcasted from user code to the Driver Station. For many applications, this is perfectly fine behaviour; however, attempting to get this telemetry to also display on FtcDashboard, often for tests without a Driver Station, requires extra code.
+
+`DualTelemetry` is a class that properly fuses FtcDashboard and Driver Station telemetry, unlike the built-in `MultipleTelemetry` alternative which is half-baked.
+
+`DualTelemetry` also comes with several features including integrated functional CSS styling for depth in messages, and the ability to use telemetry as a normal object while having smart parsing for FtcDashboard. It is expected that through the use of `DualTelemetry`, all Driver Station telemetry is also shown on the dashboard.
+
+>[!TIP]
+>`BunyipsOpMode` instances override the `telemetry` field under the hood to supply a `DualTelemetry` instance. No additional setup is required to use this class, since `DualTelemetry` extends the `Telemetry` interface.
+
+Using methods on `DualTelemetry` is the same as it would be for normal telemetry, exposing one additional method, `add()`. This method works similarly to `addLine()` and `addData()`, but removes the need to input a tag as used in `addData()`. The `add()` method returns an `HtmlItem` instance, which can use a builder-like pattern to apply CSS styles. (e.g. `telemetry.add("hi!").bold();`)
+ 
+>[!IMPORTANT]
+>All format strings in DualTelemetry (and across BunyipsLib) uses the `Text` utility for string formatting. Review it in the [Utilities](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities) section.
+
+`DualTelemetry` also prettifies telemetry, providing you with status bars for elapsed time, loop time, gamepad input, and OpMode state. No additional setup is needed to use these features on a `BunyipsOpMode`.
 
 ## The System Controller
 Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
