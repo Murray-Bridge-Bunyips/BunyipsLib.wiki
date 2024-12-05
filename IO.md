@@ -81,6 +81,19 @@ The other encoder class, offered by RoadRunner, the `RawEncoder`, is used for Ro
 >Also unrelated to BunyipsLib directly, but if velocity readings on an encoder exceed 32767 ticks/sec, they will overflow. The Encoder interfaces presented here have correction methods (RoadRunner does it internally by wrapping the `RawEncoder` you supply into an `OverflowEncoder`), and the standard `BunyipsLib` encoder has the `useEncoderOverflowCorrection()` method to enable correction.
 
 ## IMU
+The Inertial Measurement Unit is essential for gathering heading information from a robot. It can be accessed with the `IMU` interface, as per the SDK.
+
+Some additional hardware device extensions exist for different applications throughout BunyipsLib:
+### `[IMUEx](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-i-m-u-ex/index.html)`
+Provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended.
+
+### `[DynIMU](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-dyn-i-m-u/index.html)`
+Allows creating an IMU instance that is initialised lazily, from a pre-existing IMU interface that `initialize()` has not been called on. Also supports making a "null" IMU for applications where an IMU is required as a parameter but not available.
+
+### `LazyImu`
+RoadRunner supplied class for lazily initialising an IMU when required. Used for RoadRunner classes, see the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) section for more information.
+
+In most cases, you will need only the standard SDK-provided `IMU` interface, and if you're using RoadRunner, you will use the `LazyImu` wrapper.
 ## Limit Switches
 Limit switches are hardware devices that can be accessed through the `TouchSensor` class. It is defined like any other `HardwareDevice` and initialised like one.
 
