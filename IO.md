@@ -85,7 +85,12 @@ The other encoder class, offered by RoadRunner, the `RawEncoder`, is used for Ro
 Limit switches are hardware devices that can be accessed through the `TouchSensor` class. It is defined like any other `HardwareDevice` and initialised like one.
 
 >[!NOTE]
->Unrelated to BunyipsLib, but REV Touch Sensors use the N+1th port when configuring on the digital channels.
+>Unrelated to BunyipsLib, but REV Touch Sensors use the N+1th port when configuring the digital channels.
+
+Sometimes, the `isPressed()` method on the TouchSensor will be inverted, so not pressing the switch will return true and vice versa. Internal implementations that use the TouchSensor assume that pressed is always true. You can combat this using an `InvertibleTouchSensor`. As the name implies, it will invert the readings of a TouchSensor and re-expose it with the same `TouchSensor` interface.
+
+>[!TIP]
+>`InvertibleTouchSensor` can be grabbed in a `RobotConfig` the same as you would a normal `TouchSensor` via `getHardware()`.
 
 ## Servos
 ## Optimising
