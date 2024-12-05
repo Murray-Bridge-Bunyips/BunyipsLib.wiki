@@ -125,7 +125,7 @@ Using methods on `DualTelemetry` is the same as it would be for normal telemetry
 `DualTelemetry` also prettifies telemetry, providing you with status bars for elapsed time, loop time, gamepad input, and OpMode state. No additional setup is needed to use these features on a `BunyipsOpMode`.
 
 >[!WARNING]
->Some features on `DualTelemetry`, such as `addLine()` and accessing the `.log().add()` are no longer supported. They will raise deprecation warnings. Instead, use the alternative as listed by the JavaDoc (such as using `add()` or `.log(message)`).
+>Some features on `DualTelemetry`, such as `addLine()` and accessing `.log().add()` are no longer supported. They will raise deprecation warnings (the method list here is not exhaustive). Instead, use the alternative as listed by the JavaDoc (such as using `add()` or `.log(message)`).
 
 ## The System Controller
 Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
