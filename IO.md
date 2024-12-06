@@ -123,7 +123,7 @@ profiledServo.setConstraints(new TrapezoidProfile.Constraints(0.5, 1.0));
 ```
 
 >[!CAUTION]
->As `ProfiledServo` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsLib implementations that use servo instances already ensure that `setPower` is executed periodically.
+>As `ProfiledServo` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsLib implementations that use servo instances already ensure that `setPosition` is executed periodically.
 
 ## Optimising
 
