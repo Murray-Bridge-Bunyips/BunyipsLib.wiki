@@ -123,7 +123,7 @@ profiledServo.setConstraints(new TrapezoidProfile.Constraints(0.5, 1.0));
 ```
 
 >[!CAUTION]
->As `ProfiledServo` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsSubsystems that handle `Servo` instances already do this internally.
+>As `ProfiledServo` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsLib implementations that use servo instances already ensure that `setPower` is executed periodically.
 
 ## Optimising
 
@@ -143,7 +143,6 @@ FtcDashboard is an external dependency used within BunyipsLib to accelerate deve
     <img src="https://github.com/user-attachments/assets/a2d24631-2142-4619-8fbc-dbc4bb6b9f2f" width="60%" />
 </div>
 <br>
-
 Configuration variables are special fields that the dashboard client can seamlessly modify while the app is running. To mark a field as a config variable, declare it `static` and not `final` and annotate the enclosing class with `@Config`.
 
 ```java
@@ -410,7 +409,7 @@ protected void onRuntime() {
 ```
 
 >[!CAUTION]
->In order to update the internal system controllers, it is important that **`setPower` is called periodically as part of the main loop**. Internal implementations in BunyipsLib that use motor instances already ensure that `setPower` is executed periodically.
+>In order to update the internal system controllers, it is important that **`setPower` is called periodically on every loop**. BunyipsLib implementations that use motor instances already ensure that `setPower` is executed periodically.
 
 `Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling, voltage compensation, and gain scheduling using an interpolated lookup table. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
 
