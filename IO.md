@@ -106,14 +106,16 @@ Sometimes, the `isPressed()` method on the TouchSensor will be inverted, so not 
 >`InvertibleTouchSensor` can be grabbed in a `RobotConfig` the same as you would a normal `TouchSensor` via `getHardware()`.
 
 ## Servos
-Servos in BunyipsLib can be controlled either with the stock `Servo` interface, or a `ProfiledServo` can be used.
+Servos in BunyipsLib can be controlled either with the stock `Servo` interface, or a `ServoEx` can be used.
 
-A `ProfiledServo` is the same as the regular `Servo` interface, but adds these additional features:
+>Note: from BunyipsLib v5.1.0 to v6.1.0, `ServoEx` is known as the `ProfiledServo`.
+
+A `ServoEx` is the same as the regular `Servo` interface, but adds these additional features:
 - Motion profiling, allowing you to control the velocity and acceleration of a servo
 - Position threshold for hardware optimisations
 - Refresh rate for additional minor hardware optimisations
 
-An example of limiting a `ProfiledServo` instance to half speed (0.5 pos/sec, 1 pos/sec/sec) is shown, which internally uses a `TrapezoidalProfile`:
+An example of limiting a `ServoEx` instance to half speed (0.5 pos/sec, 1 pos/sec/sec) is shown, which internally uses a `TrapezoidalProfile`:
 ```java
 // Units are measured in the servo position as given to setPosition() usually,
 // where 0 and 1 are left and right on the servo programmer
