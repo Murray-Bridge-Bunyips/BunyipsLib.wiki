@@ -119,13 +119,13 @@ An example of limiting a `ServoEx` instance to half speed (0.5 pos/sec, 1 pos/se
 ```java
 // Units are measured in the servo position as given to setPosition() usually,
 // where 0 and 1 are left and right on the servo programmer
-profiledServo.setConstraints(new TrapezoidProfile.Constraints(0.5, 1.0));
+servoEx.setConstraints(new TrapezoidProfile.Constraints(0.5, 1.0));
 
 // Future calls to setPosition will follow the motion profile
 ```
 
 >[!CAUTION]
->As `ProfiledServo` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsLib implementations that use servo instances already ensure that `setPosition` is executed periodically.
+>As `ServoEx` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsLib implementations that use servo instances already ensure that `setPosition` is executed periodically.
 
 ## Optimising
 
