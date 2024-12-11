@@ -128,12 +128,53 @@ servoEx.setConstraints(new TrapezoidProfile.Constraints(0.5, 1.0));
 >As `ServoEx` now uses a motion profile, it is important that `setPosition` is **called periodically on every loop**, otherwise the profile won't be able to update. BunyipsLib implementations that use servo instances already ensure that `setPosition` is executed periodically.
 
 ## Optimising
+In FTC, one of the most important aspects of making proper robot code is optimising loop times.
+A loop time is the time taken for a single iteration of the main loop in an OpMode. This time is crucial for ensuring that the robot can respond to inputs quickly and accurately, while also updating PID controllers and odometry systems in a timely manner.
+
+>[!TIP]
+>Slow loop times are not usually caused by software implementations and libraries, but instead hardware reads and writes.
+
+Loop times are shown automatically in the presence of `MovingAverageTimer` and `DualTelemetry` instances, such as in standard operation of a `BunyipsOpMode`. More information on the standard telemetry output is available in the Telemetry section below.
+
+BunyipsLib takes care of many optimisations internally, including using manual bulk caching for motor reads as part of the `BunyipsOpMode`. This is the main optimisation to ensure loop times are as fast as possible.
+
+BunyipsLib offers a few caching options that you can use to optimise your loop times further:
+### `Motor`
+
+The `Motor` class, described in more detail in the Motor section, also has a few optimisations that can be used to speed up loop times. The two main ones are power caching and refresh rate.
+
+Power caching is a feature that caches the last power set to the motor, and defines a tolerance around the power that will not update the motor if a newly commanded power is within this tolerance. The SDK already ignores values that are the *exact same* as the last call, but not those that are near the last call.
+
+By caching, unnecessary writes to the motor controller are ignored, as requesting a power of 0.5001 when the motor is already at 0.5 is not going to impact your motor output.
+
+>[!TIP]
+>Power caching is disabled by default in a `Motor`, enable it with a tolerance using `setPowerDeltaThreshold(double)`. This value should realistically be around 0.005-0.02, depending on how precise you need your motor power to be. Also note that input powers of -1, 0, and 1 will ignore this threshold for safety.
+
+You can also choose to set a refresh rate (minimum period between writes) for the motor. This optimisation is not as useful as power caching (as it will introduce lag), but can be used to ensure that the motor controller is not written to too frequently. The method for this is `setPowerRefreshRate(Measure<Time>)`.
 
 >[!NOTE]
->For CRServos, you can use the SimpleRotator to get these optimisations (`Motor` extends `SimpleRotator` internally so you don't lose out on any optimisations)
+>For CRServos, you can use the SimpleRotator to get these optimisations (`Motor` extends `SimpleRotator` internally so you don't lose out on any optimisations - you can also choose to use `SimpleRotator` alone if you don't need the `Motor` features).
 
+### `ServoEx`
+As exemplified in the section above, `ServoEx` also has some optimisations that can be used to speed up loop times. These are similar to the `Motor` optimisations, but are instead applied to servo positions.
+
+It is enabled through the `setPositionDeltaThreshold(double)` method, which sets a tolerance around the last position set to the servo.
+
+Like power refresh rate, refresh rate for position can also be applied to a `ServoEx` to ensure writes have a minimum period between them. This is accessed through the `setPositionRefreshRate(Measure<Time>)` method.
+
+>[!NOTE]
+>Unrelated to BunyipsLib, servo ranges can be increased to their full extent as the robot Hub only enforces a PWM range from 600-2400 microseconds. It can be expanded to 500-2500 microseconds which can give your servo the full range it was designed for. You can do this by calling `setPwmRange(new PwmRange(500, 2500))` on a `ServoEx` or `ServoImplEx` instance.
+
+### Other hardware
+
+For USB devices, like cameras, processing is done on another thread, thus loop time is not affected by camera processing.
 >[!NOTE]
 >Unrelated to BunyipsLib, the USB 2.0 port should never be used. This port shares the ground with the Wi-Fi chip on the hub, and static shock by this USB device will kill your robot connection.
+
+Another optimisation is a library called *Photon*, which can be integrated by following the instructions on the [Photon GitHub page](https://github.com/Eeshwar-Krishnan/PhotonFTC). Photon paralellizes hardware reads and writes, and is developed by Eeshwar, alum from FTC 7244.
+
+>[!CAUTION]
+>Photon is extremely buggy and not recommended for stable use. Photon may cause servos to not function while the library is active, and may cause motors to behave erratically. It is recommended to not use Photon in any official capacity.
 
 # Output
 ## FtcDashboard
@@ -249,6 +290,9 @@ Using methods on `DualTelemetry` is the same as it would be for normal telemetry
 >All format strings in DualTelemetry (and across BunyipsLib) uses the `Text` utility for string formatting. Review it in the [Utilities](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities) section.
 
 `DualTelemetry` also prettifies telemetry, providing you with status bars for elapsed time, loop time, gamepad input, and OpMode state. No additional setup is needed to use these features on a `BunyipsOpMode`.
+
+A figure is provided labelling the standard output of a `BunyipsOpMode` with no extra telemetry calls.
+TODO
 
 >[!WARNING]
 >Some features on `DualTelemetry`, such as `addLine()` and accessing `.log().add()` are no longer supported. They will raise deprecation warnings (the method list here is not exhaustive). Instead, use the alternative as listed by the JavaDoc (such as using `add()` or `.log(message)`).
