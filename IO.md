@@ -292,7 +292,9 @@ Using methods on `DualTelemetry` is the same as it would be for normal telemetry
 `DualTelemetry` also prettifies telemetry, providing you with status bars for elapsed time, loop time, gamepad input, and OpMode state. No additional setup is needed to use these features on a `BunyipsOpMode`.
 
 A figure is provided labelling the standard output of a `BunyipsOpMode` with no extra telemetry calls.
-TODO
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/6db26074-cd02-40f7-bc8a-ce7df29c5dfc" width="50%" />
+</div>
 
 >[!WARNING]
 >Some features on `DualTelemetry`, such as `addLine()` and accessing `.log().add()` are no longer supported. They will raise deprecation warnings (the method list here is not exhaustive). Instead, use the alternative as listed by the JavaDoc (such as using `add()` or `.log(message)`).
