@@ -293,7 +293,7 @@ Using methods on `DualTelemetry` is the same as it would be for normal telemetry
 
 A figure is provided labelling the standard output of a `BunyipsOpMode` with no extra telemetry calls.
 <div align="center">
-    <img src="https://github.com/user-attachments/assets/6db26074-cd02-40f7-bc8a-ce7df29c5dfc" width="50%" />
+    <img src="https://github.com/user-attachments/assets/6db26074-cd02-40f7-bc8a-ce7df29c5dfc" width="80%" />
 </div>
 
 >[!WARNING]
