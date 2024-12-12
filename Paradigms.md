@@ -106,6 +106,9 @@ DynamicTask task = Task.task() // by default, builder methods that are not calle
         .onReset(() -> {}); 
 ```
 
+>[!NOTE]
+>To track state in a `DynamicTask` without creating a new class file, an anonymous class (of `Task`) should be used. You may choose to use a `Reference` to track state too, however, an anonymous class may be simpler.
+
 >[!IMPORTANT]
 >Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks` package in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
 
@@ -182,17 +185,19 @@ taskOne.race(taskTwo); // Alternative construction
 // <note: if task 2 finished before task 1, task 1 would be finished when task 2 is finished>
 ```
 
-### Deferred task (DynamicTask)
-While not a task group in the conventional sense, the `DynamicTask` is still a composed task. The DynamicTask takes in a lambda function that returns a task, effectively a reference to building a task, and then executes the construction process when the task is executed.
+### Deferred task
+While not a task group in the conventional sense, the `DeferredTask` is still a composed task. The DeferredTask takes in a lambda function that returns a task, effectively a reference to building a task, and then executes the construction process when the task is executed.
+
+>Pre BunyipsLib v6.1.0, `DeferredTask` was known as `DynamicTask` (not to be confused with the modern `DynamicTask`!)
 
 >[!TIP]
->`AutonomousBunyipsOpMode` supports the addition of DynamicTasks easily with a variant to the `add()` method called `defer()`
+>`AutonomousBunyipsOpMode` supports the addition of DeferredTasks easily with a variant to the `add()` method called `defer()`
 
 Deferred tasks are useful for tasks that rely on runtime conditions to function properly.
 ```java
 // let reportCurrentTimeTask() be a task that returns the delta time of the task runtime since construction
 Task a = reportCurrentTimeTask(); // time = 0s
-Task b = new DynamicTask(this::reportCurrentTimeTask); // passing a reference to the task instead, time is not defined yet
+Task b = new DeferredTask(this::reportCurrentTimeTask); // passing a reference to the task instead, time is not defined yet
 
 // delay 1s
 a.run(); // time = 1s
