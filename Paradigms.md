@@ -65,7 +65,7 @@ Tasks are actions the robot can perform. This paradigm is known as the command-b
 
 Tasks are small snippets of code designed to carry out one action, while holding state to whether the task is finished. These tasks can be run in a polling fashion to allow for multiple tasks to occur at the same time. Tasks may be scheduled directly or attached to subsystems to run in the context of the `Scheduler` class.
 
-To make a task, extend `Task`, or use one of the utility tasks found in the `tasks/` folder to compose one.
+To make a task, extend `Task`, or use one of the utility tasks found in the `tasks.bases` package to compose one.
 
 ```java
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
@@ -95,8 +95,19 @@ public class MyTask extends Task {
 }
 ```
 
+You can also choose to use a builder pattern to construct tasks without a new class - using the `DynamicTask`:
+```java
+DynamicTask task = Task.task() // by default, builder methods that are not called are implicitly no-op or returns false, as shown
+        .init(() -> {})
+        .periodic(() -> {})
+        .isFinished(() -> false);
+        .onFinish(() -> {})
+        .onInterrupt(() -> {})
+        .onReset(() -> {}); 
+```
+
 >[!IMPORTANT]
->Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks/` folder in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
+>Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks` package in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
 
 ## Groups
 Individual tasks are capable of accomplishing a large variety of robot functions, but the simple three-state format can quickly become cumbersome when more advanced functionality requiring extended sequences of robot functions or coordination of multiple robot subsystems is required. In order to accomplish this, users are encouraged to use the powerful task group functionality included in BunyipsLib.
