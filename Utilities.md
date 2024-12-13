@@ -8,6 +8,30 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 # Catch-all exception handler
 # Logcat
 # Memory
+Oftentimes, storing data in your OpModes is necessary for operation. However, storing information across different OpModes does need some consideration. Fortunately, there exists a utility class, `Storage`, which handles both in-memory (from robot power on), and long-term storage (saved to disk).
+
+>[!TIP]
+>Like volatile storage, motor encoders do not reset between OpModes, so the position calls on them will persist until the next power cycle!
+
+There exists a few integrated fields for volatile memory storage, including last known odometry position, last known alliance from a `StartingConfiguration` selection via `UserSelection`, a list of all hardware device errors from a `RobotConfig`, and a general in-memory `HashMap` for you to use. These can be accessed via the `Storage.memory()` singleton.
+```java
+Storage.memory().lastKnownPosition; // updated via the Accumulator
+Storage.memory().lastKnownAlliance; // updated via a StartingConfiguration selection on UserSelection
+Storage.memory().setVolatile("key", "value");
+Storage.memory().getVolatile("key"); // returns "value" as an Object
+```
+
+For long term storage, a GSON-serialised object is saved to disk in the robot data directory, under a file called `bunyipslib_storage.json`.
+It can be used to store any seralisable Java object. A try-with-resources (or a try-finally with a `close()` invocation) should be used to access, modify, and remove values, through the `Storage.filesystem()` singleton.
+```java
+try (Storage.Filesystem fs = Storage.filesystem()) { // try-with-resources
+    fs.access().put("object", new Object()); // saved to disk after the block
+    fs.access().get("object");
+}
+```
+
+For static implementations across BunyipsLib, the primary cleanup method `Storage.resetAllStaticFieldsForOpMode()` is in this class. It is useful if you are using your own OpMode abstractions.
+
 # Filters
 BunyipsLib offers several filters for fusing and evaluating data. These are integrated as static classes of the overarching `Filter` class.
 ## Weighted Fusion
