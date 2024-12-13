@@ -368,7 +368,7 @@ This gain must be within the range (0, 1) exclusive, and by default is 0.01 to n
 </div>
 <br>
 
-You can adjust the used low-pass filter gain via the `setDerivativeSmoothing()` method.
+You can adjust the used low-pass filter gain via the `setDerivativeSmoothingGain()` method.
 
 #### Output Clamping
 The output of a `PIDFController` can be clamped via the `setOutputClamps()` method - this ensures your output never responds with a value greater in magnitude than the specified domain.
