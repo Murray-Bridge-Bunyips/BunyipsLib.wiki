@@ -19,7 +19,7 @@ There also exists some utility OpModes that can be used but are not designed for
 | ResetRobotControllerLights | No | Resets the Robot Controller lights that may have been set by an OpMode | Automatic resets not possible due to lockout of Lynx devices on OpMode shutdown
 
 # Creating a simple TeleOp
-To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example *hardware-only* robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
+To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example *hardware-only* robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
 
 >[!NOTE]
 >These examples use a RobotConfig that uses the hardware-only approach. By using a subsystem approach, you don't have to declare any subsystems at the OpMode level, and you simply have to call `robot.subsystem` to access these subsystems after the config has been initialised. A hardware-only approach is used here to highlight subsystem interaction.
@@ -109,7 +109,7 @@ Subsystems are able to operate based on the BunyipsLib Task system. It is wise t
 >[!TIP]
 >The Task paradigm is strongly recommended to use as it allows you to perform complex driver automation with ease! Tasks are also doubly used in the operation of Autonomous OpModes. While simple OpModes are easier to model against an iterative paradigm, more complex OpModes and ones with default behaviours benefit from a command-based paradigm.
 
-Below is a TeleOp implementing the same functionality as the iterative TeleOp. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Scheduling) section.
+Below is a TeleOp implementing the same functionality as the iterative TeleOp. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
 
 Using the hardware-only RobotConfig example:
 ```java
