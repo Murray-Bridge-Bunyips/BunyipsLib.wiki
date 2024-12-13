@@ -338,6 +338,7 @@ A typical problem encountered when using integral feedback is excessive “wind-
 By default, the total output contribution from the integral gain is limited to be between -1.0 and 1.0.
 
 The range limits may be increased or decreased using the `setIntegrationBounds()` method.
+There also exists the `setClearIntegralOnNewSetpoint()` method, which will reset integration back to 0 whenever a new setpoint is provided.
 
 #### Integration Zone
 Another way integral “wind-up” can be alleviated is by limiting the error range where integral gain is active. This can be achieved by setting the integration zone. If the error is more than the integration zone, the total accumulated error is reset, disabling integral gain. When the error is equal to or less than the integration zone, integral gain is enabled.
@@ -365,6 +366,8 @@ This gain must be within the range (0, 1) exclusive, and by default is 0.01 to n
 <div align="center">
 <img src="https://github.com/user-attachments/assets/24e40a43-8ead-4149-bf22-98cb2fb41e18" width="75%" />
 </div>
+
+You can adjust the used low-pass filter gain via the `setDerivativeSmoothing()` method.
 
 #### Output Clamping
 The output of a `PIDFController` can be clamped via the `setOutputClamps()` method - this ensures your output never responds with a value greater in magnitude than the specified domain.
