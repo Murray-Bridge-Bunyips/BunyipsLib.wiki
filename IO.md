@@ -366,6 +366,7 @@ This gain must be within the range (0, 1) exclusive, and by default is 0.01 to n
 <div align="center">
 <img src="https://github.com/user-attachments/assets/24e40a43-8ead-4149-bf22-98cb2fb41e18" width="75%" />
 </div>
+<br>
 
 You can adjust the used low-pass filter gain via the `setDerivativeSmoothing()` method.
 
