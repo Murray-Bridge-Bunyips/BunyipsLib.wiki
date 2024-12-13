@@ -9,6 +9,47 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 # Logcat
 # Memory
 # Filters
+BunyipsLib offers several filters for fusing and evaluating data. These are integrated as static classes of the overarching `Filter` class.
+## Weighted Fusion
+The `Filter.WeightedFusion` takes two sensor inputs and evaluates their average as per a singular gain. This gain handles how much "weight" is distributed between them, such that having a gain set with `[0.5, 0.5]` trusts both sensors equally, and `[1.0, 0.0]` trusts the first sensor with full certainty.
+```java
+DoubleSupplier input1 = () -> 0;
+DoubleSupplier input2 = () -> 1;
+Filter.WeightedFusion filter = new Filter.WeightedFusion(new DoubleSupplier[]{input1, input2}, new double[]{0.5, 0.5});
+filter.getAsDouble(); // returns 0.5
+```
+
+## Low Pass Filter
+The [low-pass filter](https://en.wikipedia.org/wiki/Low-pass_filter) is used for smoothening out data over time. It may introduce phase lag, however, it is useful in applications such as noisy derivative data - internally used in the `Encoder` and `PIDFController`.
+
+A singular gain controls the filter, which is bounded in the domain (0, 1) exclusive. Higher gains towards 1 will smooth and take longer to respond to changes in the source data, whereas lower values towards 0 will react faster but be subject to more noise.
+<div align="center">
+<img src="https://github.com/user-attachments/assets/8a7f5166-322f-4bfe-bd7e-27abd155ffa9" width="50%" />
+</div>
+<br>
+
+```java
+Filter.LowPass filter = new Filter.LowPass(0.8);
+filter.apply(processVariable); // processVariable is a double
+```
+## 1D Kalman Filter
+The [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) is smarter version of a filter that allows sensor data to be fused by maintaining estimates and state transitions of a particular system.
+
+It consists of two gains, being R, which puts more trust in the model of the system, such a kinematic model that reflects a perfect universe, and Q, which is the sensor reading trust. A well-balanced filter is able to smooth out data and reject disturbance while not introducing any phase lag.
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/fda7a908-3b35-497b-af62-1c4e89be7c3e" width="50%" />
+</div>
+<br>
+
+The Kalman filter in BunyipsLib is only implemented for 1-dimension. You can read more about the Kalman filter implemented [here](https://www.ctrlaltftc.com/advanced/the-kalman-filter).
+
+```java
+Filter.Kalman filter = new Filter.Kalman(0.4, 0.3); // 0.4 is R gain, 0.3 is Q gain
+filter.calculate(absoluteModel, sensorReading);
+// or filter.calculateFromDelta(modelIncrement, sensorReading);
+```
+
 # External programs
 Several external programs exist that accompany BunyipsLib to accelerate development. These programs are forked to be compatible with BunyipsLib syntax and paradigms, described here in order of usefulness:
 ## [RoadRunner MeepMeep Path Visualiser](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/blob/ccb8e378e5a5ea48c6b801581efeb8de9d631976/MeepMeep/src/main/java/au/edu/sa/mbhs/studentrobotics/bunyipslib/roadrunner/meepmeep/MeepMeepRunner.java)
