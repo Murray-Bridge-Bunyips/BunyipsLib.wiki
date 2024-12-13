@@ -12,7 +12,7 @@ It is made with guarantee that without a call to `update()`, no hardware changes
 # Commanded
 The command-based OpMode is an extension of the iterative paradigm. A scheduler automatically handles the update cycle, and commanding methods are handled by triggering events. The commanded implementation is offered through the `Scheduler` class, alternatively built-in if you use the `CommandBasedBunyipsOpMode`.
 <div align="center">
-<img src="https://github.com/user-attachments/assets/2931033a-c006-40e2-9d16-224a8247f354" width="60%" />
+<img src="https://github.com/user-attachments/assets/2931033a-c006-40e2-9d16-224a8247f354" width="80%" />
 </div>
 <br>
 
