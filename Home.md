@@ -46,17 +46,17 @@ Eventually, functionality within these common functions evolved into an ecosyste
 BunyipsLib takes heavy inspiration from accredited libraries such as WPILib, RoadRunner, and FTCLib. The features available in these libraries are very powerful and allow teams to create advanced OpModes. We often needed to access multiple features between libraries simultaneously, with limited common ground for interop. BunyipsLib was designed to make a common ground for these library features by abstracting over the OpMode and providing all of these features as components and utility methods.
 
 ### 2. "Mindstorms Level" of Ease
-RoadRunner, the command-based paradigm, and vision systems are complex topics for new programmers. We wanted to develop utilities that document and wrap around these functions to provide easy ways to build code similar to LEGO Mindstorms. In BunyipsLib, telling a robot to move forward by 40 centimeters in Autonomous is as simple as:
+RoadRunner, the command-based paradigm, and vision systems are complex topics for new programmers. We wanted to develop utilities that document and wrap around these functions to provide easy ways to build code similar to LEGO Mindstorms. In BunyipsLib, telling a robot to rotate by 90 degrees in an Autonomous is as simple as:
 ```java
 drive.makeTrajectory()
-    .lineToX(40, Centimeters)
+    .turn(90, Degrees)
     .addTask();
 ```
 whereas binding a button to do something in TeleOp can be accomplished in whichever paradigm is most comfortable to the programmer.
 ```java
 // Command-based
 driver().whenPressed(Controls.X)
-    .run(drive.stopTask());
+    .run(drive.tasks.stop());
 
 // Procedural
 if (gamepad1.getDebounced(Controls.X)) {
