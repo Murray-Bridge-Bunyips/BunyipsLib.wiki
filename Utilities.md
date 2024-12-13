@@ -23,7 +23,7 @@ It is equipped with the same utilities from BunyipsLib, including the `TaskBuild
 >[!TIP]
 >Pressing `CTRL+C` with MeepMeep open will copy the currently hovered coordinate on the field (in inches) to the clipboard!
 
-## RoadRunner Path Generator
+## [RoadRunner Path Generator](https://github.com/Murray-Bridge-Bunyips/BunyipsLib_RRPathGen/releases/latest)
 >From https://github.com/Jarhead20/RRPathGen
 
 An external jar file that can be used for sketching out RoadRunner trajectories is BunyipsLib RRPathGen.
@@ -34,5 +34,12 @@ Providing BunyipsLib-friendly syntax on generation, auto-export, and being fully
 
 This fork can be downloaded from [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib_RRPathGen/releases/latest).
 
+## [Virtual Robot](https://github.com/Murray-Bridge-Bunyips/BunyipsLib_VirtualRobot/tree/master)
+>From https://github.com/Beta8397/virtual_robot
 
-## Virtual Robot
+Used for sanity tests of BunyipsLib and robot operation, a virtual robot is available through [this repository](https://github.com/Murray-Bridge-Bunyips/BunyipsLib_VirtualRobot). It is a stripped-down version of BunyipsLib that works with RoadRunner v1.0, allowing you to sanity check OpMode behaviour without needing a robot.
+<div align="center">
+<img src="https://github.com/user-attachments/assets/4980738d-0b1a-4e4c-8507-ecbda52ab91a" width="60%" />
+</div>
+
+Instructions on how to port over later versions of BunyipsLib are available in [this README](https://github.com/Murray-Bridge-Bunyips/BunyipsLib_VirtualRobot/blob/master/TeamCode/src/au/edu/sa/mbhs/studentrobotics/readme.md). This is usually done through the IntelliJ Patch system whenever new changes to main BunyipsLib are made.
