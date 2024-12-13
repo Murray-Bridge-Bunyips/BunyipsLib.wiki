@@ -327,6 +327,48 @@ General tips for PID include:
 * Avoid `kI` where possible, a sufficiently tuned `PDController` will operate better than a `PIDController` with `kI` tuned due to integral windup
 * System acts weirdly around certain setpoints? Add a feedforward (using a feedforward controller below, or use `kF` for a gain based on the setpoint)
 
+The `PIDFController` class also has some additional features that can be customised, along with composition into a `CompositeController`:
+
+#### Maximum Integrator Value
+>[!NOTE]
+>Integrators introduce instability and hysteresis into feedback loop systems. It is strongly recommended that you avoid using integral gain unless absolutely no other solution will do - very often, problems that can be solved with an integrator can be better solved through use of a more-accurate feedforward.
+
+A typical problem encountered when using integral feedback is excessive “wind-up” causing the system to wildly overshoot the setpoint. This can be alleviated in a number of ways - the `PIDFController` class enforces an integrator range limiter to help overcome this issue.
+
+By default, the total output contribution from the integral gain is limited to be between -1.0 and 1.0.
+
+The range limits may be increased or decreased using the `setIntegrationBounds()` method.
+
+#### Integration Zone
+Another way integral “wind-up” can be alleviated is by limiting the error range where integral gain is active. This can be achieved by setting the integration zone. If the error is more than the integration zone, the total accumulated error is reset, disabling integral gain. When the error is equal to or less than the integration zone, integral gain is enabled.
+
+By default, the integration zone is disabled.
+
+The integration zone may be set using the `setIntegrationZone()` method. To disable it, set it to `Double.POSITIVE_INFINITY`.
+
+#### Continuous Input
+>[!WARNING]
+>If your mechanism is not capable of fully continuous rotational motion (e.g. a turret without a slip ring, whose wires twist as it rotates), **do not** enable continuous input unless you have implemented an additional safety feature to prevent the mechanism from moving past its limit!
+
+Some process variables (such as the angle of a turret) are measured on a circular scale, rather than a linear one - that is, each “end” of the process variable range corresponds to the same point in reality (e.g. 360 degrees and 0 degrees). In such a configuration, there are two possible values for any given error, corresponding to which way around the circle the error is measured. It is usually best to use the smaller of these errors.
+
+To configure a `PIDFController` to automatically do this, use the `enableContinuousInput()` method.
+
+#### Derivative Smoothing
+Increasing the derivative term of a `PIDFController` can cause severe oscillations.
+
+This is because the nature of the derivative when it attempts to slow down the rate of change of the system can create an unstable feedback loop resulting in oscillations that increase in amplitude. The same thing can happen when our source of data is unreliable and noisy. While we cannot perfectly fix noisy data without a perfect model we can use a series of filters to remove much of the high-frequency noise that appears in our measurements.
+
+A low-pass filter is used internally to smooth out the derivative of error. This helps reduce oscillations based on one gain, the low-pass gain.
+
+This gain must be within the range (0, 1) exclusive, and by default is 0.01 to not greatly impact the derivative by default. By increasing this value, the derivative is smoothed further, responding to less change and generating a smoother curve. Gains around to 0.8-0.9 provide a decent smoothing.
+<div align="center">
+<img src="https://github.com/user-attachments/assets/24e40a43-8ead-4149-bf22-98cb2fb41e18" width="75%" />
+</div>
+
+#### Output Clamping
+The output of a `PIDFController` can be clamped via the `setOutputClamps()` method - this ensures your output never responds with a value greater in magnitude than the specified domain.
+
 ### Feedforward controllers
 While PID is a feedback controller, feedforward controllers take known kinematic properties of a system and assist the system's output to rely less on pure feedback. This can reduce oscillation as an error can be corrected before the error is created. In BunyipsLib, there are three feedforward controllers ported from WPILib that can be used. Each of these controllers have sets of new coefficients that can be tuned to model your system kinematically.
 
