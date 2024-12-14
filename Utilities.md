@@ -106,6 +106,15 @@ TrapezoidProfile.Constraints driveConstraints = new TrapezoidProfile.Constraints
 );
 ```
 
+### Human-readable Formatting
+The `Measure` class has methods that can be used to get a human-readable representation of the measure. This feature is useful to display a measure on telemetry or in logs.
+- `toShortString()` return a string representation of the measure in a shorthand form. The symbol of the backing unit is used, rather than the full name, and the magnitude is represented in a full string. For example, `1234 V/m`
+- `toLongString()` returns a string representation of the measure in a longhand form. The name of the backing unit is used, rather than its symbol, and the magnitude is represented in a full string, not scientific notation. For example, `1234 Volt per Meter`
+- `toScientificString()` returns a string representation of the measure in a shorthand scientific form. The symbol of the backing unit is used, rather than the full name, and the magnitude is *represented in scientific notation*. For example, `1.234e+04 V/m`
+
+>[!TIP]
+>By default, the standard `toString()` call on a `Measure` will return the `toShortString()` definition!
+
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
 
