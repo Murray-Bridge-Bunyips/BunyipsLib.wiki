@@ -4,7 +4,7 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 >This list of utilities is not exhaustive! There are many more utilities available throughout BunyipsLib that can be best found by searching the codebase or [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/).
 
 # Unit system
->The BunyipsLib unit system is modelled after the WPILib Java Units Library (*prior to* the [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958) that abandoned generics)
+>The BunyipsLib unit system is modelled after the WPILib Java Units Library (*prior to* the 2025 [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958))
 
 The units library is a tool that helps programmers avoid mistakes related to units of measurement. It does this by keeping track of the units of measurement, and by ensuring that all operations are performed with the correct units. This can help to prevent errors that can lead to incorrect results, such as adding a distance in inches to a distance in meters.
 
