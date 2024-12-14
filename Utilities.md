@@ -6,11 +6,11 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 # Unit system
 >The BunyipsLib unit system is modelled after the WPILib Java Units Library (*prior to* the 2025 [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958))
 
-The units library is a tool that helps programmers avoid mistakes related to units of measurement. It does this by keeping track of the units of measurement, and by ensuring that all operations are performed with the correct units. This can help to prevent errors that can lead to incorrect results, such as adding a distance in inches to a distance in meters.
+The units system is a tool that helps programmers avoid mistakes related to units of measurement. It does this by keeping track of the units of measurement, and by ensuring that all operations are performed with the correct units. This can help to prevent errors that can lead to incorrect results, such as adding a distance in inches to a distance in meters.
 
 An added benefit is readability and maintainability, which also reduces bugs. By making the units of measurement explicit in your code, it becomes easier to read and understand what your code is doing. This can also help to make your code more maintainable, as it is easier to identify and fix errors related to units of measurement.
 
-The units library has a number of features:
+The units system has a number of features:
 - A set of predefined units, such as meters, degrees, and seconds.
 - The ability to convert between different units.
 - Support for performing arithmetic and comparisons on quantities with units.
@@ -32,13 +32,13 @@ These concepts are used within the Unit Library. For example, the measure 10 sec
 
 ## Usage
 
-The Java units library from WPILib is available in the [`au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units/index.html) package. The most relevant classes are:
+The Java units system from WPILib is available in the [`au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units/index.html) package. The most relevant classes are:
 - The various classes for predefined dimensions, such as `Distance` and `Time`
 - Units, which contains a set of predefined units. Take a look a the [`Units`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units/-units/index.html) JavaDoc to browse the available units and their types
 - `Measure`, which is used to tag a value with a unit.
 
 >[!IMPORTANT]
->BunyipsLib may use the unit system in several contexts, from taking a `Measure` instance in directly (`func(Inches.of(15))`) to supplying two arguments, usually `double` and a `Unit` of some particular derived type (`func(15, Inches)`). Ensure to read the corresponding documentation to know which context is appropriate.
+>BunyipsLib may use the unit system in several contexts, from taking a `Measure` instance in directly (`func(Inches.of(15))`) to supplying two arguments, usually `double` and a `Unit` of some particular derived type (`func(15, Inches)`), internally composing a `Measure`. Ensure to read the corresponding documentation to know which context is appropriate.
 
 >[!TIP]
 >The static import `au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.*` gives full access to all predefined units.
@@ -51,12 +51,42 @@ For instance, consider the type `Measure<Velocity<Distance>>`. This type represe
 It’s important to note that not all measurements require such complex nested types. For example, the type `Measure<Distance>` is sufficient for representing simple units like meters or feet. However, for more complex units, the use of nested generic type parameters is essential.
 
 For local variables, you may choose to use Java’s `var` keyword (if your project is on JDK 10+) instead of including the full type name. For example, these are equivalent:
-```
+```java
 Measure<Per<Voltage, Velocity<Distance>>> v = VoltsPerMeterPerSecond.of(8);
 var v = VoltsPerMeterPerSecond.of(8);
 ```
 
 ### Creating `Measure`s
+The Measure class is a generic type that represents a magnitude (physical quantity) with its corresponding unit. It provides a consistent and type-safe way to handle different dimensions of measurements, such as distance, angle, and velocity, but abstracts away the particular unit (e.g. meter vs. inch). To create a Measure object, you call the `Unit.of` method on the appropriate unit object. For example, to create a `Measure<Distance>` object representing a distance of 6 inches, you would write:
+```java
+Measure<Distance> wheelDiameter = Inches.of(6);
+```
+Other measures can also be created using their `Unit.of` method:
+```java
+Measure<Mass> armMass = Kilograms.of(1.423);
+Measure<Distance> armLength = Inches.of(32.25);
+Measure<Angle> minArmAngle = Degrees.of(5);
+Measure<Angle> armMaxTravel = Rotations.of(0.45);
+Measure<Velocity<Distance>> maxSpeed = MetersPerSecond.of(2.5);
+```
+
+### Performing Calculations
+The `Measure` class also supports arithmetic operations, such as addition, subtraction, multiplication, and division. These are done by calling methods on the objects. These operations always ensure that the units are compatible before performing the calculation, and they return a new `Measure` object. For example, you can add two `Measure<Distance>` objects together, even if they have different units:
+```java
+Measure<Distance> distance1 = Inches.of(10);
+Measure<Distance> distance2 = Meters.of(0.254);
+```
+```java
+Measure<Distance> totalDistance = distance1.plus(distance2);
+```
+In this code, the units system will automatically convert the measures to the same unit before adding the two distances. The resulting totalDistance object will be a new `Measure<Distance>` object that has a value of 0.508 meters, or 20 inches.
+
+This example combines the wheel diameter and gear ratio to calcualate the distance per rotation of the wheel:
+```java
+Measure<Distance> wheelDiameter = Inches.of(3);
+double gearRatio = 10.48;
+Measure<Distance> distancePerRotation = wheelDiameter.times(Math.PI).divide(gearRatio);
+```
 
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
