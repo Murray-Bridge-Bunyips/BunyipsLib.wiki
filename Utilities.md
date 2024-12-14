@@ -7,6 +7,11 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 # HTML and `Text`
 # Catch-all exception handler
 # Logcat
+BunyipsLib automatically logs and reports errors into Logcat, the Android logger that the SDK also uses to log operations. To access Logcat in Android Studio, connect to the robot, and while the app is connected open the Logcat panel on the left.
+
+BunyipsLib related logs will always be stored under the `BELLOWER` tag by default.
+
+
 # Memory
 Oftentimes, storing data in your OpModes is necessary for operation. However, storing information across different OpModes does need some consideration. Fortunately, there exists a utility class, `Storage`, which handles both in-memory (from robot power on), and long-term storage (saved to disk).
 
