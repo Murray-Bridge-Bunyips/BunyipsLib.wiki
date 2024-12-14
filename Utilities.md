@@ -45,6 +45,27 @@ Used mostly for BunyipsLib internal logs, `logd` displays logs at a DEBUG level.
 >All `Dbg` methods support taking in a class instance or stack trace element that will be auto-prepended to the message, such as `Dbg.log(getClass(), "error %", 1);` will show up as an INFO: `[SimpleClassName] error 1`
 
 # Catch-all exception handler
+Tying hand-in-hand with the `Dbg` class, a catch-all exception handler is implemented via the `Exceptions` class.
+
+The exceptions handler is used internally across BunyipsLib, in places such as `BunyipsOpMode` and derivatives, `Task`, `BunyipsSubsystem`, and in any general place where user-code is exposed.
+
+If an exception is caught with this handler, it is swallowed and logged to Logcat via `Dbg.error()` (and `Dbg.sendStackTrace()`, an implementation of `error`), and also logged to an error-out. This error-out for BunyipsLib implementations is the Driver Station telemetry log, which will show up at the very bottom of your telemetry.
+
+>[!IMPORTANT]
+>`Exceptions` **will NOT** catch `InterruptedException`, `ForceStopException`, or the BunyipsLib `EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `EmergencyStop` which `Exceptions` will not swallow.
+
+There is no setup you need to do to use the catch-all handler using all BunyipsLib utilities. If you'd like to use it manually for finer-grain exception control, you can use one of two ways:
+```java
+// In the context of a BunyipsOpMode
+try {
+    someRiskyCode();
+} catch (Exception e) {
+    Exceptions.handle(e, telemetry::log); // using a DualTelemetry log (default used in BunyipsLib)
+}
+
+// More concisely, you can pass single functions as a reference, which will perform the above code the same
+Exceptions.runUserMethod(this, this::someRiskyCode); // `this` parameter is a BunyipsOpMode
+```
 
 # Memory
 Oftentimes, storing data in your OpModes is necessary for operation. However, storing information across different OpModes does need some consideration. Fortunately, there exists a utility class, `Storage`, which handles both in-memory (from robot power on), and long-term storage (saved to disk).
