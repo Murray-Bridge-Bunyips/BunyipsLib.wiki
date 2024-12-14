@@ -1,5 +1,4 @@
 [![BunyipsLib](https://github.com/Murray-Bridge-Bunyips/.github/blob/main/bunyipslib_banner.png)](https://github.com/Murray-Bridge-Bunyips/BunyipsLib)
-
 [![GitHub Release](https://img.shields.io/github/v/release/Murray-Bridge-Bunyips/BunyipsLib?color=darkgreen&label=latest%20release)](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/releases/latest)
 [![Recommended FTC SDK version](https://img.shields.io/static/v1?label=sdk&message=v10.1.1&color=c76114)](https://github.com/FIRST-Tech-Challenge/FtcRobotController/tree/v10.1.1)
 [![View Changelog](https://img.shields.io/static/v1?label=changelog&message=View&color=informational)](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/blob/master/CHANGELOG.md)
