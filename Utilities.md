@@ -11,13 +11,28 @@ BunyipsLib also uses a custom format string solution rather than the general `St
 
 ## BunyipsLib Format String
 
+`String.format` requires the use of format specifiers, similar to C. The format string used in BunyipsLib expands upon this concept, but instead uses a singular `%` to specify where values should be substituted.
+
+>[!NOTE]
+>The format string used in BunyipsLib is very similar to the built-in `MessageFormat`. It only requires one placeholder value, and internally calls `toString()` on given parameters.
+
+```java
+String a = Text.format("This is my % string, %, %, %", "cool", 1, 1.2, new Object());
+a; // This is my cool string, 1, 1.2, java.lang.Object@XXXXXXXX
+```
+
+Internal methods that support a variable argument of extra parameters, such as in telemetry, logging, etc. all use this specification.
+
+>[!NOTE]
+>If you wish to do any formatting as you normally would through a `String.format` call, you can consider the `Mathf.round` function for trimming long floating point values, or use a conventional `String.format`.
+
 >[!TIP]
 >`Text` offers a `StringBuilder`-like class, through `Text.builder()`, which internally composes `Text.format` calls on the `append` method (e.g. `Text.builder().append("hello %", "world").build()` -> `hello world`). It is used internally. 
 
 ## HTML
 You can construct telemetry-friendly styling using the [`Text.html()` builder](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.util/-text/-html-builder/index.html) (which is effectively a `StringBuilder` but styling is mentioned instead of the usual `append`), or you can consult this table to see what common options are available for you, and you can make the HTML tags yourself:
 
-| Function | Opening Tag     | 
+| Function | Opening Tag | 
 | -------- | ------- |
 | Bold     |  \<b>   |
 | Italic   |  \<i>   |
