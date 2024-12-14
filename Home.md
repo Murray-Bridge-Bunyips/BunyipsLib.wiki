@@ -1,5 +1,9 @@
 [![BunyipsLib](https://github.com/Murray-Bridge-Bunyips/.github/blob/main/bunyipslib_banner.png)](https://github.com/Murray-Bridge-Bunyips/BunyipsLib)
 
+[![GitHub Release](https://img.shields.io/github/v/release/Murray-Bridge-Bunyips/BunyipsLib?color=darkgreen&label=latest%20release)](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/releases/latest)
+[![Recommended FTC SDK version](https://img.shields.io/static/v1?label=sdk&message=v10.1.1&color=c76114)](https://github.com/FIRST-Tech-Challenge/FtcRobotController/tree/v10.1.1)
+[![View Changelog](https://img.shields.io/static/v1?label=changelog&message=View&color=informational)](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/blob/master/CHANGELOG.md)
+
 **Welcome to the BunyipsLib wiki!**
 
 **BunyipsLib** is an FTC (FIRST Tech Challenge) custom library created to make coding your robot quicker and more efficient, while also giving you access to more features right out of the gate. BunyipsLib has functions and classes created for subsystems, tasks, vision, deadwheels, command-based programming, Autonomous, RoadRunner v1.0, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
