@@ -27,6 +27,9 @@ Internal methods that support a variable argument of extra parameters, such as i
 >If you wish to do any formatting as you normally would through a `String.format` call, you can consider the `Mathf.round` function for trimming long floating point values, or use a conventional `String.format`.
 
 >[!TIP]
+>If you want to actually include a percentage symbol (%) in your string, append two `\\` before it (e.g. `Text.format("%\\%", 100); // 100%`)
+
+>[!TIP]
 >`Text` offers a `StringBuilder`-like class, through `Text.builder()`, which internally composes `Text.format` calls on the `append` method (e.g. `Text.builder().append("hello %", "world").build()` -> `hello world`). It is used internally. 
 
 ## HTML
