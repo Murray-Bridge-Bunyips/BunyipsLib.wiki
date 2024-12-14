@@ -4,7 +4,7 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 >This list of utilities is not exhaustive! There are many more utilities available throughout BunyipsLib that can be best found by searching the codebase or [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/).
 
 # Unit system
->The BunyipsLib unit system is modelled after the WPILib Java Units Library (*prior to* the 2025 [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958))
+>The BunyipsLib unit system is modelled after the [WPILib Java Units Library](https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html) (*prior to* the 2025 [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958))
 
 The units system is a tool that helps programmers avoid mistakes related to units of measurement. It does this by keeping track of the units of measurement, and by ensuring that all operations are performed with the correct units. This can help to prevent errors that can lead to incorrect results, such as adding a distance in inches to a distance in meters.
 
@@ -155,7 +155,7 @@ measure.mut_setMagnitude(72)     // 72mm
 ```
 
 >[!WARNING]
->`MutableMeasure` objects can - by definition - change their values at any time! It is unsafe to keep a stateful reference to them - prefer to extract a value using the `Measure.in` method, or create a copy with `Measure.copy` that can be safely stored. For the same reason, authors who choose to use the unit system must also be careful about methods accepting the supertype `Measure`.
+>`MutableMeasure` objects can - by definition - change their values at any time! It is unsafe to keep a stateful reference to them - prefer to extract a value using the `Measure.in` method, or create a copy with `Measure.copy` that can be safely stored. For the same reason, authors who choose to use the unit system must also be careful about methods accepting the supertype `Measure`. Review mitigation strategies on the [official docs](https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html#mutability-and-object-creation).
 
 ## Defining New Units
 There are four ways to define a new unit that isn’t already present:
