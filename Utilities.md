@@ -5,12 +5,44 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 
 # Unit system
 # HTML and `Text`
-# Catch-all exception handler
 # Logcat
 BunyipsLib automatically logs and reports errors into Logcat, the Android logger that the SDK also uses to log operations. To access Logcat in Android Studio, connect to the robot, and while the app is connected open the Logcat panel on the left.
 
-BunyipsLib related logs will always be stored under the `BELLOWER` tag by default.
+BunyipsLib-related logs will always be stored under the `BELLOWER` tag by default.
 
+To add your own logs to be shown in Logcat, use the `Dbg` class.
+
+>[!IMPORTANT]
+>All `Dbg` messages use the `Text` format string, as described in the above section.
+
+## `Dbg.log()`
+This is the most commonly used log call for user code, which will display logs in Logcat at an INFO level.
+BunyipsLib internals seldom use `Dbg.log()`, it is designed for user-code.
+
+>[!TIP]
+>There also exists a purposefully deprecated `Dbg.logTmp()` method, functioning the same as the `Dbg.log()` but is deprecated to be caught in static code analysis. This is good for temporary log calls that you don't want to be committing into your codebase.
+
+## `Dbg.logd()`
+Used mostly for BunyipsLib internal logs, `logd` displays logs at a DEBUG level.
+
+## `Dbg.logv()`
+`logv` is used for behaviours that always occur, such as notifying the firing of certain methods in a `BunyipsOpMode`. It logs at a VERBOSE level.
+
+## `Dbg.warn()`
+>Warn is prepended by the `WRN_PREPEND` string, which by default is `! `
+`warn` is for peculiar program states that should be reported to the user. It is used in internal BunyipsLib for some implementations.
+
+## `Dbg.error()`
+>Error is prepended by the `ERR_PREPEND` string, which by default is `!! `
+`error` is for states where continuing program execution will result in degraded functionality. It is used in internal BunyipsLib for some implementations.
+
+## `Dbg.stamp()`
+`stamp` is an implementation of `log` that will log an INFO to Logcat with the current user method context (from the [Exceptions](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-exceptions/get-calling-user-code-function.html) class), and optionally attempts to get a current `BunyipsOpMode` instance to extract the `MovingAverageTimer` `elapsedTime()` field in seconds. It is useful for a sanity check log.
+
+>[!TIP]
+>All `Dbg` methods support taking in a class instance or stack trace element that will be auto-prepended to the message, such as `Dbg.log(getClass(), "error %", 1);` will show up as an INFO: `[SimpleClassName] error 1`
+
+# Catch-all exception handler
 
 # Memory
 Oftentimes, storing data in your OpModes is necessary for operation. However, storing information across different OpModes does need some consideration. Fortunately, there exists a utility class, `Storage`, which handles both in-memory (from robot power on), and long-term storage (saved to disk).
