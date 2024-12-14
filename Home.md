@@ -3,7 +3,7 @@
 **BunyipsLib** is an FTC (FIRST Tech Challenge) custom library created to make coding your robot quicker and more efficient, while also giving you access to more features right out of the gate. BunyipsLib has functions and classes created for subsystems, tasks, vision, deadwheels, command-based programming, Autonomous, RoadRunner v1.0, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
 
 If you're reading this, you're probably either
-* A new programmer in the Bunyips Robotics Club
+* A new programmer in the MBHS Student Robotics Club
 * A different team interested in using or researching BunyipsLib
 * Mr Heath
 
