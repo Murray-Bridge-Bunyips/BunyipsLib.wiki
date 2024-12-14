@@ -77,6 +77,10 @@ Measure<Distance> distance1 = Inches.of(10);
 Measure<Distance> distance2 = Meters.of(0.254);
 
 Measure<Distance> totalDistance = distance1.plus(distance2);
+
+Measure<Distance> halfField = FieldTiles.of(3);
+Measure<Distance> fullField = halfField.times(2);
+fullField.isEquivalent(Feet.of(12)); // true
 ```
 In this code, the units system will automatically convert the measures to the same unit before adding the two distances. The resulting `totalDistance` object will be a new `Measure<Distance>` object that has a value of 0.508 meters, or 20 inches.
 
@@ -114,6 +118,92 @@ The `Measure` class has methods that can be used to get a human-readable represe
 
 >[!TIP]
 >By default, the standard `toString()` call on a `Measure` will return the **`toShortString()` definition**!
+
+## Mutability and Object Creation
+To reduce the number of object instances you create, and reduce memory usage, a special `MutableMeasure` class is available. You may want to consider using mutable objects if you are using the units library repeatedly, such as in the robot’s periodic loop.
+
+>[!IMPORTANT]
+>It is often not necessary to use the `MutableMeasure` in BunyipsLib!
+
+`MutableMeasure` allows the internal state of the object to be updated, such as with the results of arithmetic operations, to avoid allocating new objects. Special care needs to be taken when mutating a measure because it will change the value every place that instance is referenced. If the object will be exposed as part of a public method, have that method return a regular `Measure` in its signature to prevent the caller from modifying your internal state.
+
+Extra methods are available on MutableMeasure for updating the internal value. Note that these methods all begin with the `mut_` prefix - this is to make it obvious that these methods will be mutating the object and are potentially unsafe! For the full list of methods and API documentation, see [the MutableMeasure API documentation](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units/-mutable-measure/index.html).
+
+| Method | Functionality |
+| ------ | -------- |
+| `mut_plus(double, Unit)` | Increments the internal value by an amount in another unit. The internal unit will stay the same. |
+| `mut_plus(Measure)` | Increments the internal value by another measurement. The internal unit will stay the same. |
+| `mut_minus(double, Unit)` | Decrements the internal value by an amount in another unit. The internal unit will stay the same. |
+| `mut_minus(Measure)` | Decrements the internal value by another measurement. The internal unit will stay the same. |
+| `mut_times(double)` | Multiplies the internal value by a scalar. |
+| `mut_divide(double)` | Divides the internal value by a scalar. |
+| `mut_replace(double, Unit)` | Overrides the internal state and sets it to equal the given value and unit. |
+| `mut_replace(Measure)` | Overrides the internal state to make it identical to the given measurement. |
+| `mut_setMagnitude(double)` | Overrides the internal value, keeping the internal unit. Be careful when using this! |
+
+```java
+MutableMeasure<Distance> measure = MutableMeasure.zero(Feet);
+measure.mut_plus(10, Inches);    // 0.8333 feet
+measure.mut_plus(Inches.of(10)); // 1.6667 feet
+measure.mut_minus(5, Inches);    // 1.25 feet
+measure.mut_minus(Inches.of(5)); // 0.8333 feet
+measure.mut_times(6);            // 0.8333 * 6 = 5 feet
+measure.mut_divide(5);           // 5 / 5 = 1 foot
+measure.mut_replace(6.2, Meters) // 6.2 meters - note the unit changed!
+measure.mut_replace(Millimeters.of(14.2)) // 14.2mm - the unit changed again!
+measure.mut_setMagnitude(72)     // 72mm
+```
+
+>[!WARNING]
+>`MutableMeasure` objects can - by definition - change their values at any time! It is unsafe to keep a stateful reference to them - prefer to extract a value using the `Measure.in` method, or create a copy with `Measure.copy` that can be safely stored. For the same reason, authors who choose to use the unit system must also be careful about methods accepting the supertype `Measure`.
+
+## Defining New Units
+There are four ways to define a new unit that isn’t already present:
+- Using the `Unit.per` or `Unit.mult` methods to create a composite of two other units;
+- Using the `Milli`, `Micro`, and `Kilo` helper methods;
+- Using the `derive` method and customizing how the new unit relates to the base unit; and
+- Subclassing `Unit` to define a new dimension.
+
+New units can be defined as combinations of existing units using the `Unit.mult` and `Unit.per` methods.
+
+```java
+Per<Voltage, Distance> VoltsPerInch = Volts.per(Inch);
+Velocity<Mass> KgPerSecond = Kilograms.per(Second);
+Mult<Mass, Velocity<Velocity<Distance>> Newtons = Kilograms.mult(MetersPerSecondSquared);
+```
+
+Using `mult` and `per` will store the resulting unit. Every call will return the same object to avoid unnecessary allocations and garbage collector pressure.
+```java
+@Override
+protected void activeLoop() {
+  // Feet.per(Millisecond) creates a new unit on the first loop,
+  // which will be reused on every successive loop
+  telemetry.addData("Speed", drivebase.getSpeed().in(Feet.per(Millisecond)));
+}
+```
+
+>[!NOTE]
+>Calling `Unit.per(Time)` will return a `Velocity` unit, which is different from and incompatible with a `Per` unit!
+
+New dimensions can also be created by subclassing `Unit` and implementing the two constructors. Note that `Unit` is also a parameterized generic type, where the generic type argument is self-referential; `Distance` is a `Unit<Distance>`. This is what allows us to have stronger guarantees in the type system to prevent conversions between unrelated dimensions.
+
+```java
+public class ElectricCharge extends Unit<ElectricCharge> {
+  public ElectricCharge(double baseUnitEquivalent, String name, String symbol) {
+    super(ElectricCharge.class, baseUnitEquivalent, name, symbol);
+  }
+
+  // required for derivation with Milli, Kilo, etc.
+  public ElectricCharge(UnaryFunction toBaseConverter, UnaryFunction fromBaseConverter, String name, String symbol) {
+     super(ElectricCharge.class, toBaseConverter, fromBaseConverter, name, symbol);
+  }
+}
+
+public static final ElectricCharge Coulomb = new ElectricCharge(1, "Coulomb", "C");
+public static final ElectricCharge ElectronCharge = new ElectricCharge(1.60217646e-19, "Electron Charge", "e");
+public static final ElectricCharge AmpHour = new ElectricCharge(3600, "Amp Hour", "Ah");
+public static final ElectricCharge MilliampHour = Milli(AmpHour);
+```
 
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
