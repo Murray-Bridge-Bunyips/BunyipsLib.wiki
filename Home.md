@@ -4,7 +4,7 @@
 
 If you're reading this, you're probably either
 * A new programmer in the Bunyips Robotics Club
-* A different team interested in using BunyipsLib
+* A different team interested in using or researching BunyipsLib
 * Mr Heath
 
 This wiki is designed to help you get BunyipsLib up and running, as well as giving you documentation on some of the most vital parts of the library. You'll find examples, method documentation, robot set up and more! Regardless of your use-case, we hope BunyipsLib will meet your every need. Unless you're Mr Heath, in which case I hope this confuses you.
