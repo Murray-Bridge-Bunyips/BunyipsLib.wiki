@@ -30,10 +30,12 @@ Used mostly for BunyipsLib internal logs, `logd` displays logs at a DEBUG level.
 
 ## `Dbg.warn()`
 >Warn is prepended by the `WRN_PREPEND` string, which by default is `! `
+
 `warn` is for peculiar program states that should be reported to the user. It is used in internal BunyipsLib for some implementations.
 
 ## `Dbg.error()`
 >Error is prepended by the `ERR_PREPEND` string, which by default is `!! `
+
 `error` is for states where continuing program execution will result in degraded functionality. It is used in internal BunyipsLib for some implementations.
 
 ## `Dbg.stamp()`
