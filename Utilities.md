@@ -4,6 +4,60 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 >This list of utilities is not exhaustive! There are many more utilities available throughout BunyipsLib that can be best found by searching the codebase or [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/).
 
 # Unit system
+>The BunyipsLib unit system is modelled after the WPILib Java Units Library (*prior to* the [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958) that abandoned generics)
+
+The units library is a tool that helps programmers avoid mistakes related to units of measurement. It does this by keeping track of the units of measurement, and by ensuring that all operations are performed with the correct units. This can help to prevent errors that can lead to incorrect results, such as adding a distance in inches to a distance in meters.
+
+An added benefit is readability and maintainability, which also reduces bugs. By making the units of measurement explicit in your code, it becomes easier to read and understand what your code is doing. This can also help to make your code more maintainable, as it is easier to identify and fix errors related to units of measurement.
+
+The units library has a number of features:
+- A set of predefined units, such as meters, degrees, and seconds.
+- The ability to convert between different units.
+- Support for performing arithmetic and comparisons on quantities with units.
+- Support for displaying quantities with units in a human-readable format.
+
+>[!NOTE]
+>BunyipsLib uses the unit system in various places! It is important to familiarise yourself with the inner workings of the unit system, as they are used frequently when talking about real-world units and interactions.
+
+## Terminology
+
+### Dimension
+Dimensions represent the nature of a physical quantity, such as length, time, or mass. They are independent of any specific unit system. For example, the dimension of meters is length, regardless of whether the length is expressed in meters, millimeters, or inches.
+### Unit
+Units are specific realizations of dimensions. They are the way of expressing physical quantities. Each dimension has a base unit, such as the meter for length, the second for time, the kilogram for mass. Derived units are formed by combining base units, such as meters per second for velocity.
+### Measure
+Measures are the specific magnitude of physical quantities, expressed in a particular unit. For example, 5 meters is a measure of distance.
+
+These concepts are used within the Unit Library. For example, the measure 10 seconds has a magnitude of 10, the dimension is time, and the unit is seconds.
+
+## Usage
+
+The Java units library from WPILib is available in the [`au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units/index.html) package. The most relevant classes are:
+- The various classes for predefined dimensions, such as `Distance` and `Time`
+- Units, which contains a set of predefined units. Take a look a the [`Units`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units/-units/index.html) JavaDoc to browse the available units and their types
+- `Measure`, which is used to tag a value with a unit.
+
+>[!IMPORTANT]
+>BunyipsLib may use the unit system in several contexts, from taking a `Measure` instance in directly (`func(Inches.of(15))`) to supplying two arguments, usually `double` and a `Unit` of some particular derived type (`func(15, Inches)`). Ensure to read the corresponding documentation to know which context is appropriate.
+
+>[!TIP]
+>The static import `au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.*` gives full access to all predefined units.
+
+### Java Generics
+Units of measurement can be complex expressions involving various dimension, such as distance, time, and velocity. Nested [generic type parameters](https://docs.oracle.com/javase/tutorial/java/generics/index.html) allow for the definition of units that can represent such complex expressions. Generics are used to keep the library concise, reusable, and extensible, but it tends to be verbose due to the syntax for Java generics.
+
+For instance, consider the type `Measure<Velocity<Distance>>`. This type represents a measurement for velocity, where the velocity itself is expressed as a unit of distance per unit of time. This nested structure allows for the representation of units like meters per second or feet per minute. Similarly, the type `Measure<Per<Voltage, Velocity<Distance>>>` represents a measurement for a ratio of voltage to velocity.
+
+It’s important to note that not all measurements require such complex nested types. For example, the type `Measure<Distance>` is sufficient for representing simple units like meters or feet. However, for more complex units, the use of nested generic type parameters is essential.
+
+For local variables, you may choose to use Java’s `var` keyword (if your project is on JDK 10+) instead of including the full type name. For example, these are equivalent:
+```
+Measure<Per<Voltage, Velocity<Distance>>> v = VoltsPerMeterPerSecond.of(8);
+var v = VoltsPerMeterPerSecond.of(8);
+```
+
+### Creating `Measure`s
+
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
 
