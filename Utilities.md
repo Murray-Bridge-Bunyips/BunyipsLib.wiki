@@ -5,6 +5,36 @@ BunyipsLib has many utilities to accelerate the developer experience. This artic
 
 # Unit system
 # HTML and `Text`
+The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
+
+BunyipsLib also uses a custom format string solution rather than the general `String.format` method, which is **essential** to know for the various places format strings are natively implemented.
+
+## BunyipsLib Format String
+
+>[!TIP]
+>`Text` offers a `StringBuilder`-like class, through `Text.builder()`, which internally composes `Text.format` calls on the `append` method (e.g. `Text.builder().append("hello %", "world").build()` -> `hello world`). It is used internally. 
+
+## HTML
+You can construct telemetry-friendly styling using the [`Text.html()` builder](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.util/-text/-html-builder/index.html) (which is effectively a `StringBuilder` but styling is mentioned instead of the usual `append`), or you can consult this table to see what common options are available for you, and you can make the HTML tags yourself:
+
+| Function | Opening Tag     | 
+| -------- | ------- |
+| Bold     |  \<b>   |
+| Italic   |  \<i>   |
+| Big      | \<big>  |
+| Small    | \<small>|
+| Underline| \<u>    |
+| Strikethrough | \<s> |
+| Superscript | \<sup> |
+| Subscript | \<sub> |
+| Header (1-6) | \<hX>, X from 1-6 |
+| Monospace | \<font style="monospace"> |
+| Foreground Color | \<font color="CSS_COLOUR"> |
+| Background Color | \<span style="background-color:CSS_COLOUR"> |
+
+>[!TIP]
+>If you're using a `DualTelemetry` instance, such as the `telemetry` field of `BunyipsOpMode`, adding an object to telemetry through `add()` will return an `HtmlItem`, which can be used to quickly style the entire message (e.g. `telemetry.add("hi").color("red").bold();`)
+
 # Logcat
 BunyipsLib automatically logs and reports errors into Logcat, the Android logger that the SDK also uses to log operations. To access Logcat in Android Studio, connect to the robot, and while the app is connected open the Logcat panel on the left.
 
@@ -52,7 +82,7 @@ The exceptions handler is used internally across BunyipsLib, in places such as `
 If an exception is caught with this handler, it is swallowed and logged to Logcat via `Dbg.error()` (and `Dbg.sendStackTrace()`, an implementation of `error`), and also logged to an error-out. This error-out for BunyipsLib implementations is the Driver Station telemetry log, which will show up at the very bottom of your telemetry.
 
 >[!IMPORTANT]
->`Exceptions` **will NOT** catch `InterruptedException`, `ForceStopException`, or the BunyipsLib `EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `EmergencyStop` which `Exceptions` will not swallow.
+>`Exceptions` will **NOT** catch `InterruptedException`, `ForceStopException`, or the BunyipsLib `EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `EmergencyStop` which `Exceptions` will not swallow.
 
 There is no setup you need to do to use the catch-all handler using all BunyipsLib utilities. If you'd like to use it manually for finer-grain exception control, you can use one of two ways:
 ```java
