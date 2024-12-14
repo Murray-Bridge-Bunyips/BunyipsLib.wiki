@@ -75,17 +75,35 @@ The `Measure` class also supports arithmetic operations, such as addition, subtr
 ```java
 Measure<Distance> distance1 = Inches.of(10);
 Measure<Distance> distance2 = Meters.of(0.254);
-```
-```java
+
 Measure<Distance> totalDistance = distance1.plus(distance2);
 ```
-In this code, the units system will automatically convert the measures to the same unit before adding the two distances. The resulting totalDistance object will be a new `Measure<Distance>` object that has a value of 0.508 meters, or 20 inches.
+In this code, the units system will automatically convert the measures to the same unit before adding the two distances. The resulting `totalDistance` object will be a new `Measure<Distance>` object that has a value of 0.508 meters, or 20 inches.
 
 This example combines the wheel diameter and gear ratio to calcualate the distance per rotation of the wheel:
 ```java
 Measure<Distance> wheelDiameter = Inches.of(3);
 double gearRatio = 10.48;
 Measure<Distance> distancePerRotation = wheelDiameter.times(Math.PI).divide(gearRatio);
+```
+
+>[!IMPORTANT]
+>By default, arithmetic operations create new `Measure` instances for their results. Do consider the memory impact of these objects with the JVM Garbage Collector if using many, and in memory-limited situations consider reading the Mutability and Object Creation section below.
+
+### Converting Units
+Unit conversions can be done by calling `Measure.in(Unit)`, or `Measure.to(Unit)`. The Java type system will prevent units from being converted between incompatible types, such as distances to angles. The returned values will be bare `double` values without unit information - it is up to you, the programmer, to interpret them correctly! It is strongly recommended to only use unit conversions when interacting with APIs that do not support the units library.
+```java
+Measure<Velocity<Distance>> maxVelocity = FeetPerSecond.of(12.5);
+Measure<Velocity<Velocity<Distance>>> maxAcceleration = FeetPerSecond.per(Second).of(22.9);
+
+double maxVelM = maxVelocity.in(MetersPerSecond); // => OK! Returns 3.81
+maxVelocity.in(RadiansPerSecond); // => Compile error! Velocity<Angle> cannot be converted to Unit<Velocity<Distance>>
+
+// Application of unit converstion to SI units for a TrapezoidalProfile
+TrapezoidProfile.Constraints driveConstraints = new TrapezoidProfile.Constraints(
+    maxVelocity.in(MetersPerSecond),
+    maxAcceleration.in(MetersPerSecondPerSecond)
+);
 ```
 
 # HTML and `Text`
