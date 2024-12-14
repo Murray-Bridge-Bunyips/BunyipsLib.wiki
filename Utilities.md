@@ -176,9 +176,9 @@ Using `mult` and `per` will store the resulting unit. Every call will return the
 ```java
 @Override
 protected void activeLoop() {
-  // Feet.per(Millisecond) creates a new unit on the first loop,
-  // which will be reused on every successive loop
-  telemetry.addData("Speed", drivebase.getSpeed().in(Feet.per(Millisecond)));
+    // Feet.per(Millisecond) creates a new unit on the first loop,
+    // which will be reused on every successive loop
+    telemetry.addData("Speed", drivebase.getSpeed().in(Feet.per(Millisecond)));
 }
 ```
 
@@ -189,14 +189,14 @@ New dimensions can also be created by subclassing `Unit` and implementing the tw
 
 ```java
 public class ElectricCharge extends Unit<ElectricCharge> {
-  public ElectricCharge(double baseUnitEquivalent, String name, String symbol) {
-    super(ElectricCharge.class, baseUnitEquivalent, name, symbol);
-  }
+    public ElectricCharge(double baseUnitEquivalent, String name, String symbol) {
+        super(ElectricCharge.class, baseUnitEquivalent, name, symbol);
+    }
 
-  // required for derivation with Milli, Kilo, etc.
-  public ElectricCharge(UnaryFunction toBaseConverter, UnaryFunction fromBaseConverter, String name, String symbol) {
-     super(ElectricCharge.class, toBaseConverter, fromBaseConverter, name, symbol);
-  }
+    // required for derivation with Milli, Kilo, etc.
+    public ElectricCharge(UnaryFunction toBaseConverter, UnaryFunction fromBaseConverter, String name, String symbol) {
+        super(ElectricCharge.class, toBaseConverter, fromBaseConverter, name, symbol);
+    }
 }
 
 public static final ElectricCharge Coulomb = new ElectricCharge(1, "Coulomb", "C");
