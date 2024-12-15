@@ -232,6 +232,8 @@ The command-based OpMode is an extension of the iterative paradigm. A scheduler 
 
 Bindings are defined once per OpMode, along with tasks to accomplish when these bindings are met. These tasks are executed by the `Scheduler` on the desired subsystem, and the `update()` call is handled internally.
 
+Thoroughly review the [`Scheduler` API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-scheduler/index.html) for the command binds that can be accomplished.
+
 ## Autonomous
 Autonomous operations are a subset of the command-based paradigm. A queue of tasks is scheduled in initialisation, then executed one by one until the queue is completed. This is similar to a commanded binding of a singular `SequentialTaskGroup`, set to run instantly when the OpMode begins. The queued autonomous paradigm is available in the `AutonomousBunyipsOpMode` OpMode.
 <div align="center">
