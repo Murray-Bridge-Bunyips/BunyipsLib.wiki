@@ -271,7 +271,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.RunForTask;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.WaitTask;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.util.Geometry;
@@ -299,10 +298,11 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
         // 3. Queue a Lambda to set the power of the drive to 0
         run(() -> robot.simpleDrive.setPower(Geometry.zeroVel()));
 
-        // The above code can also be written as a single RunForTask:
-        add(new RunForTask(Seconds.of(1),
-                () -> robot.simpleDrive.setPower(Geometry.vel(1, 0, 0)),
-                () -> robot.simpleDrive.setPower(Geometry.zeroVel())));
+        // The above code can also be written as a single DynamicTask, which allows you to define your own tasks:
+        add(Task.task()
+                .init(() -> robot.simpleDrive.setPower(Geometry.vel(1, 0, 0)))
+                .onFinish(() -> robot.simpleDrive.setPower(Geometry.zeroVel()))
+                .timeout(Seconds.of(1)));
 
         // More usefully, you can use tasks built-in to BunyipsLib, such as HoldableActuator ones
         add(robot.actuator.tasks.goTo(400)); // Queues a task to go to 400 ticks then proceeds
