@@ -568,7 +568,7 @@ https://github.com/user-attachments/assets/2cfb01bb-f3d3-411f-82a3-f980867daff4
 Moves to the specified coordinates while linearly interpolating heading between the current heading and specified target heading. Linear interpolation refers to constantly incrementing towards the target angle.
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
-        .strafeToLinearHeading(new Vector2d(36, -36), Inches, 90, Degrees)
+        .strafeToLinearHeading(new Vector2d(36, -36), Inches, 180, Degrees)
         .addTask(); // result below
 ```
 
@@ -579,7 +579,7 @@ Moves to the specified coordinates while spline interpolating heading between th
 interpolation refers to incrementing towards the angle in a curved fashion.
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
-        .strafeToSplineHeading(new Vector2d(36, -36), Inches, 90, Degrees)
+        .strafeToSplineHeading(new Vector2d(36, -36), Inches, 180, Degrees)
         .addTask(); // result below
 ```
 
@@ -652,7 +652,7 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
 
 https://github.com/user-attachments/assets/4de15d21-602f-450b-9033-ce5542b0a211
 
-### `splineToLinearHeading(Vector2d, Distance, Double, Angle)`
+### `splineToSplineHeading(Vector2d, Distance, Double, Angle)`
 Moves to the specified coordinates in a spline path while spline interpolating robot heading separately. Changing the shape of the spline can be done by adjusting the last angle parameter (tangent). The second angle adjusts the spline interpolation target of the robot heading.
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 90, Degrees)
