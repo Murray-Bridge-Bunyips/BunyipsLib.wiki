@@ -514,7 +514,7 @@ Turns the robot to the specified angle. This is a global operation, so calling `
 
 ```java
 // implicit unit demonstration
-drive.makeTrajectory(new Vector2d(0, 0), Math.PI / 6) // both can be omitted as they are already inches and radians
+drive.makeTrajectory(new Pose2d(0, 0, Math.PI / 6)) // both can be omitted as they are already inches and radians, so we can use Pose2d
         .turnTo(Math.PI) // radians is the default unit so the type can be omitted
         .turnTo(Math.PI / 6) // 30 degrees in radians
         .addTask(); // result below
