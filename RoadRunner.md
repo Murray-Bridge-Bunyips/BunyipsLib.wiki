@@ -531,7 +531,7 @@ running in reverse. Without running in reverse, spline trajectories will attempt
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
         .splineTo(new Vector2d(-48, -24), Inches, -90, Degrees)
-        .splineTo(new Vector2d(-48, 0), 180, Degrees)
+        .splineTo(new Vector2d(-48, 0), Inches, 180, Degrees)
         .addTask(); // result below
 ```
 
@@ -543,7 +543,7 @@ drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
         .setReversed(true)
         .splineTo(new Vector2d(-48, -24), Inches, -90, Degrees) // this spline will run backwards
         .setReversed(false)
-        .splineTo(new Vector2d(-48, 0), 180, Degrees) // continue forward
+        .splineTo(new Vector2d(-48, 0), Inches, 180, Degrees) // continue forward
         .addTask(); // result below
 ```
 
