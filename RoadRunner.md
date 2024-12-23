@@ -515,7 +515,7 @@ Turns the robot to the specified angle. This is a global operation, so calling `
 ```java
 // implicit unit demonstration
 drive.makeTrajectory(new Pose2d(0, 0, Math.PI / 6)) // both can be omitted as they are already inches and radians, so we can use Pose2d
-        .turnTo(Math.PI) // radians is the default unit so the type can be omitted
+        .turnTo(Math.PI / 2) // radians is the default unit so the type can be omitted
         .turnTo(Math.PI / 6) // 30 degrees in radians
         .addTask(); // result below
 ```
@@ -524,6 +524,11 @@ https://github.com/user-attachments/assets/b407b6b5-5976-4dc6-863a-d91582f01308
 
 ### `setTangent(Double, Angle)`
 Sets the path tangent to use for the next builder instructions. This allows the next called methods on the builder to be run at arbitrary tangents.
+
+A path tangent is the heading at which the path runs. The robot heading is instead the heading of the robot at the time, which can be discontinuous with the path tangent. For example, if a robot ran a spline while facing backwards, the path tangent would be 180 degrees desynchronised from the robot heading.
+
+>[!IMPORTANT]
+>Path tangents are essential in ensuring continuity and smooth paths. Without tangent modification, your robot will stop and start along the full trajectory, as the mathematical model of Hermite splines cannot have discontinuities.
 
 ### `setReversed(Boolean)`
 Flips the trajectory path direction to traverse it backwards instead of forwards. Useful for splines that should be run with the robot
