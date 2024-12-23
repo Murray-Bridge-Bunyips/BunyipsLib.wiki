@@ -530,8 +530,8 @@ Flips the trajectory path direction to traverse it backwards instead of forwards
 running in reverse. Without running in reverse, spline trajectories will attempt to keep tangent and can cause inefficient hooks to form on your trajectory, as shown below:
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
-        .splineTo(Vector2d(-48, -24), Inches, -90, Degrees)
-        .splineTo(Vector2d(-48, 0), 180, Degrees)
+        .splineTo(new Vector2d(-48, -24), Inches, -90, Degrees)
+        .splineTo(new Vector2d(-48, 0), 180, Degrees)
         .addTask(); // result below
 ```
 
@@ -541,9 +541,9 @@ These can be corrected for by using `setReversed`, as shown:
 ```java
 drive.makeTrajectory(new Vector2d(0, 0), Inches, 30, Degrees)
         .setReversed(true)
-        .splineTo(Vector2d(-48, -24), Inches, -90, Degrees) // this spline will run backwards
+        .splineTo(new Vector2d(-48, -24), Inches, -90, Degrees) // this spline will run backwards
         .setReversed(false)
-        .splineTo(Vector2d(-48, 0), 180, Degrees) // continue forward
+        .splineTo(new Vector2d(-48, 0), 180, Degrees) // continue forward
         .addTask(); // result below
 ```
 
