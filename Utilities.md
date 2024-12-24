@@ -247,7 +247,7 @@ You can construct telemetry-friendly styling using the [`Text.html()` builder](h
 | Superscript | \<sup> |
 | Subscript | \<sub> |
 | Header (1-6) | \<hX>, X from 1-6 |
-| Monospace | \<font style="monospace"> |
+| Monospace | \<font face="monospace"> |
 | Foreground Color | \<font color="CSS_COLOUR"> |
 | Background Color | \<span style="background-color:CSS_COLOUR"> |
 
