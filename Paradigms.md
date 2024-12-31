@@ -67,6 +67,9 @@ Tasks are small snippets of code designed to carry out one action, while holding
 
 To make a task, extend `Task`, or use one of the utility tasks found in the `tasks.bases` package to compose one.
 
+>[!IMPORTANT]
+>The `Task` is a supertype of the RoadRunner `Action`. Despite this, it is not recommended to use the `Action` by itself and the runner for it, the `Actions.runBlocking` implementation. You should use the `Task` class and derivatives where possible.
+
 ```java
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
 
