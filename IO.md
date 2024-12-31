@@ -471,7 +471,14 @@ For effectively every application in FTC, you will be reaching for a motor objec
 By default, you will be utilising the `DcMotor` (and extension variant `DcMotorEx`).
 These motor interfaces come with four separate modes, as described in the official [Javadoc](https://ftctechnh.github.io/ftc_app/doc/javadoc/com/qualcomm/robotcore/hardware/DcMotor.RunMode.html).
 >[!IMPORTANT]
->While the raw power mode is called `RUN_WITHOUT_ENCODER`, it does not imply the motor will run with encoders not tracking - it simply means it will not use encoders to regulate power output internally.
+>While the raw power mode is called `RUN_WITHOUT_ENCODER`, it does not imply the motor will run with encoders not tracking - it simply means it will not use encoders to regulate power output internally. Consult the table below for a description of each `DcMotor.RunMode`. Modes that use a `SystemController` will return true as being classified as a PID mode (via `RunMode.isPIDMode()`).
+
+| Mode | Purpose |
+| ---- | ------- |
+| `RUN_WITHOUT_ENCODER` | Runs the motor at whatever speed is achieved by applying a fraction (in [-1, 1]) of the available voltage to the motor. |
+| `RUN_USING_ENCODER` | Attempts to run the motor at the specified signed velocity, either through `setVelocity` or as a fraction of the maximum declared velocity of the motor in ticks per second through `setPower`. An encoder is required for this mode. |
+| `RUN_TO_POSITION` | Rotates the motor in whatever direction to cause the encoder reading to advance or retreat to the `setTargetPosition` position. An encoder is required for this mode. |
+| `STOP_AND_RESET_ENCODER` | Transient mode that resets the encoder reading back to 0 and removes power temporarily. Note that standard encoder readings persist until the robot is power cycled. Note for the `Motor`, the `Motor.resetEncoder()` method is internally called. |
 
 In subsystems such as the HoldableActuator, the `RUN_TO_POSITION` mode is used to run a motor from its current position to a target position.
 The `DcMotor` class regulates the default implementation of `RUN_TO_POSITION`. However, this run mode has a few major limiting factors.
