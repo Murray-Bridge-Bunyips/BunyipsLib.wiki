@@ -488,6 +488,20 @@ drive.makeTrajectory()
 >[!TIP]
 >The `Vel` and `Accel` utility classes can assist with making constraints. Custom constraints can also be made as per [this](https://rr.brott.dev/docs/v1-0/guides/variable-constraints/#custom-constraints) section of the official docs (in units of inches).
 
+## Theory
+>[!TIP]
+>Read the below theory pages from the official documentation to make efficient and continuous trajectories.
+
+### Continuity
+Please review the guide page on trajectory continuity via the official RoadRunner docs, linked below.
+
+**https://rr.brott.dev/docs/v1-0/guides/continuity/**
+
+### Tangents
+Please review the guide page on trajectory tangents via the official RoadRunner docs, linked below.
+
+**https://rr.brott.dev/docs/v1-0/guides/tangents/**
+
 ## Builder methods
 ### `waitFor(Double, Time)` and `waitSeconds(Double)`
 Suspends the trajectory and waits for the inputted amount of time before continuing.
