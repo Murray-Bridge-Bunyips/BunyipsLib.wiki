@@ -362,7 +362,7 @@ This is because the nature of the derivative when it attempts to slow down the r
 
 A low-pass filter is used internally to smooth out the derivative of error. This helps reduce oscillations based on one gain, the low-pass gain.
 
-This gain must be within the range (0, 1) exclusive, and by default is 0.01 to not greatly impact the derivative by default. By increasing this value, the derivative is smoothed further, responding to less change and generating a smoother curve. Gains around to 0.8-0.9 provide a decent smoothing.
+This gain must be within the range (0, 1) exclusive, and by default is 0.8 to smoothen out all PIDs. By increasing this value, the derivative is smoothed further, responding to less change and generating a smoother curve. Gains around to 0.8-0.9 provide a decent smoothing, and can be reduced if needed if a faster reaction time is desired.
 <div align="center">
 <img src="https://github.com/user-attachments/assets/24e40a43-8ead-4149-bf22-98cb2fb41e18" width="75%" />
 </div>
