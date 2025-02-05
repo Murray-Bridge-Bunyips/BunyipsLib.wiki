@@ -126,8 +126,8 @@ Since the subsystem task attachment system is designed to hold a one-to-one rela
 
 For the below examples, consider:
 ```java
-Task taskOne = new RunForTask(Seconds.of(3), () -> {}, () -> telemetry.log("done 1!"));
-Task taskTwo = new RunForTask(Seconds.of(5), () -> {}, () -> telemetry.log("done 2!"));
+Task taskOne = Task.task().timeout(Seconds.of(3)).onFinish(() -> telemetry.log("done 1!"));
+Task taskTwo = Task.task().timeout(Seconds.of(5)).onFinish(() -> telemetry.log("done 2!"));
 ```
 
 ### Parallel task group
