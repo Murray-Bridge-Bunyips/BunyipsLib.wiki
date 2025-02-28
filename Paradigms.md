@@ -117,6 +117,12 @@ DynamicTask task = Task.task() // by default, builder methods that are not calle
 
 Tasks can be run either manually via their `execute()` or `run()` method, via `Tasks` which provides static utilities for running these tasks, via `AutonomousBunyipsOpMode`, or via a `Scheduler` which may or may not be affixed to `CommandBasedBunyipsOpMode`.
 
+Tasks can also be dynamically edited via the `DynamicTask`, by calling `mutate()` on them. You can add functions to run after defined ones in the current task, or you can replace functionality and add to the task as you please.
+```java
+Task task = new SomeTask();
+task.mutate().addInit((t) -> Dbg.log("hello")); // Now an instance of DynamicTask with an added init block
+```
+
 ## Groups
 Individual tasks are capable of accomplishing a large variety of robot functions, but the simple three-state format can quickly become cumbersome when more advanced functionality requiring extended sequences of robot functions or coordination of multiple robot subsystems is required. In order to accomplish this, users are encouraged to use the powerful task group functionality included in BunyipsLib.
 
