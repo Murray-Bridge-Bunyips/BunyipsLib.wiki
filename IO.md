@@ -85,7 +85,7 @@ The Inertial Measurement Unit is essential for gathering heading information fro
 
 An additional hardware device extension exists for advanced IMU operations, called the [`IMUEx`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-i-m-u-ex/index.html).
 
-The `IMUEx` provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended. `IMUEx` also supports the BunyipsLib-obsolete `LazyImu` interface from `RoadRunner`.
+The `IMUEx` provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended. `IMUEx` also supports the BunyipsLib-obsolete `LazyImu` interface from RoadRunner.
 
 Lazy initialisation can still be performed for an IMU via `IMUEx`. To allow lazy initialisation, replace your `initialize` method with `lazyInitialize`, which will delay initialisation until a getter is called. For a "null IMU", you can use `IMUEx.none()`, which will replicate an empty IMU for applications where an IMU is not required but still needed to be passed in.
 
