@@ -56,7 +56,41 @@ The Pinpoint computer delegates odometry calculations to a co-processor allowing
 Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters that can be found with these special Tuning steps.
 
 >[!IMPORTANT]
->If using a SparkFun OTOS, you must perform these tuning steps before starting the standard tuning process!
+>If using a SparkFun OTOS, you must perform these tuning steps before starting the standard tuning process! These tuning OpModes will automatically appear in `RoadRunnerTuningOpMode` when an OTOS is detected.
+
+>[!NOTE]
+>The tuning scalars and offsets presented here should be culminated into a single `OTOSLocalizer.Params` object to pass into the localizer.
+
+#### OTOSAngularScalarTuner (OTOS only)
+Press start and rotate the robot 10 times (3600 degrees) in place.
+Once you are done, copy the angular scalar displayed by telemetry to your `Params` object for the `OTOSLocalizer`.
+```java
+OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
+    .setAngularScalar(...) // Raw scalar from the tuner
+    .setMeasuredAngularScalar(Degrees.of(...), Degrees.of(...)) // Alternative which computes the rotation ratio for you
+    .build();
+```
+
+>[!NOTE]
+>Calling the `set` method on scalar parameters will take the average between all previous `set` calls. This means you can tune multiple times and repeatedly call `set` on the relevant Params field and internally an arithmetic average will be used between all values. This ensures maximum accuracy.
+
+### OTOSLinearScalarTuner (OTOS only)
+Press START and push the robot forward a known distance (e.g. next to a tape measure).
+Once you are done, set line 15 of `OTOSLocalizer.java` to the displayed
+"Uncorrected Distance Traveled X" value divided by the actual distance traveled (in inches).
+
+### OTOSHeadingOffsetTuner (OTOS only)
+This routine will help you determine the heading offset for the OTOS device.
+Place the side of the robot against a field wall and press START, then push the robot forward a known distance.
+Once you are done, set the `h` argument to the Pose2D in line 16 of `OTOSLocalizer.java` 
+to the displayed "Heading Offset (radians)" value.
+
+### OTOSPositionOffsetTuner (OTOS only)
+This routine will help you determine the position offset for the OTOS device.
+Place the robot in the corner of two field walls and press START,
+then rotate the robot 180 degrees and push it back into the corner.
+Then copy the displayed "X Offset" and "Y Offset" values 
+into the `x` and `y` arguments to the Pose2D in line 16 of `OTOSLocalizer.java`.
 
 ## Accumulators
 ### Accumulator (default)
@@ -105,7 +139,7 @@ Tuning is the most significant step when using RoadRunner. Tuning allows the cor
 To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.tuning/-road-runner-tuning-op-mode/index.html). You will be given access to one method override, which should return the `RoadRunnerDrive` instance you wish to tune.
 
 >[!IMPORTANT]
->If you are using a custom Accumulator, consider switching back to the default by temporarily commenting it out! Accumulators other than the default are not useful in the tuning process and can cause your tuning to be inaccurate or wrong. Ensure to set the Localizer you wish to use.
+>If you are using a custom Accumulator, switch it back to the default by temporarily commenting it out! Accumulators other than the default are not useful in the tuning process and can cause your tuning to be inaccurate or wrong. Ensure to set the Localizer you wish to use.
 
 ```java
 import androidx.annotation.NonNull;
@@ -120,22 +154,19 @@ public class RoadRunnerTuning extends RoadRunnerTuningOpMode {
     @NonNull
     @Override
     protected RoadRunnerDrive getDrive() {
-        Robot robot = new robot();
-        robot.init(this);
+        Robot robot = new Robot(); // Assuming @RobotConfig.AutoInit is not being used
+        robot.init();
         return robot.drive; // robot.drive is using a standard Accumulator, with Localizer configured
     }
 }
 ```
-
->[!CAUTION]
->If you're using a RobotConfig (like the example above), you must pass `this` as a parameter to `init()`, as the config is not being run from the context of a BunyipsOpMode. A helpful exception will be thrown if you forget this parameter.
 
 When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tuning OpMode. Use Gamepad 1 to select an OpMode using d-pad up, d-pad down, and A to select. This choice is remembered by a static variable and auto-selected when play is pressed, so if you hover over an OpMode, it will execute when the play button is pressed.
 
 RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients. **These coefficients should be built into one cumulative object per constants class, and defined locally wherever your drive is defined to pass them in as arguments (such as in RobotConfig).**
 
 >[!IMPORTANT]
->If using a SparkFun OTOS, read the OTOS section above to tune the scalars and offsets. This must be done before tuning.
+>If using a SparkFun OTOS, [read the OTOS section above](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner#sparkfun-otos) to tune the scalars and offsets. This **must be done before tuning**.
 
 ## HardwareTester (optional)
 ###### Goal: Hardware sanity check
