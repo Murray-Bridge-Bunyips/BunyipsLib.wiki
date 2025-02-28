@@ -47,6 +47,14 @@ Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize 
     <img src="https://github.com/user-attachments/assets/e9c3feed-cc0d-4f2a-9007-0a8efd8da987" width="50%" />
 </div>
 
+### goBILDA® Pinpoint Odometry Computer
+Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. This is very similar to the `TwoWheelLocalizer` and the tuning process holds fairly similar. Since these localizers are so similar, the Pinpoint localizer also uses an instance of `TwoWheelLocalizer.Params`.
+
+The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy.
+
+### SparkFun OTOS
+Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters that can be found during special Tuning steps.
+
 ## Accumulators
 ### Accumulator (default)
 Accumulates pose based on updates by the Localizer and performs no other changes.
