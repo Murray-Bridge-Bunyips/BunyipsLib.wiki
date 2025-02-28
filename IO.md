@@ -286,6 +286,9 @@ By default, telemetry is broadcasted from user code to the Driver Station. For m
 
 `DualTelemetry` is a class that properly fuses FtcDashboard and Driver Station telemetry, unlike the built-in `MultipleTelemetry` alternative which is half-baked.
 
+>[!TIP]
+>From contexts where access to DualTelemetry is ambiguous, such as in a subsystem, you can use the static utilities `smartLog` and `smartAdd` to add logs or telemetry to both the Driver Station and Dashboard. Using a `DualTelemetry` instance is not necessary to use these utilities.
+
 `DualTelemetry` also comes with several features including integrated functional CSS styling for depth in messages, and the ability to use telemetry as a normal object while having smart parsing for FtcDashboard. It is expected that through the use of `DualTelemetry`, all Driver Station telemetry is also shown on the dashboard.
 
 >[!TIP]
