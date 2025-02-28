@@ -74,7 +74,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 >[!NOTE]
 >Calling the `set` method on scalar parameters will take the average between all previous `set` calls. This means you can tune multiple times and repeatedly call `set` on the relevant Params field and internally an arithmetic average will be used between all values. This ensures maximum accuracy.
 
-### OTOSLinearScalarTuner (OTOS only)
+#### OTOSLinearScalarTuner (OTOS only)
 Press START and push the robot forward a known distance (e.g. next to a tape measure).
 Once you are done, record the "Uncorrected Distance Traveled X" value and compute the linear scalar by dividing by the distance travelled in inches. You can alternatively use the Params object which supports conversion between different units via `setMeasuredLinearScalar`.
 ```java
@@ -84,7 +84,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
     .build();
 ```
 
-### OTOSHeadingOffsetTuner (OTOS only)
+#### OTOSHeadingOffsetTuner (OTOS only)
 Place the side of the robot against a field wall and press START, then push the robot forward a known distance.
 Once you are done, set the angular argument of the OTOS offset to the displayed "Heading Offset" value.
 ```java
@@ -94,7 +94,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
     .build();
 ```
 
-### OTOSPositionOffsetTuner (OTOS only)
+#### OTOSPositionOffsetTuner (OTOS only)
 >[!NOTE]
 >Ignore the prompt from the tuner to copy the value you get into the `OTOSLocalizer`. It should go into the `Params` object.
 
