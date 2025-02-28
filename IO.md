@@ -83,17 +83,14 @@ The other encoder class, offered by RoadRunner, the `RawEncoder`, is used for Ro
 ## IMU
 The Inertial Measurement Unit is essential for gathering heading information from a robot. It can be accessed with the `IMU` interface, as per the SDK.
 
-Some additional hardware device extensions exist for different applications throughout BunyipsLib:
-### [`IMUEx`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-i-m-u-ex/index.html)
-Provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended.
+An additional hardware device extension exists for advanced IMU operations, called the [`IMUEx`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-i-m-u-ex/index.html).
 
-### [`DynIMU`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-dyn-i-m-u/index.html)
-Allows creating an IMU instance that is initialised lazily, from a pre-existing IMU interface that `initialize()` has not been called on. Also supports making a "null" IMU for applications where an IMU is required as a parameter but not available.
+The `IMUEx` provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended. `IMUEx` also supports the BunyipsLib-obsolete `LazyImu` interface from `RoadRunner`.
 
-### `LazyImu`
-RoadRunner supplied class for lazily initialising an IMU when required. Used for RoadRunner classes, see the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) section for more information.
+Lazy initialisation can still be performed for an IMU via `IMUEx`. To allow lazy initialisation, replace your `initialize` method with `lazyInitialize`, which will delay initialisation until a getter is called. For a "null IMU", you can use `IMUEx.none()`, which will replicate an empty IMU for applications where an IMU is not required but still needed to be passed in.
 
-In most cases, you will need only the standard SDK-provided `IMU` interface, and if you're using RoadRunner, you will use the `LazyImu` wrapper.
+For standard operations, the `IMU` interface from the SDK works perfectly well. For advanced operations such as lazy-init, refresh rate adjustments, and extended functionality, `IMUEx` is recommended. `IMUEx` implements `IMU` so it does not have any downsides.
+
 ## Limit Switches
 Limit switches are hardware devices that can be accessed through the `TouchSensor` class. It is defined like any other `HardwareDevice` and initialised like one.
 
