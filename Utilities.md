@@ -210,13 +210,30 @@ BunyipsLib with the assistance of Dairy Sinister can perform classpath scanning.
 
 You can read the official documentation for Sinister [here](https://docs.dairy.foundation/Sinister/overview). However, you likely won't interact directly with BunyipsLib's classpath scanning utilities, so reading these docs are not necessary.
 
-## Static `BunyipsLib` class
+## Static OpMode getter
 The `BunyipsLib` class provides access to the OpMode via a singleton pattern, `BunyipsLib.getOpMode()`, which can be used to access the currently running `OpMode` from anywhere. This plays hand-in-hand with the `BunyipsOpMode.getInstance()` method, which is a static accessor to the currently running `BunyipsOpMode`.
 
 ## The `@Hook`
-Some applications of the `@Hook` allow BunyipsLib to run static cleanup, initialise early, and provide RobotConfig auto-initialisation.
+Leveraging the classpath scanning capabilities of BunyipsLib, the `@Hook` is an annotation affixed to any static method that
+causes it to execute pre-initialisation, pre-start, or post-stop for **any** running OpMode.
 
-The `@Hook` can also be implemented in user-space.
+An OpMode with a `@Hook` does not have to be a `BunyipsOpMode` in order to run. Hooks apply to all OpModes, including Blocks.
+
+The `@Hook` can also be implemented in user-space. A method eligible to be a hook must be static, take no arguments, and be annotated with `@Hook` with an `on` target of `PRE_INIT`, `PRE_START` or `POST_STOP`.
+```java
+// context of any class built to the robot visible to the classpath scanning operation
+
+@Hook(on = Hook.Target.PRE_INIT, priority = 0) // higher priorities are run before lower priorities, default priority is 0
+private static void preInit() {
+    // ...
+}
+```
+
+This block of code will execute on the pre-initialisation of any OpMode, with the current OpMode available through `BunyipsLib.getOpMode()`.
+
+Some already used applications of the `@Hook` allow BunyipsLib to run static cleanup, initialise early, and provide RobotConfig auto-initialisation regardless of running OpMode.
+
+For further information, review the corresponding API documentation.
 
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
