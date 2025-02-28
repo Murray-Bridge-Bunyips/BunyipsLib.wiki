@@ -115,6 +115,8 @@ DynamicTask task = Task.task() // by default, builder methods that are not calle
 >[!IMPORTANT]
 >Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks` package in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
 
+Tasks can be run either manually via their `execute()` or `run()` method, via `Tasks` which provides static utilities for running these tasks, via `AutonomousBunyipsOpMode`, or via a `Scheduler` which may or may not be affixed to `CommandBasedBunyipsOpMode`.
+
 ## Groups
 Individual tasks are capable of accomplishing a large variety of robot functions, but the simple three-state format can quickly become cumbersome when more advanced functionality requiring extended sequences of robot functions or coordination of multiple robot subsystems is required. In order to accomplish this, users are encouraged to use the powerful task group functionality included in BunyipsLib.
 
