@@ -289,3 +289,71 @@ These include:
 
 ## What now?
 If your robot is now configured, [creating an OpMode](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) is the next step.
+
+## Auto-initialisation
+To use the `RobotConfig`, a common pattern is often used:
+```java
+@TeleOp
+public class MyOpMode extends BunyipsOpMode {
+    private final Robot robot = new Robot();
+    
+    @Override
+    protected void onInit() {
+        robot.init();
+        // ...
+    }
+
+    @Override
+    protected void activeLoop() {
+        // ...
+    }
+}
+```
+
+This pattern gets quite repetitive, especially over several OpModes. A solution introduced in BunyipsLib v7.0.0 with the new classpath utilities allowing auto-initialisation.
+
+>[!TIP]
+>Use whichever pattern is most comfortable for you. Some may prefer the auto-initialisation of a static instance or using the above strategy. Each is a good way.
+
+Some configuration of your `RobotConfig` object will be required to use auto-initialisation. For Kotlin users, this is as simple as changing your `RobotConfig` `class` into an `object`, which will allow you to use a singleton pattern. For Java users, you will need to declare a `public static final` instance of your class (name is your choosing) which will be the instance to initialise.
+
+```java
+public class Robot extends RobotConfig {
+    public static final instance = new Robot(); // Required for auto-initialisation. The name can be whatever you'd like.    
+
+    @Override
+    protected void onRuntime() {
+        // ...
+    }
+}
+```
+
+This `instance` will be how you access your initialised robot object. You may wish to assign it to a variable (like `robot` from the conventional method) if that works easier than having to write `Robot.instance` before every `RobotConfig` access (`private final Robot robot = Robot.instance;`).
+
+The next step is as simple as affixing `@RobotConfig.AutoInit` to your `RobotConfig` class!
+```java
+@RobotConfig.AutoInit
+public class Robot extends RobotConfig {
+    // ...
+}
+```
+
+
+Auto-initialisation is now active for all OpModes. Accessing a fully initialised instance of your robot in any of your OpModes now can be accomplished by accessing `Robot.instance`.
+
+>[!NOTE]
+>RobotConfig's auto-initialisation occurs as a `PRE_INIT` priority level 2 `@Hook`.
+
+Sometimes, it is desired that auto-initialisation be inhibited for an OpMode, especially if you don't want your `onRuntime` method executing for a certain OpMode. To inhibit auto-initialisation, it is simple as annotating the desired OpMode class with `@RobotConfig.InhibitAutoInit`.
+
+```java
+@RobotConfig.InhibitAutoInit
+public class MyAutoInitInhibitedOpMode extends OpMode {
+    // ... auto-init will not run for this opmode even if it is enabled in your RobotConfig instance
+}
+```
+
+>[!WARNING]
+>Inhibiting auto-initialisation will make all of your hardware fields in `Robot.instance` null. Note you can manually call `Robot.instance.init()` if you'd like.
+
+Review the extensive API documentation for further information regarding auto-initialisation, and review the [Utilities](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities) section for more information regarding the `@Hook`.
