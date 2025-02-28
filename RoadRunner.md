@@ -67,7 +67,7 @@ Once you are done, copy the angular scalar displayed by telemetry to your `Param
 ```java
 OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
     .setAngularScalar(...) // Raw scalar from the tuner
-    .setMeasuredAngularScalar(Degrees.of(...), Degrees.of(...)) // Alternative which computes the rotation ratio for you
+    .setMeasuredAngularScalar(Degrees.of(...), Radians.of(...)) // Alternative which computes the rotation ratio for you
     .build();
 ```
 
@@ -76,8 +76,13 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 
 ### OTOSLinearScalarTuner (OTOS only)
 Press START and push the robot forward a known distance (e.g. next to a tape measure).
-Once you are done, set line 15 of `OTOSLocalizer.java` to the displayed
-"Uncorrected Distance Traveled X" value divided by the actual distance traveled (in inches).
+Once you are done, record the "Uncorrected Distance Traveled X" value and compute the linear scalar by dividing by the distance travelled in inches. You can alternatively use the Params object which supports conversion between different units via `setMeasuredLinearScalar`.
+```java
+OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
+    .setMeasuredLinearScalar(Meters.of(...), Inches.of(...)) // Recommended
+    .setLinearScalar(measured / actual) // Raw scalar from the tuner
+    .build();
+```
 
 ### OTOSHeadingOffsetTuner (OTOS only)
 This routine will help you determine the heading offset for the OTOS device.
