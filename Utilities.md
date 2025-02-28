@@ -301,19 +301,19 @@ The exceptions handler is used internally across BunyipsLib, in places such as `
 If an exception is caught with this handler, it is swallowed and logged to Logcat via `Dbg.error()` (and `Dbg.sendStackTrace()`, an implementation of `error`), and also logged to an error-out. This error-out for BunyipsLib implementations is the Driver Station telemetry log, which will show up at the very bottom of your telemetry.
 
 >[!IMPORTANT]
->`Exceptions` will **NOT** catch `InterruptedException`, `ForceStopException`, or the BunyipsLib `EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `EmergencyStop` which `Exceptions` will not swallow.
+>`Exceptions` will **NOT** catch `InterruptedException`, `ForceStopException`, `Error` instances, or the BunyipsLib `EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `EmergencyStop` which `Exceptions` will not swallow.
 
 There is no setup you need to do to use the catch-all handler using all BunyipsLib utilities. If you'd like to use it manually for finer-grain exception control, you can use one of two ways:
 ```java
-// In the context of a BunyipsOpMode
 try {
     someRiskyCode();
 } catch (Exception e) {
-    Exceptions.handle(e, telemetry::log); // using a DualTelemetry log (default used in BunyipsLib)
+    Exceptions.handle(e, DualTelemetry::smartLog); // Logs to dashboard and to the DS
 }
 
-// More concisely, you can pass single functions as a reference, which will perform the above code the same
-Exceptions.runUserMethod(this, this::someRiskyCode); // `this` parameter is a BunyipsOpMode
+// More concisely, you can pass single functions as a reference, which will perform the above code the same,
+// and auto-report to DualTelemetry.smartLog
+Exceptions.runUserMethod(this::someRiskyCode);
 ```
 
 # Memory
