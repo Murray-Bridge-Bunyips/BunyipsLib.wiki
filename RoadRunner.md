@@ -198,8 +198,12 @@ RoadRunner tuning can now begin. If applicable to your robot (denoted by bracket
 Use the BunyipsLib-integrated Hardware Tester OpMode to ensure motors and dead-wheels are configured and counting correctly.
 If you would like to reverse an encoder, it can be done on the internal encoder object (if using `RawEncoder`), or on the `Encoder` object
 by `Motor`. You can also reverse the entire motor with `setDirection()`.
+
+>[!TIP]
+>HardwareTester is powerful and supports most devices! Get into the habit of using it and pairing multi-motor/servo controls with FtcDashboard through the Enable Dashboard controls.
+
 >[!NOTE]
->The direction of each Encoder is independent of the DcMotorEx it’s created with. Changing the direction of an Encoder has no effect on the direction of its associated DcMotorEx (and vice versa). 
+>The direction of each Encoder is independent of the DcMotorEx it’s created with. Changing the direction of an Encoder has no effect on the direction of its associated DcMotorEx (and vice versa).
 
 ## MecanumDirectionDebugger (mecanum only)
 ###### Goal: Ensure Mecanum wheels are configured correctly
