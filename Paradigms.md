@@ -79,8 +79,8 @@ public class MyTask extends Task {
     public MyTask() {
         // Constructor for the task, use this to get references to your hardware and store them as fields
         // You can also access the methods from Task here, to set timeouts and names
-        withName("My Task");
-        setTimeout(Seconds.of(10));
+        named("My Task");
+        timeout(Seconds.of(10));
     }
     
     @Override
