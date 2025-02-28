@@ -246,16 +246,16 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
 To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. This provides the `Task` infrastructure (like the ones used from the Command-Based TeleOp) to execute a queue of tasks sequentially. The key methods to know how to use in `AutonomousBunyipsOpMode` are:
 | Method | Description |
 |--------|-------------|
-| **`add(Task)`** | Adds a task to the queue. |
-| **`addAtIndex(Int, Task)`** | Adds a task at a specific index (0-indexed). Supports `Runnable` instances. |
-| **`run(Runnable)`** | Constructs a Lambda to add to the queue. Supports an optional second parameter for task name. |
-| **`defer(Supplier<Task>)`** | Constructs a `DynamicTask` to add to the queue. |
-| **`deferAtIndex(Int, Supplier<Task>)`** | Same as `addAtIndex` but with `defer`. |
-| **`wait(Double, Time)`** | Constructs a `WaitTask` to add to the queue. |
-| **`addFirst(Task)`** | Adds a task to the very head of the queue. |
-| **``addLast(Task)`** | Adds a task to the very tail of the queue. |
-| **`removeAtIndex(Int)`** | Removes a task at a specific index. |
-| **`remove(Task)`** | Removes a specific task instance from the queue. |
+| `add(Task)` | Adds a task to the queue. |
+| `addAtIndex(Int, Task)` | Adds a task at a specific index (0-indexed). Supports `Runnable` instances. |
+| `run(Runnable)` | Constructs a Lambda to add to the queue. Supports an optional second parameter for task name. |
+| `defer(Supplier<Task>)` | Constructs a `DynamicTask` to add to the queue. |
+| `deferAtIndex(Int, Supplier<Task>)` | Same as `addAtIndex` but with `defer`. |
+| `wait(Double, Time)` | Constructs a `WaitTask` to add to the queue. |
+| `addFirst(Task)` | Adds a task to the very head of the queue. |
+| `addLast(Task)` | Adds a task to the very tail of the queue. |
+| `removeAtIndex(Int)` | Removes a task at a specific index. |
+| `remove(Task)` | Removes a specific task instance from the queue. |
 | *Other variants* | Additional methods such as `deferLast`, etc., also exist. |
 
 Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
