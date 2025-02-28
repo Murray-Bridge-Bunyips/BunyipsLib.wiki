@@ -97,6 +97,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 ### OTOSPositionOffsetTuner (OTOS only)
 >[!NOTE]
 >Ignore the prompt from the tuner to copy the value you get into the `OTOSLocalizer`. It should go into the `Params` object.
+
 Place the robot in the corner of two field walls and press START,
 then rotate the robot 180 degrees and push it back into the corner.
 Then copy the displayed "X Offset" and "Y Offset" values as your X and Y offsets.
