@@ -53,7 +53,10 @@ Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to 
 The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy. The tuning process for the Pinpoint is the same as tuning for `TwoWheelLocalizer`.
 
 ### SparkFun OTOS
-Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters that can be found during special Tuning steps.
+Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters that can be found with these special Tuning steps.
+
+>[!IMPORTANT]
+>If using a SparkFun OTOS, you must perform these tuning steps before starting the standard tuning process!
 
 ## Accumulators
 ### Accumulator (default)
@@ -131,6 +134,9 @@ When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tu
 
 RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients. **These coefficients should be built into one cumulative object per constants class, and defined locally wherever your drive is defined to pass them in as arguments (such as in RobotConfig).**
 
+>[!IMPORTANT]
+>If using a SparkFun OTOS, read the OTOS section above to tune the scalars and offsets. This must be done before tuning.
+
 ## HardwareTester (optional)
 ###### Goal: Hardware sanity check
 Use the BunyipsLib-integrated Hardware Tester OpMode to ensure motors and dead-wheels are configured and counting correctly.
@@ -172,9 +178,12 @@ Reverse any motors running in the wrong direction with `setDirection(...)`, and 
 Run DeadWheelDirectionDebugger and manually spin the dead-wheels on your robot, either by hand or by pushing the robot. As the robot moves left, parallel deadwheel tick readings should remain relatively stationary, and the perpendicular readings should *increase*.
 As the robot moves forward, parallel deadwheel tick readings should *increase*, while the perpendicular readings should remain relatively stationary.
 
-## ForwardPushTest (all)
+## ForwardPushTest (all minus OTOS)
 ###### Goal: determine `DriveModel` field `inPerTick` empirically
 Place the robot on the tiles with plenty of room in front. Square the robot up with the grid and make note of its starting position. Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tiles. Record the “ticks traveled” from telemetry before stopping the op mode. Without moving the robot, record also the forward distance traveled on the tiles in inches. Set the inPerTick variable in your drive class to the real distance *in inches* traveled divided by the ticks traveled.
+
+>[!NOTE]
+>If using an OTOS, set `inPerTick` to 1 and record all tick values as inches, as the OTOS reports position in inches.
 
 Make sure the wheels don’t slip! The motors should spin freely.
 
@@ -283,7 +292,7 @@ This routine is very similar to the last except that it rotates in place instead
 
 The longer the logger is run, the more accurate data will be collected. After running the logger, follow the below specific instructions based on your localization method:
 
-### Drive Encoders
+### Drive Encoders or OTOS
 ###### Goal: determine `DriveModel` field `trackWidthTicks` and `MotionProfile` fields `kS` and `kV` empirically
 
 Go to http://192.168.43.1:8080/tuning/drive-encoder-angular-ramp.html and click the “Latest” button. Use the instructions from the `ForwardRampLogger` analysis to get `kS`, `kV` from the the “Ramp Regression” plot. Then use the same outlier-exclusion technique on the “Track Width Regression” and set `trackWidthTicks` to the “track width” value when you’re finished.
