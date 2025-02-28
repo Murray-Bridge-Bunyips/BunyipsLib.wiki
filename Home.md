@@ -13,7 +13,9 @@ If you're reading this, you're probably either
 * A different team interested in using or researching BunyipsLib
 * Mr Heath
 
-This wiki is designed to help you get BunyipsLib up and running, as well as giving you documentation on some of the most vital parts of the library. You'll find examples, method documentation, robot set up and more! Regardless of your use-case, we hope BunyipsLib will meet your every need. Unless you're Mr Heath, in which case I hope this confuses you.
+This wiki is designed to help you get BunyipsLib up and running and provide documentation on some of the library's most vital parts. You'll find examples, method documentation, robot setup, and more! The best way to learn about the extended functionality of the library is through the API documentation, which can be viewed directly in your IDE or at https://bunyipslib.api.bubner.me/.
+
+Regardless of your use case, we hope BunyipsLib will meet your every need—unless you're Mr Heath, in which case I hope this confuses you.
 
 ***
 
