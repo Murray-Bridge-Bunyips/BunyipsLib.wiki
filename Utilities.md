@@ -236,9 +236,64 @@ Some already used applications of the `@Hook` allow BunyipsLib to run static cle
 For further information, review the corresponding API documentation.
 
 # `UserSelection`
+The `UserSelection` class is an asynchronous task that queries the user for an input and returns the result in the form of a `Future<T>` or callback.
 
+It is not linked to the BunyipsLib `Task` system.
 
-For more information, review the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)) to learn about the internals and asynchronous nature of the selection process (which can also be used to define an init-task in TeleOp for any user selections, although rarer).
+>[!WARNING]
+>`UserSelection` is one of the rare classes in modern BunyipsLib that still depends on `BunyipsOpMode`. Using `UserSelection` outside of a `BunyipsOpMode` context is currently impossible and will raise an exception.
+
+AutonomousBunyipsOpMode internally composes a `UserSelection` to provide the `onReady` method, which returns the result of the `UserSelection` as a `RefCell<?>`.
+
+## Usage
+Review the [Creating OpModes](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Creating-OpModes) section for `UserSelection` use in AutonomousBunyipsOpMode.
+
+For general use, construct a new `UserSelection` with generic type parameter T.
+```java
+// This example will use Strings
+UserSelection<String> selection = new UserSelection<>(this::callback, "option 1", "option 2" /* varargs */);
+
+private void callback(@Nullable String cb) {
+    // do something with cb string, which can either be "option 1" or "option 2" or null
+}
+```
+
+This selection can then be run on a thread using the `Threads` utility, or you can manually call `.call()` to run it while blocking. Review the `Threads` source file for more information on the `Threads` utility.
+
+A `UserSelection` can only run in BunyipsOpMode `dynamic_init`, and if the selection ends early, both the callback and result from `.call()` will be null. While a selection is active, telemetry will be utilised with flashing bars and instructions on selecting a selection via either `gamepad1` or `gamepad2`.
+
+>[!TIP]
+>The most used class for `UserSelection` (and thereby `setOpModes`) implementations is the [`StartingConfiguration`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms/-starting-configuration/index.html).
+
+## Chaining selection
+Chaining user selections is an advanced feature of `UserSelection`, allowing you to make "menus" which can provide permutations to an OpMode. Instead of simply selecting one item of type `T`, this feature uses type erasure to allow you to pick multiple options, which `UserSelection` will pick up and automatically parse for the user.
+
+To use chaining, simply pass in an array (`T[]`) or collection (`Collection<T>`) as your type parameter `T` (vararg of arrays), which will represent each element of the array as its own layer.
+
+For instance, suppose:
+```java
+new UserSelection(this::callback, Arrays.asList("a", "b", "c"), Arrays.asList(1, 2, 3));
+```
+type `T` here would be of `Collection<Object>`, which applies to any array due to type erasure.
+
+`UserSelection` will parse these arrays as their own layers, and then sequentially display each layer (e.g. first asking "a", "b", "c", then after asking between 1, 2, 3) to the user so they can make a selection for each layer. Arrays do not have to be of the same size.
+
+### Interpreting the result
+Since `T` is now of `Collection<Object>` (or `Object[]`), the results are inserted back into an array and sent to the callback and `.call()` result.
+
+If you were to use the previous example, and selected the 1st and 3rd objects, you would get back a `Collection<Object>` which contains `["a", 3]`. This type erasure of taking in `T[][]` allows us to return one singular array back, filled with the results from each layer.
+
+>[!IMPORTANT]
+>If `UserSelection` is ended midway while chaining (such as PLAY being pressed before the layers are completed), the array will be returned back, but filled to the length of layers with null.
+>
+>For instance, if the previous example ends after the user only selects the first layer, `["a", null]` is returned.
+>
+>Do note that if the user does not interact with *any* layer, and presses PLAY without selecting anything, the entire `T` object will be null.
+
+>[!NOTE]
+>If you'd like to disable chaining, simply call `disableChaining()` on the `UserSelection` object.
+
+For more information, review the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)).
 
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
