@@ -311,7 +311,7 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
         // And as seen in the Paradigms, you can compose any type of task. All you have to do is wrap it in `add`
         // Do note that add() returns the task back to you, but any changes such as composing it then will NOT
         // be reflected in the task queue. This is because add has already fired
-        add(robot.actuator.tasks.goTo(400)).withTimeout(Seconds.of(3)); // This will work since timeouts are not task composure
+        add(robot.actuator.tasks.goTo(400)).timeout(Seconds.of(3)); // This will work since timeouts are not task composure
         add(robot.actuator.tasks.goTo(400)
                 .with(new WaitTask(3, Seconds))); // This will work since the WaitTask is composed with the goTo task
         add(robot.actuator.tasks.goTo(400))
