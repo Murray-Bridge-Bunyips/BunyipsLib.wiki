@@ -338,8 +338,22 @@ public class Robot extends RobotConfig {
 }
 ```
 
-
 Auto-initialisation is now active for all OpModes. Accessing a fully initialised instance of your robot in any of your OpModes now can be accomplished by accessing `Robot.instance`.
+
+```java
+@TeleOp
+public class MyOpMode extends BunyipsOpMode {
+    // no initialisation required!
+    // as mentioned previously, you can assign a private field here if you still want to use the variable semantics,
+    // however, initialising this variable is no longer needed.
+
+    @Override
+    protected void activeLoop() {
+        Robot.instance.drive.setPower(Controls.vel(gamepad1.lsx, gamepad1.lsy, gamepad1.lsx));
+        Robot.instance.drive.update(); // Tip! BunyipsSubsystem.updateAll(); will update all constructed subsystems in the current OpMode
+    }
+}
+```
 
 >[!NOTE]
 >RobotConfig's auto-initialisation occurs as a `PRE_INIT` priority level 2 `@Hook`.
@@ -347,8 +361,9 @@ Auto-initialisation is now active for all OpModes. Accessing a fully initialised
 Sometimes, it is desired that auto-initialisation be inhibited for an OpMode, especially if you don't want your `onRuntime` method executing for a certain OpMode. To inhibit auto-initialisation, it is simple as annotating the desired OpMode class with `@RobotConfig.InhibitAutoInit`.
 
 ```java
+@TeleOp
 @RobotConfig.InhibitAutoInit
-public class MyAutoInitInhibitedOpMode extends OpMode {
+public class MyAutoInitInhibitedOpMode extends OpMode { // can be any OpMode type
     // ... auto-init will not run for this opmode even if it is enabled in your RobotConfig instance
 }
 ```
