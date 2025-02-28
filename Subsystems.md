@@ -1,6 +1,10 @@
 BunyipsLib has various built-in subsystems to assist in robot code creation. Some of these subsystems are required to use features such as RoadRunner, while other subsystems model common subsystems. Subsystems can also be internally composed (childed) through the `delegate()` method. This page will go over the general plug-n-play `BunyipsSubsystem` instances available as part of BunyipsLib.
 
 The accompanying method documentation is available on every subsystem, which includes all the relevant methods for the `with`/`set` calls used to configure a subsystem. Be sure to read over them if you are planning on using this subsystem, as these methods may be the main ways to configure behaviours.
+
+>[!IMPORTANT]
+>Where required (such as when a plug-n-play subsystem is unsuitable), you are encouraged to make your own subsystem by extending `BunyipsSubsystem`! It is highly recommended to review the plug-n-play subsystems to copy semantics and conventions (as mentioned above).
+
 # Drive subsystems
 Drive subsystems are special subsystems that implement the `Moveable` interface. A flowchart is provided below to indicate the relationship the drive subsystems have with the other forms of drivebase interaction, such as localization and accumulation. Further details of the specific implementations are covered in the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) section.
 <div align="center">
