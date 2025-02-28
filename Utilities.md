@@ -294,7 +294,7 @@ If you were to use the previous example, and selected the 1st and 3rd objects, y
 >If you'd like to disable chaining, simply call `disableChaining()` on the `UserSelection`/`setOpModes` object.
 
 ## Caption layers
-`UserSelection` also supports captioning what the header text will say when the selection process is running. By default, it all layers read `SELECT AN OPTION`, but can be customised for each layer.
+`UserSelection` also supports captioning what the header text will say when the selection process is running. By default, all layers read `SELECT AN OPTION`, but can be customised for each layer.
 
 >[!IMPORTANT]
 >If you're not using chaining selections, this will be equivalent to editing caption layer 0.
