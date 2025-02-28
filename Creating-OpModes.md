@@ -209,7 +209,8 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
             }
             FC = m.equals("FIELD-CENTRIC");
         }, "FIELD-CENTRIC", "ROBOT-CENTRIC"));
-        setInitTask(Task.task().isFinished(() -> !Threads.isRunning("sel")));
+        setInitTask(Task.task().isFinished(() -> !Threads.isRunning("sel"))); // Can also use the init branch here to start the thread
+        // setInitTask(Task.waitFor(() -> !Threads.isRunning("sel")); // Alternatively
 
         gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
     }
@@ -485,7 +486,7 @@ setOpModes(
     blueRight().tile(3.5).backward(Inches.of(1))
 );
 ```
-it will be shown up on the Driver Station as:
+it will be shown up on the Driver Station (in BunyipsLib v6.0.0) as:
 <div align="center">
   <img src="https://github.com/user-attachments/assets/ed9af78c-4e7d-4e8b-af4f-814afc5bdc06" width="40%" />
 </div>
