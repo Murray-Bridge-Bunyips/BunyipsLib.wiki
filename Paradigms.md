@@ -110,7 +110,7 @@ DynamicTask task = Task.task() // by default, builder methods that are not calle
 ```
 
 >[!NOTE]
->To track state in a `DynamicTask` without creating a new class file, an anonymous class (of `Task`) should be used. You may choose to use a `Reference` to track state too, however, an anonymous class may be simpler.
+>To track state in a `DynamicTask` without creating a new class file, an anonymous class (of `Task`) should be used. You may choose to use a `RefCell` to track state too, however, an anonymous class may be simpler.
 
 >[!IMPORTANT]
 >Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks` package in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
