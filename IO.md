@@ -87,7 +87,17 @@ An additional hardware device extension exists for advanced IMU operations, call
 
 The `IMUEx` provides field-level readings for IMU readings, as well as setting the desired domain for yaw (either -180,180, 0,360, or 0,inf). Optionally supports multithreaded reads, but this can damage performance due to bus locks, so it is strongly not recommended. `IMUEx` also supports the BunyipsLib-obsolete `LazyImu` interface from RoadRunner.
 
-Lazy initialisation can still be performed for an IMU via `IMUEx`. To allow lazy initialisation, replace your `initialize` method with `lazyInitialize`, which will delay initialisation until a getter is called. For a "null IMU", you can use `IMUEx.none()`, which will replicate an empty IMU for applications where an IMU is not required but still needed to be passed in.
+Lazy initialisation can still be performed for an IMU via `IMUEx`. To allow lazy initialisation, replace your `initialize` method with `lazyInitialize`, which will delay initialisation until a getter is called.
+```java
+// In a RobotConfig
+hw.imu = getHardware("imu", IMUEx.class, d -> {
+    d.lazyInitialize(...); // Same as initialize but will lazy-init
+
+    d.setRefreshRate(Milliseconds.of(300)); // Extra IMUEx specific features!
+});
+```
+
+`IMUEx` also allows for a "null IMU", available through the static `IMUEx.none()`, which will replicate an empty IMU for applications where an IMU is not required but still needed to be passed in.
 
 For standard operations, the `IMU` interface from the SDK works perfectly well. For advanced operations such as lazy-init, refresh rate adjustments, and extended functionality, `IMUEx` is recommended. `IMUEx` implements `IMU` so it does not have any downsides.
 
