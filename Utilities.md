@@ -235,6 +235,11 @@ Some already used applications of the `@Hook` allow BunyipsLib to run static cle
 
 For further information, review the corresponding API documentation.
 
+# `UserSelection`
+
+
+For more information, review the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)) to learn about the internals and asynchronous nature of the selection process (which can also be used to define an init-task in TeleOp for any user selections, although rarer).
+
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.
 
