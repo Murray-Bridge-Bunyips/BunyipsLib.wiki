@@ -11,7 +11,7 @@ The most vital component of a BunyipsLib OpMode is the abstract OpMode variant t
 There also exists some utility OpModes that can be used but are not designed for competition.
 | OpMode variant | Abstract?      | Purpose | Use cases |
 | -------------- | -------      | ------- | --------- |
-| HardwareTester | No | Scans the HardwareMap to provide controls on most hardware objects without needing to make a new OpMode | Rapid debugging of new hardware without a TeleOp
+| HardwareTester | No | Scans the HardwareMap to provide controls on most hardware objects without needing to make a new OpMode. Supports dashboard controls for motor powers and servo positions. | Rapid debugging of new hardware without a TeleOp
 | RoadRunnerTuningOpMode | Yes | Uses a telemetry menu to select from the various RoadRunner v1.0 tuning OpModes | RoadRunner tuning from one OpMode only
 | ColourTunerOpMode | Yes | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad
 | ResetEncoders | No | Software resets all motor encoders on the robot back to 0 | Manual homing of all arms pre-OpMode
