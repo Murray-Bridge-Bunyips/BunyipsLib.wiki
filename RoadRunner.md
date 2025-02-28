@@ -62,7 +62,7 @@ Uses a floor-mounted laser to track relative robot movements over field tiles, i
 >The tuning scalars and offsets presented here should be culminated into a single `OTOSLocalizer.Params` object to pass into the localizer.
 
 #### OTOSAngularScalarTuner (OTOS only)
-Press start and rotate the robot 10 times (3600 degrees) in place.
+Press START and rotate the robot 10 times (3600 degrees) in place.
 Once you are done, copy the angular scalar displayed by telemetry to your `Params` object for the `OTOSLocalizer`.
 ```java
 OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
@@ -85,17 +85,31 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 ```
 
 ### OTOSHeadingOffsetTuner (OTOS only)
-This routine will help you determine the heading offset for the OTOS device.
 Place the side of the robot against a field wall and press START, then push the robot forward a known distance.
-Once you are done, set the `h` argument to the Pose2D in line 16 of `OTOSLocalizer.java` 
-to the displayed "Heading Offset (radians)" value.
+Once you are done, set the angular argument of the OTOS offset to the displayed "Heading Offset" value.
+```java
+OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
+    .setAngularOffset(Radians.of(...)) // Recommended way which internally constructs a Pose2D segment by segment
+    .setOffset(new SparkFunOTOS.Pose2D(x, y, ...)) // You can either construct a big Pose2D yourself or use the above method
+    .build();
+```
 
 ### OTOSPositionOffsetTuner (OTOS only)
-This routine will help you determine the position offset for the OTOS device.
+>[!NOTE]
+>Ignore the prompt from the tuner to copy the value you get into the `OTOSLocalizer`. It should go into the `Params` object.
 Place the robot in the corner of two field walls and press START,
 then rotate the robot 180 degrees and push it back into the corner.
-Then copy the displayed "X Offset" and "Y Offset" values 
-into the `x` and `y` arguments to the Pose2D in line 16 of `OTOSLocalizer.java`.
+Then copy the displayed "X Offset" and "Y Offset" values as your X and Y offsets.
+```java
+OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
+    .setForwardOffset(Inches.of(...)) // Recommended
+    .setLeftOffset(Inches.of(...))
+    .setOffset(new SparkFunOTOS.Pose2D(..., ..., h)) // You can either construct a big Pose2D yourself or use the above methods
+    .build();
+```
+
+>[!NOTE]
+>The position and angular offsets can be measured yourself! These are empirical ways of doing it, and you can do them yourself if you simply measure distances to your robot's centre and calculate the rotation relative to forward on your robot. The only tuners which are "required" are the scalar tuners.
 
 ## Accumulators
 ### Accumulator (default)
