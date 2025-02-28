@@ -50,7 +50,7 @@ Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize 
 ### goBILDA® Pinpoint Odometry Computer
 Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. This is very similar to the `TwoWheelLocalizer` and the tuning process holds fairly similar. Since these localizers are so similar, the Pinpoint localizer also uses an instance of `TwoWheelLocalizer.Params`.
 
-The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy.
+The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy. The tuning process for the Pinpoint is the same as tuning for `TwoWheelLocalizer`.
 
 ### SparkFun OTOS
 Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters that can be found during special Tuning steps.
@@ -77,22 +77,11 @@ drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, 
         .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
 ```
 
-## Defining LazyImu
-RoadRunner is the only place in BunyipsLib where the `LazyImu` instance has to be used for defining the IMU. Instead of defining an IMU in your config as an `IMU` instance, you will need to define it as a `LazyImu`. A `LazyImu` wraps an `IMU` instance and delays initialisation until the `.get()` method is called on it.
+## Defining an IMU
+For the Pinpoint, OTOS, 3-wheel, or tank localizers, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`.
 
->[!NOTE]
->The `LazyImu` does not support construction via passing in an instance of an already instantiated `IMU` instance, so the `LazyImu` must be defined at the config level. The underlying instance can still be accessed via the `.get()` call.
-
-To define a `LazyImu` in a RobotConfig, you can use the `getLazyImu()` method. See the official [IMU configuration guide](https://ftc-docs.firstinspires.org/en/latest/programming_resources/imu/imu.html#configure-imu) for specific IMU initialisation orientations.
-```java
-hw.imu = getLazyImu(
-        "imu",
-        new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.UP, // Use the correct orientation depending on your robot!
-                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT
-        )
-);
-```
+>[!TIP]
+>In previous versions of BunyipsLib and RoadRunner, a `LazyImu` instance was mandated which lazily initialized the IMU in case it was not required. You can replicate that behaviour with the `IMUEx` and the `lazyInitialize` method. For more information, review the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
 
 ## Defining Dead Wheels
 Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRunner, this is represented by the `RawEncoder`.
