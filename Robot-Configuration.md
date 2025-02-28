@@ -371,4 +371,4 @@ public class MyAutoInitInhibitedOpMode extends OpMode { // can be any OpMode typ
 >[!WARNING]
 >Inhibiting auto-initialisation will make all of your hardware fields in `Robot.instance` null. Note you can manually call `Robot.instance.init()` if you'd like.
 
-Review the extensive API documentation for further information regarding auto-initialisation, and review the [Utilities](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities) section for more information regarding the `@Hook`.
+Review the extensive API documentation for further information regarding auto-initialisation, and review the [Classpath scanning](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities#classpath-scanning) utilities section for more information regarding the `@Hook`.
