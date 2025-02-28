@@ -291,7 +291,24 @@ If you were to use the previous example, and selected the 1st and 3rd objects, y
 >Do note that if the user does not interact with *any* layer, and presses PLAY without selecting anything, the entire `T` object will be null.
 
 >[!NOTE]
->If you'd like to disable chaining, simply call `disableChaining()` on the `UserSelection` object.
+>If you'd like to disable chaining, simply call `disableChaining()` on the `UserSelection`/`setOpModes` object.
+
+## Caption layers
+`UserSelection` also supports captioning what the header text will say when the selection process is running. By default, it all layers read `SELECT AN OPTION`, but can be customised for each layer.
+
+>[!IMPORTANT]
+>If you're not using chaining selections, this will be equivalent to editing caption layer 0.
+
+To edit a layer caption, changing the header text for the selection, use the builder-like pattern:
+```java
+new UserSelection(this::callback, Arrays.asList("a", "b", "c"), Arrays.asList(1, 2, 3))
+    .captionLayer(0, "PICK A LETTER")
+    .captionLayer(1, "PICK A NUMBER");
+
+// also works on setOpModes(...).captionLayer(...);
+// e.g.
+setOpModes(10, 20, 30, 40).captionLayer(0, "PICK DISTANCE");
+```
 
 For more information, review the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)).
 
