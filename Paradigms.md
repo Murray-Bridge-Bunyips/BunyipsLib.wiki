@@ -146,6 +146,7 @@ new ParallelTaskGroup(
    taskTwo
 );
 taskOne.with(taskTwo); // Alternative construction
+Task.par(taskOne, taskTwo); // Another alternative
 
 // <3s delay>
 // done 1!
@@ -161,11 +162,35 @@ new SequentialTaskGroup(
    taskTwo
 );
 taskOne.then(taskTwo); // Alternative construction
+Task.seq(taskOne, taskTwo); // Another alternative
 
 // <3s delay>
 // done 1!
 // <5s delay>
 // done 2!
+```
+
+### Incrementing task group
+An incrementing task group is similar to a sequential task group, but the process of moving from one task to the next is not executed automatically.
+
+An incrementing task group only increments when the task group is initialised (or reinitialised), or a manual call to `increment()` is made. Increments wrap around so this task group is good for toggles.
+```java
+new IncrementingTaskGroup(
+   taskOne,
+   taskTwo
+);
+taskOne.next(taskTwo); // Alternative construction
+Task.inc(taskOne, taskTwo); // Another alternative
+
+// <3s delay>
+// done 1!
+// <task will report as done, on the next initialisation however>
+// <5s delay>
+// done 2!
+// <task will report as done, on the next initialisation however>
+// <repeats>
+// <3s delay>
+// done 1!
 ```
 
 ### Deadline task group
@@ -176,6 +201,7 @@ new DeadlineTaskGroup(
    taskTwo
 );
 taskOne.during(taskTwo); // Alternative construction
+Task.ddl(taskOne, taskTwo); // Another alternative
 
 // <3s delay>
 // done 1!
@@ -189,6 +215,7 @@ new RaceTaskGroup(
    taskTwo
 );
 taskOne.race(taskTwo); // Alternative construction
+Task.rce(taskOne, taskTwo); // Another alternative
 
 // <3s delay>
 // done 1!
@@ -206,9 +233,10 @@ While not a task group in the conventional sense, the `DeferredTask` is still a 
 
 Deferred tasks are useful for tasks that rely on runtime conditions to function properly.
 ```java
-// let reportCurrentTimeTask() be a task that returns the delta time of the task runtime since construction
+// let reportCurrentTimeTask() construct a task that returns the delta time of the task runtime since construction
 Task a = reportCurrentTimeTask(); // time = 0s
 Task b = new DeferredTask(this::reportCurrentTimeTask); // passing a reference to the task instead, time is not defined yet
+// Task b = Task.defer(this::reportCurrentTimeTask); // Alternative
 
 // delay 1s
 a.execute(); // time = 1s
