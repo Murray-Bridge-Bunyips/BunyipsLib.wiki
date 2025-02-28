@@ -513,6 +513,21 @@ drive = new MecanumDrive(/* ... */)
 
 You can review more about this correction on the official docs linked above.
 
+## Auto-hold
+###### Automatically holds the last pose through feedback controllers as a default task
+Utilising the power of the BunyipsLib default task system, a default `HoldLastPose` task can be auto-scheduled whenever no trajectory is running. This ensures your robot can correct for disturbances even if no RoadRunner trajectory is running.
+
+By default, RoadRunner trajectories are the only time RoadRunner can correct, so if your robot gets pushed while executing a different task it will not correct.
+
+This auto-hold behaviour can be conveniently enabled through the `MecanumGains` object (or you can schedule the default task `MecanumDrive.HoldLastPoseTask` yourself).
+
+```java
+MecanumGains mecanumGains = new MecanumGains.Builder()
+        // ...
+        .setPoseHolding(true)
+        .build();
+```
+
 # Task Builder
 Now that your robot is fully configured and ready to go, creating trajectories and making them into Task instances is the next step.
 
