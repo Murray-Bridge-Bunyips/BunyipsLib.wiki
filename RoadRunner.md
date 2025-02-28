@@ -515,7 +515,7 @@ You can review more about this correction on the official docs linked above.
 
 ## Auto-hold
 ###### Automatically holds the last pose through feedback controllers as a default task
-Utilising the power of the BunyipsLib default task system, a default `HoldLastPose` task can be auto-scheduled whenever no trajectory is running. This ensures your robot can correct for disturbances even if no RoadRunner trajectory is running.
+Utilising the power of the BunyipsLib default task system, a default "Hold Last Pose" task can be auto-scheduled whenever no trajectory is running. This ensures your robot can correct for disturbances even if no RoadRunner trajectory is running.
 
 By default, RoadRunner trajectories are the only time RoadRunner can correct, so if your robot gets pushed while executing a different task it will not correct.
 
