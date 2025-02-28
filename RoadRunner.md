@@ -85,11 +85,15 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 ```
 
 #### OTOSHeadingOffsetTuner (OTOS only)
+>[!NOTE]
+>Ignore the prompt from the tuner to copy the value you get into the `OTOSLocalizer`. It should go into the `Params` object.
+
 Place the side of the robot against a field wall and press START, then push the robot forward a known distance.
 Once you are done, set the angular argument of the OTOS offset to the displayed "Heading Offset" value.
 ```java
 OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
-    .setAngularOffset(Radians.of(...)) // Recommended way which internally constructs a Pose2D segment by segment
+    .setAngularOffset(Radians.of(...)) // Recommended way which internally constructs a Pose2D segment by segment,
+                                       // Note you can also use degrees which may be clearer and is also given to you with the tuner.
     .setOffset(new SparkFunOTOS.Pose2D(x, y, ...)) // You can either construct a big Pose2D yourself or use the above method
     .build();
 ```
