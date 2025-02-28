@@ -271,9 +271,9 @@ import androidx.annotation.Nullable;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.WaitTask;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.util.Geometry;
+import dev.frozenmilk.util.cell.RefCell;
 
 @Autonomous(name = "Simple Auto")
 public class SimpleAuto extends AutonomousBunyipsOpMode {
@@ -360,7 +360,7 @@ import androidx.annotation.Nullable;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
+import dev.frozenmilk.util.cell.RefCell;
 
 @Autonomous(name = "My Cool Auto")
 public class MyAuto extends AutonomousBunyipsOpMode {
@@ -382,8 +382,7 @@ public class MyAuto extends AutonomousBunyipsOpMode {
         }
         
         // Otherwise, we can cast the selectedOpMode to the correct type
-        // Reference.require() and Reference.get() are the same, but .require() throws an exception if the value is null 
-        String res = (String) selectedOpMode.require();
+        String res = (String) selectedOpMode.get();
         
         switch (res) {
             case "Variant 1":
@@ -418,11 +417,11 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import java.util.Set;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Angle;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Distance;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Measure;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration;
+import dev.frozenmilk.util.cell.RefCell;
 
 @Autonomous(name = "My Cool Auto With Cool Position Variants")
 public class MyAuto extends AutonomousBunyipsOpMode {
@@ -505,10 +504,10 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.groups.ParallelTaskGroup;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration;
+import dev.frozenmilk.util.cell.RefCell;
 
 @Autonomous(name = "Roads Are Being Run")
 public class RoadRunnerAuto extends AutonomousBunyipsOpMode {
