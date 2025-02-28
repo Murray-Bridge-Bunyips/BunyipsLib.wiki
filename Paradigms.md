@@ -205,13 +205,13 @@ Task a = reportCurrentTimeTask(); // time = 0s
 Task b = new DeferredTask(this::reportCurrentTimeTask); // passing a reference to the task instead, time is not defined yet
 
 // delay 1s
-a.run(); // time = 1s
+a.execute(); // time = 1s
 // delay 1s
-a.run(); // time = 2s
-b.run(); // time = 0s
+a.execute(); // time = 2s
+b.execute(); // time = 0s
 // delay 1s
-a.run(); // time = 3s
-b.run(); // time = 1s
+a.execute(); // time = 3s
+b.execute(); // time = 1s
 ```
 
 Several other utility methods exist on the `Task` class to compose the task to include wait durations (`after`), minimum execution duration (`forAtLeast`), and other useful compositions. Review the `Task` class methods and accompanying Javadoc to see options.
