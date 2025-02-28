@@ -230,7 +230,7 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
         operator().whenPressed(Controls.RIGHT_BUMPER)
                 .run(new TransferSample(robot.verticalLift, robot.horizontalLift, robot.clawRotator, robot.basketRotator, robot.claws, true));
 
-        HolonomicVectorDriveTask hvdt = new HolonomicVectorDriveTask(gamepad1, robot.drive, () -> FC);
+        HolonomicVectorDriveTask hvdt = new HolonomicVectorDriveTask(gamepad1, robot.drive).withFieldCentric(() -> FC));
         robot.drive.setDefaultTask(hvdt);
         driver().whenPressed(Controls.A)
                 .run("Reset FC Offset", () -> hvdt.resetFieldCentricOrigin(robot.drive.getPose()));
