@@ -273,7 +273,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.WaitTask;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.util.Geometry;
 
 @Autonomous(name = "Simple Auto")
@@ -287,7 +286,7 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
     }
 
     @Override
-    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+    protected void onReady(@Nullable RefCell<?> selectedOpMode) {
         // Since we are not using setOpModes, the above parameters can be ignored
 
         // Tasks should be added here, for example, this routine drives forward for 1 second
@@ -343,10 +342,10 @@ However, this approach is highly repetitive and can get confusing for your drive
 `setOpModes` works as follows:
 1. Objects, which can be enum values, strings, or most commonly `StartingConfiguration` objects are passed to the `setOpModes` function in init
 2. The user is prompted to select a value with a gamepad button on OpMode initialisation, if any `setOpModes` calls were made
-3. When the user selects the button, the `onReady` function is called with a `Reference` to the object they selected (and was passed into `setOpModes`) and the selected button
+3. When the user selects the button, the `onReady` function is called with a `RefCell` to the object they selected (and was passed into `setOpModes`). The selected button can be retrieved through `UserSelection.getLastSelectedButtons()`.
 4. The logic in the `onReady` function that you will implement handles the different cases for OpModes, including alliance side, position, etc.
 
-If `setOpModes` is not defined, `onReady` is called instantly after `onInitialise` and the corresponding `Reference` is null.
+If `setOpModes` is not defined, `onReady` is called instantly after `onInitialise` and the corresponding `RefCell` is null.
 
 `setOpModes` is an easy way of defining your own `UserSelection` and running it asynchronously, waiting for it to finish in the init-phase. See the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)) to learn about the internals and asynchronous nature of the selection process (which can also be used to define an init-task in TeleOp for any user selections, although rarer).
 
@@ -362,7 +361,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
 
 @Autonomous(name = "My Cool Auto")
 public class MyAuto extends AutonomousBunyipsOpMode {
@@ -376,7 +374,7 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 
     // onReady will be called once after the user has made a selection, or the START button is pressed, whichever comes first
     @Override
-    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+    protected void onReady(@Nullable RefCell<?> selectedOpMode) {
         if (selectedOpMode == null) {
             // User did not make a selection and pressed the start button
             // Handle this case here
@@ -424,7 +422,6 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Angle;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Distance;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Measure;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration;
 
 @Autonomous(name = "My Cool Auto With Cool Position Variants")
@@ -448,7 +445,7 @@ public class MyAuto extends AutonomousBunyipsOpMode {
     }
 
     @Override
-    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+    protected void onReady(@Nullable RefCell<?> selectedOpMode) {
         if (selectedOpMode == null) {
             // Edge case: the user has not selected an opmode
             return;
@@ -511,7 +508,6 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.Reference;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.groups.ParallelTaskGroup;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguration;
 
 @Autonomous(name = "Roads Are Being Run")
@@ -528,7 +524,7 @@ public class RoadRunnerAuto extends AutonomousBunyipsOpMode {
     }
 
     @Override
-    protected void onReady(@Nullable Reference<?> selectedOpMode, @NonNull Controls selectedButton) {
+    protected void onReady(@Nullable RefCell<?> selectedOpMode) {
         if (selectedOpMode == null) return;
         StartingConfiguration.Position position = (StartingConfiguration.Position) selectedOpMode.require();
 
