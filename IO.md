@@ -331,9 +331,9 @@ $$f(t)=K_p\cdot e(t)+K_i\cdot \int_{0}^{t}e(\tau)d\tau+K_d\cdot\frac{d}{dt}e(t)+
 #### Tuning PID
 The most important part of any system controller is the tuning process. In order to dynamically set the coefficients of any `SystemController`, the `setCoefficients` method will help.
 
-`setCoefficients` is a generic method that takes in a number of `double` arguments, with the specification of how many arguments being defined by the controller itself.
+`setCoefficients` is a generic method that takes in a number of `double` arguments, with the specification of how many arguments being defined by the controller itself at runtime.
 
-A common pattern is to have PID coefficients update based on inputs from FtcDashboard, live from any `BunyipsOpMode`:
+A common pattern is to have PID coefficients update based on inputs from FtcDashboard, live from any `BunyipsOpMode` via the `RobotConfig`:
 ```java
 @Config // for FtcDashboard tuning kP kI kD
 public class Robot extends RobotConfig {
