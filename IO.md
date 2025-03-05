@@ -328,14 +328,56 @@ The main feedback controller is the PID(F) controller. The PID controller is the
 The equation used for a PIDF controller is:
 $$f(t)=K_p\cdot e(t)+K_i\cdot \int_{0}^{t}e(\tau)d\tau+K_d\cdot\frac{d}{dt}e(t)+K_f \cdot s_p,\quad e(t)=s_p - p_v$$, where $s_p$ is the setpoint, or target value, and $p_v$ is the process value, or current state of the system.
 
+#### Tuning PID
+The most important part of any system controller is the tuning process. In order to dynamically set the coefficients of any `SystemController`, the `setCoefficients` method will help.
+
+`setCoefficients` is a generic method that takes in a number of `double` arguments, with the specification of how many arguments being defined by the controller itself.
+
+A common pattern is to have PID coefficients update based on inputs from FtcDashboard, live from any `BunyipsOpMode`:
+```java
+@Config // for FtcDashboard tuning kP kI kD
+public class Robot extends RobotConfig {
+    public static double kP = 1, kI = 0, kD = 0.001; // example coefficients
+
+    @Override
+    protected void onRuntime() {
+        motor = getHardware("motor", Motor.class, (d) -> {
+            // any standard motor setup...
+
+            PIDController pid = new PIDController(kP, kI, kD);
+            d.setRunToPositionController(pid);
+
+            BunyipsOpMode.ifRunning(o -> o.onActiveLoop(() -> {
+                // important line below! will update the PID coefficients dynamically on the execution of any BOM.
+                //     Do note if using a composite controller (as described later),
+                //     the coefficients will be the combination of all internal coefficients
+                pid.setCoefficients(kP, kI, kD, 0.0);
+
+                // also recommended for tuning PID, which will telemetry out the current and target positions for this motor.
+                //     you can graph these values on FtcDashboard for optimal tuning, as you will need to fit the current position line
+                //     to closely follow the target position line to achieve the best results.
+                Motor.debug(d, "motor", o.telemetry);
+            }));
+        });
+    }
+}
+```
+
 >[!CAUTION]
->`PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
+>You may have noticed an extra `0.0` parameter on the `setCoefficients` call. This is because `PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
+
+With an above configuration, or similar with your own loop or reference to the controllers, you are ready to tune PID. You should make a tuning (or even a No-op) OpMode to assist in tuning. Following the advice of logging "target vs. current position" is also recommended via `Motor.debug`.
+
+>[!IMPORTANT]
+>System controller tuning is a delicate process. Be careful and don't sporadically set your coefficients unreasonably high just because things are not moving. You probably messed up 10 minutes ago.
 
 General tips for PID include:
 * System not responding enough? Increase `kP`.
 * System oscillates too much but `kP` can't be adjusted? Increase `kD`.
 * Avoid `kI` where possible, a sufficiently tuned `PDController` will operate better than a `PIDController` with `kI` tuned due to integral windup
 * System acts weirdly around certain setpoints? Add a feedforward (using a feedforward controller below, or use `kF` for a gain based on the setpoint)
+
+Note that loop times do affect PID, if you are having strange differences in PID performance, tune in an OpMode that has similar loop times to the one you plan to use the PID in (`BunyipsOpMode.setLoopSpeed()` is one way for slowing down tuning OpModes).
 
 The `PIDFController` class also has some additional features that can be customised, along with composition into a `CompositeController`:
 
