@@ -45,6 +45,8 @@ HoldableActuators can have limit switches mapped to the top or bottom of their t
 
 >[!CAUTION]
 >It is highly recommended to review and use the safety features of `HoldableActuator`. Many features, namely stall detection, can help you avoid dangerous conditions where the motor is forcing against a hard stop, drawing several amps and heating up rapidly. Always, when configuring a new actuator, ensure it does not stall against an endpoint and the proper safety bounds have been set to allow BunyipsLib to try to recover from stall conditions.
+>
+>It is possible to find your motor's "stall current" via Hardware Tester, observing the amperage as the motor stalls against a hard stop.
 
 # [Switch](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-switch/index.html)
 The Switch subsystem is used for controlling a single servo as part of a subsystem. It offers bounds, toggling capabilities, and exposes several tasks for delta or positional control.
