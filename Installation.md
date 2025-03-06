@@ -109,5 +109,41 @@ stable and are less likely to have runtime errors or bugs, with changes fully do
 >[!WARNING]
 >Your main TeamCode package should be `org.firstinspires.ftc.teamcode`, in order to ensure compatibility with the class loader and additional SDK features such as the Java to Blocks (myBlocks) interfaces. Standard FtcRobotController forks do not need to worry about this.
 
+# Using Sloth Load (Fast SDK deployment)
+BunyipsLib comes integrated with Dairy [Sloth](https://github.com/Dairy-Foundation/Sloth), a runtime for Dairy Sinister 2.0. Many features of Sinister are used internally by BunyipsLib, but Sloth allows dynamic loading of the SDK modules to assist in build times.
+
+Many programmers know the struggle of waiting for Gradle to execute, and one of the primary benefits of Sloth is that this installation time is now cut down to **around 2 seconds** for a full deployment. Sloth also supports keeping changes across power cycles.
+
+>[!IMPORTANT]
+>For maximum reliability, a full standard build should be performed to eliminate any risk of unexpected bugs in the hot-reloading module. A general tip is to do this at the end of your debugging session with the robot, or before it goes into competition.
+
+Using Sloth Load in BunyipsLib simply requires you to add the Load Plugin and Gradle configuration. For standard SDK projects, use the installation instructions [here](https://github.com/Dairy-Foundation/Sloth#load-plugin).
+
+For projects such as the MBHS Student Robotics Club [BunyipsFTC](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC), you can follow this quick list, or follow the [official instructions here](https://github.com/Dairy-Foundation/Sloth#load-plugin):
+1. Add this segment to your robot module's `build.gradle`
+```groovy
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url "https://repo.dairy.foundation/releases" }
+    }
+    dependencies { classpath "dev.frozenmilk:Load:0.1.0" }
+}
+apply plugin: "dev.frozenmilk.sinister.sloth.load"
+```
+2. Gradle sync and perform a standard build to your robot
+3. Add a new build configuration in the top menu with the robot selector
+4. Select Gradle, give it a name (such as `Load Robot`, Robot can be your module name)
+5. Set the run target to `:Robot:deploySloth` (or whatever your module name is, such as `Proto`, `Vance`, `Joker`, etc.)
+6. Apply and select your standard build configuration (Android App/`Robot`, etc.)
+7. Under Before launch at the bottom, click the plus and add a Run Gradle task
+8. In the Gradle project type `:Robot` (use your module name)
+9. Set Tasks field to `removeSlothRemote`
+10. Click OK and use the up arrow to move the Run Gradle task you just made above `Gradle-aware Make`
+11. You're done. You can deploy via Sloth Load by running this Gradle task you just made.
+
+>[!NOTE]
+>Sloth Load will hot-reload any changes made inside your robot module. It will not fast-reload any changes you make to BunyipsLib; a conventional install will be required. Changing BunyipsLib code and performing a fast-reload with dependencies on changed code will result in undefined/crashing behaviour.
+
 # What's next?
 Once you've installed BunyipsLib, start looking at the various [paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) related to using BunyipsLib, as well as how to [configure your robot](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration).
