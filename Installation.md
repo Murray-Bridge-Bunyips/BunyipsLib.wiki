@@ -16,7 +16,7 @@ tested with and will have the most compatibility. Generally, this is the latest 
    run `git submodule add https://github.com/Murray-Bridge-Bunyips/BunyipsLib`, which should clone
    and create a new BunyipsLib folder with the source code.<br><br>
 2. **Adding dependencies**  
-   BunyipsLib depends on RoadRunner, FtcDashboard, and Kotlin (plus Dairy classpath/ref utilities). These tools make development faster and are legal FTC tools.  
+   BunyipsLib depends on RoadRunner, FtcDashboard, Dairy Sloth, and Kotlin. These tools make development faster and are legal FTC tools.  
    You will first need to install *Kotlin v1.9.20*, alongside Dokka which is used for generating documentation.
    To do this, go to your copy of the FtcRobotController project, and open the top-level `build.gradle` file. Copy in the lines that are modified in the snippet below between the `buildscript` braces. Append these properties to their appropriate area.
 ```gradle
@@ -38,12 +38,12 @@ After you've done this, go to your `build.dependencies.gradle` file located in y
 directory and paste the following dependencies in the `dependencies {}` block:
 
 ```gradle
-implementation "com.acmerobotics.roadrunner:ftc:0.1.20" // non-final for bunyipslib 7.0.0 due to release in progress (TODO: update)
+implementation "dev.frozenmilk.sinister:Sloth:0.1.0"
 implementation "com.acmerobotics.roadrunner:core:1.0.1"
-implementation "com.acmerobotics.roadrunner:actions:1.0.1"
-implementation "com.acmerobotics.dashboard:dashboard:0.4.16"
-implementation "dev.frozenmilk:Sinister:1.0.0"
-implementation "dev.frozenmilk.dairy:Util:1.1.0"
+implementation "com.acmerobotics.slothboard:dashboard:0.1.1+0.4.16"
+implementation("com.acmerobotics.roadrunner:ftc:0.1.20") { // TODO: version not final currently, see bunyipslib issue #107
+    exclude group: "com.acmerobotics.dashboard"
+}
 ```
 
 Finally, add these to the top `repositories {}` block in the same file:
@@ -54,7 +54,7 @@ maven { url = 'https://repo.dairy.foundation/releases' }
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/dd1705477183c92397871fce038177ea3a467ea4/build.dependencies.gradle)
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/705a6becdd20f2fd53d4f1008f9ad45fc13cd44e/build.dependencies.gradle)
 
 >[!NOTE]
 >For BunyipsLib <5.0.0 - ≥5.1.0 that PhotonFTC is a dependency, so this can be omitted if you don't wish to use it. (Photon is now optionally defined at your user-level OpModes, due to volatility).
