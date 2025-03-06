@@ -1,5 +1,5 @@
 >[!NOTE]
->[BunyipsFTC](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC) users (members of the MBHS Student Robotics Club), BunyipsLib is already installed into the BunyipsFTC repo. All you need to do is create a new Gradle configuration for your robot by following the steps [here](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/00b2cb5023f2208f236757a5b6a98b1135684ade/TeamCode/Common/src/main/java/au/edu/sa/mbhs/studentrobotics/common/README.md). Other repositories should follow the installation instructions.
+>[BunyipsFTC](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC) users (members of the MBHS Student Robotics Club), BunyipsLib is already installed into the BunyipsFTC repo. All you need to do is create a new Gradle configuration for your robot by following the steps [here](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/63c052b95a4ebb2d6af2bf7e1e4e0ff03da7484e/TeamCode/Common/src/main/java/org/firstinspires/ftc/teamcode/common/README.md#making-a-new-robot). Other repositories should follow the installation instructions.
 
 BunyipsLib is distributed via a `git submodule`. This allows for direct source code modification by
 you, as BunyipsLib should work harmoniously with your codebase.
@@ -105,6 +105,9 @@ using `git checkout <tag>`
 and available in the [Releases](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/releases/) section. These versions
 are more
 stable and are less likely to have runtime errors or bugs, with changes fully documented.
+
+>[!WARNING]
+>Your main TeamCode package should be `org.firstinspires.ftc.teamcode`, in order to ensure compatibility with the class loader and additional SDK features such as the Java to Blocks (myBlocks) interfaces. Standard FtcRobotController forks do not need to worry about this.
 
 # What's next?
 Once you've installed BunyipsLib, start looking at the various [paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) related to using BunyipsLib, as well as how to [configure your robot](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration).
