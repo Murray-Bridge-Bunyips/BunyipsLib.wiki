@@ -208,7 +208,7 @@ public static final ElectricCharge MilliampHour = Milli(AmpHour);
 # Classpath scanning
 BunyipsLib with the assistance of Dairy Sinister can perform classpath scanning. Classpath scanning allows programs at runtime to know what classes are present in the APK, and through reflection, classes at runtime can modify and hook into behaviours.
 
-You can read the official documentation for Sinister [here](https://docs.dairy.foundation/Sinister/overview). However, you likely won't interact directly with BunyipsLib's classpath scanning utilities, so reading these docs are not necessary.
+You likely won't interact directly with the classpath scanning utilities, which include functions such as the `Scanner` and `@Preload `/`@Pinned` annotations. These delve into more advanced topics available as part of Sinister's runtime, [Sloth](https://github.com/Dairy-Foundation/Sloth), which is not covered in this wiki. Most needs for classpath scanning are readily implemented via the `@Hook`, or at most by using Sloth's `AppHookFilter`.
 
 ## Static OpMode getter
 The `BunyipsLib` class provides access to the OpMode via a singleton pattern, `BunyipsLib.getOpMode()`, which can be used to access the currently running `OpMode` from anywhere. This plays hand-in-hand with the `BunyipsOpMode.getInstance()` method, which is a static accessor to the currently running `BunyipsOpMode`.
