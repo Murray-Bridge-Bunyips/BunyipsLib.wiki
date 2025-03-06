@@ -140,7 +140,7 @@ apply plugin: "dev.frozenmilk.sinister.sloth.load"
 8. In the Gradle project type `:Robot` (use your module name)
 9. Set Tasks field to `removeSlothRemote`
 10. Click OK and use the up arrow to move the Run Gradle task you just made above `Gradle-aware Make`
-11. You're done. You can deploy via Sloth Load by running this Gradle task you just made.
+11. You're done. You can deploy via Sloth Load by running this Gradle task you just made, but ensure to perform a full build before using Sloth Load. If something goes wrong, try another full build install as some files may not have made their way to the robot.
 
 >[!NOTE]
 >Sloth Load will hot-reload any changes made inside your robot module. It will not fast-reload any changes you make to BunyipsLib; a conventional install will be required. Changing BunyipsLib code and performing a fast-reload with dependencies on changed code will result in undefined/crashing behaviour.
