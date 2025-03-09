@@ -135,11 +135,11 @@ apply plugin: "dev.frozenmilk.sinister.sloth.load"
 3. Add a new build configuration in the top menu with the robot selector
 4. Select Gradle, give it a name (such as `Robot (Sloth Load)`, Robot being your module name such as `Proto`, `Vance`, `Joker`, etc.)
 5. Set the run target to `:Robot:deploySloth` (use your module name instead of Robot)
-6. Save this new configuration (Note: You can save this configuration as a project file in the top right for it to sync on GitHub for others)
+6. Save this new configuration, note you can save this configuration as a project file in the top right for it to sync on GitHub for others (recommended)
 7. Apply and select your standard build configuration (Android App/`Robot`, etc.)
 8. Under Before launch at the bottom, click the plus and add a Run Gradle task
-9. In the Gradle project type `:Robot` (use your module name)
-10. Set Tasks field to `removeSlothRemote`
+9. In the Gradle project type `:Robot` (use your module name) and select the first suggestion
+10. Set the Tasks field to `removeSlothRemote`
 11. Click OK and use the up arrow to move the Run Gradle task you just made above `Gradle-aware Make`
 12. You're done. You can deploy via Sloth Load by running this Gradle task you just made, but ensure to perform a full build before using Sloth Load. If something goes wrong, try another full build install as some files may not have made their way to the robot.
 
