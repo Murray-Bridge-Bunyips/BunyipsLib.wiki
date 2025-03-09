@@ -392,7 +392,7 @@ The exceptions handler is used internally across BunyipsLib, in places such as `
 If an exception is caught with this handler, it is swallowed and logged to Logcat via `Dbg.error()` (and `Dbg.sendStackTrace()`, an implementation of `error`), and also logged to an error-out. This error-out for BunyipsLib implementations is the Driver Station telemetry log, which will show up at the very bottom of your telemetry.
 
 >[!IMPORTANT]
->`Exceptions` will **NOT** catch `InterruptedException`, `ForceStopException`, `Error` instances, or the BunyipsLib `EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `EmergencyStop` which `Exceptions` will not swallow.
+>`Exceptions` will **NOT** catch `InterruptedException`, `ForceStopException`, `Error` instances, or the `Exceptions.EmergencyStop`. If you want to terminate an OpMode immediately, you can throw a new `Exceptions.EmergencyStop` which `Exceptions` will not swallow.
 
 There is no setup you need to do to use the catch-all handler using all BunyipsLib utilities. If you'd like to use it manually for finer-grain exception control, you can use one of two ways:
 ```java
