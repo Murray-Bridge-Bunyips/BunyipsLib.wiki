@@ -29,7 +29,7 @@ buildscript {
    }
 }
 ```
-Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/00b2cb5023f2208f236757a5b6a98b1135684ade/build.gradle).
+Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/00b2cb5023f2208f236757a5b6a98b1135684ade/build.gradle). Note that this will install Kotlin on a global scope, meaning you can use Kotlin in user code too with the above dependency setup.
 
 >[!IMPORTANT]
 >These installation instructions are for BunyipsLib v7.x.x. Older versions contain different dependencies which are noted below.
@@ -54,10 +54,10 @@ maven { url = 'https://repo.dairy.foundation/releases' }
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/705a6becdd20f2fd53d4f1008f9ad45fc13cd44e/build.dependencies.gradle)
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/b465fb0e421aababa3e517b6c6249dece86a5f2f/build.dependencies.gradle)
 
 >[!NOTE]
->For BunyipsLib <5.0.0 - ≥5.1.0 that PhotonFTC is a dependency, so this can be omitted if you don't wish to use it. (Photon is now optionally defined at your user-level OpModes, due to volatility).
+>For BunyipsLib <5.0.0 - ≥5.1.0 note that PhotonFTC is a dependency, so the annotation can be removed from `BunyipsOpMode` if you don't wish to use it. (Photon is now optionally defined at your user-level OpModes, due to severe bugs and since the project is [now archived](https://github.com/Eeshwar-Krishnan/PhotonFTC). The last stable version of Photon is version v3.0.1-ALPHA).
 
 >[!NOTE]
 >For pre-BunyipsLib v7.0.0, the `build.dependencies.gradle` file uses different dependencies. You can find the correct dependencies [here.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/7c903e48af2adab1dee11a02bfe0c84408bdff71/build.dependencies.gradle)
