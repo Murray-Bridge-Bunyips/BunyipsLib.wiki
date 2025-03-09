@@ -480,7 +480,7 @@ Several modified external programs exist that accompany BunyipsLib to accelerate
 >[!IMPORTANT]
 >Many additional external tools that are not mentioned here exist that can improve the developer experience. These include programs such as EOCV-Sim/PaperVision for vision, XML configuration generators, and other useful programs.
 >
->It may be the case that any code (for example, exports from EOCV-Sim) needs modification to conform to the BunyipsLib API (such as using a `Processor` with a data-type that provides contour/etc. data), which is something you should know how to do when using other programs.
+>It may be the case that any provided code (for example, exports from EOCV-Sim) needs modification to conform to the BunyipsLib API (such as using a `Processor` with a data-type that provides contour/etc. data), which is something you should know how to do when using other programs.
 
 ## [RoadRunner MeepMeep Path Visualiser](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/blob/ccb8e378e5a5ea48c6b801581efeb8de9d631976/MeepMeep/src/main/java/au/edu/sa/mbhs/studentrobotics/bunyipslib/roadrunner/meepmeep/MeepMeepRunner.java)
 >From https://github.com/acmerobotics/MeepMeep
