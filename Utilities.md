@@ -474,8 +474,8 @@ filter.calculate(absoluteModel, sensorReading);
 // or filter.calculateFromDelta(modelIncrement, sensorReading);
 ```
 
-# External programs
-Several external programs exist that accompany BunyipsLib to accelerate development. These programs are forked to be compatible with BunyipsLib syntax and paradigms, described here in order of usefulness:
+# BunyipsLib-optimised external programs
+Several modified external programs exist that accompany BunyipsLib to accelerate development. These programs are forked to be compatible with BunyipsLib syntax and paradigms, described here in order of usefulness:
 ## [RoadRunner MeepMeep Path Visualiser](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/blob/ccb8e378e5a5ea48c6b801581efeb8de9d631976/MeepMeep/src/main/java/au/edu/sa/mbhs/studentrobotics/bunyipslib/roadrunner/meepmeep/MeepMeepRunner.java)
 >From https://github.com/acmerobotics/MeepMeep
 
@@ -508,3 +508,6 @@ Used for sanity tests of BunyipsLib and robot operation, a virtual robot is avai
 </div>
 
 Instructions on how to port over later versions of BunyipsLib are available in [this README](https://github.com/Murray-Bridge-Bunyips/BunyipsLib_VirtualRobot/blob/master/TeamCode/src/au/edu/sa/mbhs/studentrobotics/readme.md). This is usually done through the IntelliJ Patch system whenever new changes to main BunyipsLib are made.
+
+>[!IMPORTANT]
+>There are many additional external tools that exist which can improve the development experience. These include programs such as EOCV-Sim and PaperVision for vision, XML configuration generators, and other useful programs. It may be the case that any code (for example, exports from EOCV-Sim) needs modification to conform to the BunyipsLib API (such as using a `Processor` with a data-type that provides contour/etc. data).
