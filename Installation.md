@@ -41,7 +41,7 @@ directory and paste the following dependencies in the `dependencies {}` block:
 implementation "dev.frozenmilk.sinister:Sloth:0.1.0"
 implementation "com.acmerobotics.roadrunner:core:1.0.1"
 implementation "com.acmerobotics.slothboard:dashboard:0.1.1+0.4.16"
-implementation("com.acmerobotics.roadrunner:ftc:0.1.20") { // TODO: version not final currently, see bunyipslib issue #107
+implementation("com.acmerobotics.roadrunner:ftc:0.1.21") {
     exclude group: "com.acmerobotics.dashboard"
 }
 ```
