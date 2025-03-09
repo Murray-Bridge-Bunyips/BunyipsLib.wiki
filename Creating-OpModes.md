@@ -168,7 +168,7 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
 ## Standard TeleOp
 This example is an extract from an INTO THE DEEP robot. It uses a command-based paradigm and subsystem definition at the RobotConfig, following the best ways to construct an OpMode for TeleOp.
 ```java
-package au.edu.sa.mbhs.studentrobotics.ftc22407.vance.teleop;
+package org.firstinspires.ftc.teamcode.teleop;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
