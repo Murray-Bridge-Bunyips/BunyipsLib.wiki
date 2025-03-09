@@ -16,7 +16,6 @@ There also exists some utility OpModes that can be used but are not designed for
 | ColourTunerOpMode | Yes | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad
 | ResetEncoders | No | Software resets all motor encoders on the robot back to 0 | Manual homing of all arms pre-OpMode
 | ResetLastKnowns | No | Clears the `Storage.memory().lastKnownPosition` field | Clearing any transient state of last known position
-| ResetRobotControllerLights | No | Resets the Robot Controller lights that may have been set by an OpMode | Automatic resets not possible due to lockout of Lynx devices on OpMode shutdown
 
 # Creating a simple TeleOp
 To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example *hardware-only* robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
