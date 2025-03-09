@@ -136,7 +136,7 @@ apply plugin: "dev.frozenmilk.sinister.sloth.load"
 4. Select Gradle, give it a name (such as `Robot (Sloth Load)`, Robot being your module name such as `Proto`, `Vance`, `Joker`, etc.)
 5. Set the run target to `:Robot:deploySloth` (use your module name instead of Robot)
 6. Save this new configuration, note you can save this configuration as a project file in the top right for it to sync on GitHub for others (recommended)
-7. Apply and select your standard build configuration (Android App/`Robot`, etc.)
+7. Apply and select your standard build configuration (`Android App/Robot`, etc.)
 8. Under Before launch at the bottom, click the plus and add a Run Gradle task
 9. In the Gradle project type `:Robot` (use your module name) and select the first suggestion
 10. Set the Tasks field to `removeSlothRemote`
