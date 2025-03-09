@@ -174,14 +174,15 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.CommandBasedBunyipsOpMode;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.UserSelection;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.executables.UserSelection;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.UnaryFunction;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.HolonomicVectorDriveTask;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.util.Threads;
-import au.edu.sa.mbhs.studentrobotics.ftc22407.vance.Vance;
-import au.edu.sa.mbhs.studentrobotics.ftc22407.vance.tasks.TransferSample;
+
+import org.firstinspires.ftc.teamcode.Vance;
+import org.firstinspires.ftc.teamcode.tasks.TransferSample;
 
 /**
  * TeleOp for Vance.
