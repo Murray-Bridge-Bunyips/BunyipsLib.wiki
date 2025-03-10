@@ -184,6 +184,15 @@ Another optimisation is a library called *Photon*, which can be integrated by fo
 >Photon is extremely buggy and not recommended for stable use. Photon may cause servos to not function while the library is active, and may cause motors to behave erratically. It is recommended to not use Photon in any official capacity.
 
 # Output
+## Robot Controller Lights
+The Control and Expansion Hub have a singular Status LED attached to them. This light blinks in correspondence with the connection and voltage condition of the robot.
+
+BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and other BunyipsLib-integrated OpModes, to provide safety warnings to others around and working with the robot. This adds functionality very similar to the FRC _Robot Signal Light_.
+
+>[!NOTE]
+>The standard REV Status LED Blink Codes are listed [here](https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes). These blink codes, notably ones for low voltage override the custom blink patterns as defined in BunyipsLib.
+
+
 ## FtcDashboard
 FtcDashboard is an external dependency used within BunyipsLib to accelerate development. It is essential in the operation of several systems, including RoadRunner tuning, live vision previews, field overlay, and live adjustment of variables.
 
