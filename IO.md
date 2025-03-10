@@ -192,6 +192,11 @@ BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and o
 >[!NOTE]
 >The standard REV Status LED Blink Codes are listed [here](https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes). These blink codes, notably ones for low voltage override the custom blink patterns as defined in BunyipsLib.
 
+| Light Pattern | Light Description | When | Status
+|----------|----------|----------|-----------|
+| _Standard_  | Blue or green, flashing or solid  | No OpMode is running | Standard [Status LED Blink Codes](https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes) are in effect. |
+| ![static_init](https://github.com/user-attachments/assets/c7e270fb-a6d6-4a04-9ed3-5aff69b3f137) | Solid cyan  | BunyipsOpMode | The robot is currently in `static_init`, initialising hardware and firing `onInit()`. This phase should not last long enough for it to be seen. |
+| Data 7   | Data 8   | Data 9   | Data 1    |
 
 ## FtcDashboard
 FtcDashboard is an external dependency used within BunyipsLib to accelerate development. It is essential in the operation of several systems, including RoadRunner tuning, live vision previews, field overlay, and live adjustment of variables.
