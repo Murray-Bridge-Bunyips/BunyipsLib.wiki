@@ -201,6 +201,8 @@ BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and o
 | ![ready_error](https://github.com/user-attachments/assets/25887d37-7999-4d49-9041-a921b969c181) | Solid yellow | BunyipsOpMode initialisation | The robot has completed initialisation and is waiting for the PLAY button to be pressed, but an exception was caught and handled during the initialisation routine. Check the Driver Station as this may be a gamepad zeroing fault (the DS will say "check gamepads") or programmer error. |
 | ![running](https://github.com/user-attachments/assets/46b661dd-9fcf-4617-809b-a4270ac5c62e) | Fast flashing green | BunyipsOpMode active loop | The robot is currently `running`. Do not interact with the robot while this pattern is displayed as all actuator command systems are live. |
 | ![finished](https://github.com/user-attachments/assets/e4dc5c4f-2410-49c0-8044-2df53250e101) | Solid light gray/white | BunyipsOpMode | The robot has `finished` execution via `finish()`. Hardware calls are actively inhibited at 2 Hz during this phase and the OpMode is awaiting STOP by the Driver Station. |
+| ![finished_nostop](https://github.com/user-attachments/assets/1906cc00-7144-4109-909d-4cca79b1758f) | Slow flashing light gray/white | BunyipsOpMode | The robot has `finished` execution via `finish()` and is no-oping until STOP. Hardware calls are not being inhibited during this time as the parameter to inhibit hardware was disabled by the programmer. |
+
 
 
 ## FtcDashboard
