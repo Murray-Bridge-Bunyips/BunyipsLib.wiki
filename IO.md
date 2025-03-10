@@ -204,8 +204,7 @@ BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and o
 | ![finished](https://github.com/user-attachments/assets/e4dc5c4f-2410-49c0-8044-2df53250e101) | Solid light gray/white | BunyipsOpMode | The robot has `finished` execution via `finish()`. Hardware calls are actively inhibited at 2 Hz during this phase and the OpMode is awaiting STOP by the Driver Station. |
 | ![finished_nostop](https://github.com/user-attachments/assets/1906cc00-7144-4109-909d-4cca79b1758f) | Slow flashing light gray/white | BunyipsOpMode | The robot has `finished` execution via `finish()` and is no-oping until STOP. Hardware calls are not being inhibited during this time as the parameter to inhibit hardware was disabled by the programmer. |
 | ![estop](https://github.com/user-attachments/assets/6e4f3b3e-8cc3-4315-b208-b6cf0c247d83) | Solid red | BunyipsOpMode | A critical uncaught exception has occurred where BunyipsOpMode has terminated execution. A stacktrace is available on the Driver Station and Logcat. |
-| ![hwt](https://github.com/user-attachments/assets/0517b8af-f47a-498c-b322-7834f1e71808) | Altn. green and light gray/white | HardwareTester, RoadRunnerTuningOpMode | Hardware Tester or RoadRunner tuning is active. Be warned, the motors and actuators may move at any time at the discretion of the operator. |
-
+| ![hwt](https://github.com/user-attachments/assets/0517b8af-f47a-498c-b322-7834f1e71808) | Altn. green and light gray/white | HardwareTester, RoadRunnerTuningOpMode | Hardware Tester or RoadRunner tuning is active. Motors and actuators may move at any time at the operator's discretion, and interfering can impact tuning accuracy. |
 
 ## FtcDashboard
 FtcDashboard is an external dependency used within BunyipsLib to accelerate development. It is essential in the operation of several systems, including RoadRunner tuning, live vision previews, field overlay, and live adjustment of variables.
