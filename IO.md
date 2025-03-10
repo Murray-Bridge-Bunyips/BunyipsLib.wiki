@@ -195,8 +195,8 @@ BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and o
 | Light Pattern | Light Description | When | Status
 |----------|----------|----------|-----------|
 | _Standard_  | Blue or green, flashing or solid  | No OpMode is running | Standard [Status LED Blink Codes](https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes) are in effect. |
-| ![static_init](https://github.com/user-attachments/assets/c7e270fb-a6d6-4a04-9ed3-5aff69b3f137) | Solid cyan  | BunyipsOpMode | The robot is currently in `static_init`, initialising hardware and firing `onInit()`. This phase should not last long enough for it to be seen. |
-| Data 7   | Data 8   | Data 9   | Data 1    |
+| ![static_init](https://github.com/user-attachments/assets/c7e270fb-a6d6-4a04-9ed3-5aff69b3f137) | Solid cyan  | BunyipsOpMode | The robot is currently in `static_init`, initialising hardware and firing `onInit()`. This phase should not last long enough for it to be seen. The robot is able to issue hardware commands but is unlikely. |
+| ![dynamic_init](https://github.com/user-attachments/assets/16051421-9a9a-4c86-8984-5546b65f1333) | Flashing cyan | BunyipsOpMode | The robot is currently in `dynamic_init`, running initialisation loops such as waiting for a `UserSelection` or doing some other work such as vision. The robot may move during this phase to home actuators and servos. |
 
 ## FtcDashboard
 FtcDashboard is an external dependency used within BunyipsLib to accelerate development. It is essential in the operation of several systems, including RoadRunner tuning, live vision previews, field overlay, and live adjustment of variables.
