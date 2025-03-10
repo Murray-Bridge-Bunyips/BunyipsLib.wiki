@@ -202,7 +202,7 @@ BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and o
 | ![running](https://github.com/user-attachments/assets/46b661dd-9fcf-4617-809b-a4270ac5c62e) | Fast flashing green | BunyipsOpMode active loop | The robot is currently `running`. Do not interact with the robot while this pattern is displayed as all actuator command systems are live. |
 | ![finished](https://github.com/user-attachments/assets/e4dc5c4f-2410-49c0-8044-2df53250e101) | Solid light gray/white | BunyipsOpMode | The robot has `finished` execution via `finish()`. Hardware calls are actively inhibited at 2 Hz during this phase and the OpMode is awaiting STOP by the Driver Station. |
 | ![finished_nostop](https://github.com/user-attachments/assets/1906cc00-7144-4109-909d-4cca79b1758f) | Slow flashing light gray/white | BunyipsOpMode | The robot has `finished` execution via `finish()` and is no-oping until STOP. Hardware calls are not being inhibited during this time as the parameter to inhibit hardware was disabled by the programmer. |
-
+| ![estop](https://github.com/user-attachments/assets/6e4f3b3e-8cc3-4315-b208-b6cf0c247d83) | Solid red | BunyipsOpMode | A critical uncaught exception has occurred where BunyipsOpMode has terminated execution. A stacktrace is available on the Driver Station and Logcat. | 
 
 
 ## FtcDashboard
