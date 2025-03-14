@@ -267,7 +267,7 @@ To assign a "dependency" to a task, simply call `task.on(BunyipsSubsystem, boole
 Default tasks do not count as conflicts and will always be overridden.
 
 >[!IMPORTANT]
->Task groups/task compositions cannot be assigned to subsystems. This is because they will execute independently and recursively call `execute()`, assigning the internal tasks to their respective subsystem. A Driver Station warning will be issued if `on()` is called for a composite task, which includes all task groups, `DeferredTask`, and others.
+>Task groups/task compositions cannot be assigned to subsystems. This is because they will execute independently and recursively call `execute()`, assigning the internal tasks to their respective subsystem if possible. A Driver Station warning will be issued if `on()` is called for a composite task, which includes all task groups, `DeferredTask`, and others.
 
 >[!TIP]
 >As described earlier, many built-in tasks exist in the `tasks` field on most subsystems! The most popular example is the `HoldableActuator` and the `holdableActuator.tasks.home()` task. Note that RoadRunner trajectories are also tasks!
