@@ -31,7 +31,7 @@ Subsystems are the basic unit of robot organisation in the task-based paradigm. 
 
 Subsystems encapsulate this hardware, “hiding” it from the rest of the robot code (e.g. tasks and public methods) and restricting access to it except through the subsystem’s public methods. Restricting the access in this way provides a single convenient place for code that might otherwise be duplicated in multiple places (such as scaling motor outputs or checking limit switches) if the subsystem internals were exposed. It also allows changes to the specific details of how the subsystem works (the “implementation”) to be isolated from the rest of robot code, making it far easier to make substantial changes if/when the design constraints change.
 
-Subsystems can be associated with “default tasks” that will be automatically scheduled when no other task is currently using the subsystem. 
+Subsystems can be associated with “default tasks” that will be automatically scheduled when no other task is currently using the subsystem. This is explained in more detail with [task interactions with subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms).
 
 This is useful for continuous “background” actions such as controlling the robot drive, or keeping an arm held at a setpoint. Similar functionality can be achieved in the subsystem’s `periodic()` method, which is run once per run of the subsystem's `update()` method; programmers should try to be consistent within their codebase about which functionality is achieved through either of these methods. Subsystems are represented in BunyipsLib by the BunyipsSubsystem interface.
 
