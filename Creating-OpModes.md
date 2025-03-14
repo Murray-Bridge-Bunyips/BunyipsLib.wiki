@@ -202,17 +202,15 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
     protected void onInitialise() {
         robot.init();
 
-        // Allow the user to select whether they want Field Centric at init (default yes)
-        Threads.start("sel", new UserSelection<>((m) -> {
-            if (m == null) {
-                FC = true;
-                return;
-            }
-            FC = m.equals("FIELD-CENTRIC");
-        }, "FIELD-CENTRIC", "ROBOT-CENTRIC"));
+        // Allow the user to select whether they want Field Centric at init (default yes if the selection fails where m is null)
+        UserSelection<String> sel = new UserSelection<>(m -> FC = m == null || m.equals("FIELD-CENTRIC"), "FIELD-CENTRIC", "ROBOT-CENTRIC");
+        // Begin the selection asynchronously
+        Threads.start("sel", sel);
+        // Let BunyipsOpMode know about the thread status with an init-task
         setInitTask(Task.task().isFinished(() -> !Threads.isRunning("sel"))); // Can also use the init branch here to start the thread
         // setInitTask(Task.waitFor(() -> !Threads.isRunning("sel")); // Alternatively
-
+        
+        // Analog sticks will be interpreted with the function f(x)=x^2*sgn(x)
         gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
     }
 
