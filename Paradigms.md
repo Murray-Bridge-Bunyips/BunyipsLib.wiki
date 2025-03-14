@@ -269,7 +269,9 @@ As mentioned previously for integrated tasks on subsystems via the `tasks` field
 This is because default tasks do not count as conflicts and will always be overridden.
 
 >[!IMPORTANT]
->Task groups/task compositions cannot be assigned to subsystems. This is because they will execute independently and recursively call `execute()`, assigning the internal tasks to their respective subsystem if possible. A Driver Station warning will be issued if `on()` is called for a composite task, which includes all task groups, `DeferredTask`, and others.
+>Task groups/task compositions cannot be assigned to subsystems. This is because they will execute independently and recursively call `execute()`, assigning the internal tasks to their respective subsystem if possible.
+>
+>A Driver Station warning will be issued if `on()` is called for a composite task, which includes all task groups, `DeferredTask`, and others.
 
 When a subsystem is not running a scheduled task, the default task will be running. A default task is like any other task but is performing some continuous action such as holding a position.
 
