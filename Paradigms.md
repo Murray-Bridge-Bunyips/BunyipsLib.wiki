@@ -264,6 +264,8 @@ Each `BunyipsSubsystem` is given one task which it may "own" at any time, as wel
 
 To assign a "dependency" to a task, simply call `task.on(BunyipsSubsystem, boolean)`, where the first argument is the subsystem and the second argument is conflict behaviour. If the boolean is set to true, any existing task currently running on the subsystem will be cancelled with `finishNow()`, and the new task will take the spot. If false, which is the default, the new task will not be scheduled and the currently scheduled task will continue execution.
 
+Default tasks do not count as conflicts and will always be overridden.
+
 >[!TIP]
 >As many tasks are common to use on a single subsystem, many built-in tasks exist by accessing the `tasks` field on most subsystems! The most popular example is the `HoldableActuator` and the `holdableActuator.tasks.home()` task. Note that RoadRunner trajectories are also tasks!
 
