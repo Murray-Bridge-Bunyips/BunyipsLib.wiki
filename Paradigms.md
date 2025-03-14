@@ -128,7 +128,7 @@ Individual tasks are capable of accomplishing a large variety of robot functions
 
 As the name suggests, task groups are combinations of multiple tasks. The act of combining multiple objects (such as tasks) into a bigger object is known as composition. Task groups compose multiple tasks into a composite task. This allows code to be kept much cleaner and simpler, as the individual component tasks may be written independently of the code that combines them, greatly reducing the amount of complexity at any given step of the process.
 
-Most importantly, however, task groups are themselves tasks - they implement `Task`. This allows task groups to be recursively composed - that is, a task group may contain other task groups as components.
+Most importantly, however, task groups are themselves tasks - they extend `Task`. This allows task groups to be recursively composed - that is, a task group may contain other task groups as components.
 
 Since the subsystem task attachment system is designed to hold a one-to-one relationship, Task groups *cannot* be attached to subsystems. The tasks that internally compose a Task group will instead be attached to subsystems as they are executed, as per the implementation of the Scheduler. Users must take care in commanding the same subsystem to perform multiple tasks.
 
@@ -249,6 +249,37 @@ b.execute(); // time = 1s
 ```
 
 Several other utility methods exist on the `Task` class to compose the task to include wait durations (`after`), minimum execution duration (`forAtLeast`), and other useful compositions. Review the `Task` class methods and accompanying Javadoc to see options.
+
+## Interactions with subsystems
+Tasks often have to access subsystems to carry out the actions they are defined to do.
+
+A problem quickly arises if tasks are to be set in a scheduled manner, where two different tasks try to access a single subsystem. This causes erratic hardware access as the actuators attempt to accept commands from two sources.
+
+The dependency system is integrated into every task and paired with execution of a task via the `execute()` method.
+
+Each `BunyipsSubsystem` is given one task which it may "own" at any time, as well as a default task to run continuously when it is not given a task to "own". As the subsystem updates through `update()`, the task attached to it will also be updated with one cycle of `run()`.
+
+>[!IMPORTANT]
+>The `execute()` method is actually a proxy for `run()`, which will attempt to schedule the task onto the subsystem for the subsystem to call `run()` when possible!
+
+To assign a "dependency" to a task, simply call `task.on(BunyipsSubsystem, boolean)`, where the first argument is the subsystem and the second argument is conflict behaviour. If the boolean is set to true, any existing task currently running on the subsystem will be cancelled with `finishNow()`, and the new task will take the spot. If false, which is the default, the new task will not be scheduled and the currently scheduled task will continue execution.
+
+>[!TIP]
+>As many tasks are common to use on a single subsystem, many built-in tasks exist by accessing the `tasks` field on most subsystems! The most popular example is the `HoldableActuator` and the `holdableActuator.tasks.home()` task. Note that RoadRunner trajectories are also tasks!
+
+When a subsystem is not running a scheduled task, the default task will be running. A default task is like any other task but is performing some continuous action such as holding a position.
+
+>[!WARNING]
+>Default tasks, when assigned, should never finish! This means if `poll()` is called on the task, it should never return true.
+
+To assign a default task to a subsystem, either call `subsystem.setDefaultTask(...)` or `task.setAsDefaultTask()`.
+
+>[!CAUTION]
+>`task.setAsDefaultTask()` cannot be called if there is no set dependency on the task as set by `on`! However, this utility method is handy when assigning scheduler binds, as often using the integrated tasks means `on` has been automatically called for you.
+>```java
+>robot.subsystem.setDefaultTask(robot.subsystem.tasks.someTask()); // This works but repeats robot.subsystem which can get mixed up
+>robot.subsystems.task.someTask().setAsDefaultTask(); // This is recommended, as this task is an internal task that calls `on(this, true)` 
+>```
 
 # Scheduling
 BunyipsLib exposes three primary OpMode-related paradigms that can be used to construct OpModes. These paradigms link with other elements of the library, including the alternative base OpMode types which support a contextual environment for `Task` instance to run.
