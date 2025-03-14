@@ -150,8 +150,9 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
                 .run(claws.tasks.toggleRight());
 
         // Defines default tasks that will run on the appropriate subsystem when no other task needs to run on this subsystem.
-        arm.setDefaultTask(arm.tasks.control(() -> -gamepad2.lsy));
-        drive.setDefaultTask(new HolonomicDriveTask(gamepad1, drive));
+        arm.tasks.control(() -> -gamepad2.lsy).setAsDefaultTask();
+        // ... which is syntactic sugar for the following: arm.setDefaultTask(arm.tasks.control(() -> -gamepad2.lsy));
+        new HolonomicDriveTask(gamepad1, drive).setAsDefaultTask();
     }
 
     // periodic() is similar to the activeLoop(), allowing you to integrate any other constant loop code as well without being limited
@@ -231,12 +232,14 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
                 .run(new TransferSample(robot.verticalLift, robot.horizontalLift, robot.clawRotator, robot.basketRotator, robot.claws, true));
 
         HolonomicVectorDriveTask hvdt = new HolonomicVectorDriveTask(gamepad1, robot.drive).withFieldCentric(() -> FC));
-        robot.drive.setDefaultTask(hvdt);
+        robot.drive.setDefaultTask(hvdt); // alternatively hvdt.setAsDefaultTask();
         driver().whenPressed(Controls.A)
                 .run("Reset FC Offset", () -> hvdt.resetFieldCentricOrigin(robot.drive.getPose()));
 
-        robot.verticalLift.setDefaultTask(robot.verticalLift.tasks.control(() -> -gamepad2.rsy));
-        robot.horizontalLift.setDefaultTask(robot.horizontalLift.tasks.control(() -> -gamepad2.lsy));
+        robot.verticalLift.tasks.control(() -> -gamepad2.rsy).setAsDefaultTask();
+        robot.horizontalLift.tasks.control(() -> -gamepad2.lsy).setAsDefaultTask();
+        // remember: these are syntactic sugar methods for robot.verticalLift.setDefaultTask(robot.verticalLift.tasks.control(() -> -gamepad2.rsy)); and vice versa.
+        // using setAsDefaultTask() helps avoid double referencing but is only available sometimes where the task has called `on` for you internally
     }
 }
 ```
