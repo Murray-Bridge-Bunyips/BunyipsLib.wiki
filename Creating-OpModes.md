@@ -203,7 +203,11 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
         robot.init();
 
         // Allow the user to select whether they want Field Centric at init (default yes if the selection fails where m is null)
-        UserSelection<String> sel = new UserSelection<>(m -> FC = m == null || m.equals("FIELD-CENTRIC"), "FIELD-CENTRIC", "ROBOT-CENTRIC");
+        UserSelection<String> sel = new UserSelection<>(
+                 m -> FC = m == null || m.equals("FIELD-CENTRIC"), // callback
+                 "FIELD-CENTRIC", // option 1
+                 "ROBOT-CENTRIC" // option 2
+        );
         // Begin the selection asynchronously
         Threads.start("sel", sel);
         // Let BunyipsOpMode know about the thread status with an init-task
