@@ -264,13 +264,12 @@ Each `BunyipsSubsystem` is given one task which it may "own" at any time, as wel
 
 To assign a "dependency" to a task, simply call `task.on(BunyipsSubsystem, boolean)`, where the first argument is the subsystem and the second argument is conflict behaviour. If the boolean is set to true, any existing task currently running on the subsystem will be cancelled with `finishNow()`, and the new task will take the spot. If false, which is the default, the new task will not be scheduled and the currently scheduled task will continue execution.
 
+As mentioned previously for integrated tasks on subsystems via the `tasks` field, all of these tasks internally call `on(this, true)`, meaning they can be used freely and know which subsystem to run on. Setting a task as a default task is equivalent to running `on(this, false)`.
+
 Default tasks do not count as conflicts and will always be overridden.
 
 >[!IMPORTANT]
 >Task groups/task compositions cannot be assigned to subsystems. This is because they will execute independently and recursively call `execute()`, assigning the internal tasks to their respective subsystem if possible. A Driver Station warning will be issued if `on()` is called for a composite task, which includes all task groups, `DeferredTask`, and others.
-
->[!TIP]
->As described earlier, many built-in tasks exist in the `tasks` field on most subsystems! The most popular example is the `HoldableActuator` and the `holdableActuator.tasks.home()` task. Note that RoadRunner trajectories are also tasks!
 
 When a subsystem is not running a scheduled task, the default task will be running. A default task is like any other task but is performing some continuous action such as holding a position.
 
