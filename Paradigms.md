@@ -278,7 +278,7 @@ To assign a default task to a subsystem, either call `subsystem.setDefaultTask(.
 >`task.setAsDefaultTask()` cannot be called if there is no set dependency on the task as set by `on`! However, this utility method is handy when assigning scheduler binds, as often using the integrated tasks means `on` has been automatically called for you.
 >```java
 >robot.subsystem.setDefaultTask(robot.subsystem.tasks.someTask()); // This works but repeats robot.subsystem which can get mixed up
->robot.subsystems.task.someTask().setAsDefaultTask(); // This is recommended, as this task is an internal task that calls `on(this, true)` 
+>robot.subsystems.tasks.someTask().setAsDefaultTask(); // This is recommended, as this task is an internal task that calls `on(this, true)` 
 >```
 
 # Scheduling
