@@ -272,7 +272,7 @@ Default tasks do not count as conflicts and will always be overridden.
 When a subsystem is not running a scheduled task, the default task will be running. A default task is like any other task but is performing some continuous action such as holding a position.
 
 >[!WARNING]
->Default tasks, when assigned, should never finish! This means if `poll()` is called on the task, it should never return true.
+>Default tasks, when assigned, should never finish! This means if `poll()` is called on the task, it should never return true. A fatal exception will be thrown otherwise.
 
 To assign a default task to a subsystem, either call `subsystem.setDefaultTask(...)` or `task.setAsDefaultTask()`.
 
