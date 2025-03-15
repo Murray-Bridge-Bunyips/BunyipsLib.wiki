@@ -282,7 +282,7 @@ The measured value includes the inevitable strafing slip (previous versions comp
 ###### Goal: determine `MotionProfile` fields `kS` and `kV` empirically
 This routine slowly increases the forward power given to the robot and measures the forward velocity over time to calculate the static and velocity feedforward parameters (kS and kV, respectively). By default, the power will increase by 0.1 each second until it reaches 0.9.
 
-Place your robot on the tiles with as much distance in front of it as possible. **Start the OpMode and press stop immediately when the robot nears the edge of the tile.** Don’t expect anything to be displayed in telemetry. All data collected is saved to a file for further analysis.
+Place your robot on the tiles with as much distance in front of it as possible. **Start the OpMode and press stop immediately when the robot nears the edge of the field.** Don’t expect anything to be displayed in telemetry. All data collected is saved to a file for further analysis.
 
 >[!WARNING]
 >This OpMode does not terminate on its own, so be sure to press STOP when there is no more room! The longer the logger runs for, the more accurate the regression will be.
