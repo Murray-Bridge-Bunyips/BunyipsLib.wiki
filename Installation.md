@@ -40,7 +40,7 @@ directory and paste the following dependencies in the `dependencies {}` block:
 ```gradle
 implementation "dev.frozenmilk.sinister:Sloth:0.2.0"
 implementation "com.acmerobotics.roadrunner:core:1.0.1"
-implementation "com.acmerobotics.slothboard:dashboard:0.1.1+0.4.16"
+implementation "com.acmerobotics.slothboard:dashboard:0.2.0+0.4.16"
 implementation("com.acmerobotics.roadrunner:ftc:0.1.21") {
     exclude group: "com.acmerobotics.dashboard"
 }
@@ -54,7 +54,7 @@ maven { url = 'https://repo.dairy.foundation/releases' }
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/3dbdd2599caa536e6c86cd518a5a5c6303f13f85/build.dependencies.gradle)
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/b66c1e2bd1b940d98aa2849634a77eebc6bdfd18/build.dependencies.gradle)
 
 >[!NOTE]
 >For BunyipsLib <5.0.0 - ≥5.1.0 note that PhotonFTC is a dependency, so the annotation can be removed from `BunyipsOpMode` if you don't wish to use it. (Photon is now optionally defined at your user-level OpModes, due to severe bugs and since the project is [now archived](https://github.com/Eeshwar-Krishnan/PhotonFTC). The last stable version of Photon is version v3.0.1-ALPHA).
@@ -127,7 +127,7 @@ buildscript {
         mavenCentral()
         maven { url "https://repo.dairy.foundation/releases" }
     }
-    dependencies { classpath "dev.frozenmilk:Load:0.1.0" }
+    dependencies { classpath "dev.frozenmilk:Load:0.2.0" }
 }
 apply plugin: "dev.frozenmilk.sinister.sloth.load"
 ```
