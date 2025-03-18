@@ -190,7 +190,7 @@ The Control and Expansion Hub have a singular Status LED attached to them. This 
 BunyipsLib hooks into these lights during the execution of `BunyipsOpMode` and other BunyipsLib-integrated OpModes, to provide safety warnings to others around and working with the robot. This adds functionality very similar to the FRC _Robot Signal Light_.
 
 >[!NOTE]
->The standard REV Status LED Blink Codes are listed [here](https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes). These blink codes, notably ones for low voltage override the custom blink patterns as defined in BunyipsLib.
+>The standard REV Status LED Blink Codes are listed [here](https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes). Important blink codes, notably the low voltage one, override the custom blink patterns as defined in BunyipsLib.
 
 | Light Pattern | Light Description | When | Status
 |----------|----------|----------|-----------|
