@@ -1,7 +1,7 @@
 BunyipsLib has many utilities to accelerate the developer experience. This article is dedicated to some of the most common utilities in place.
 
 >[!NOTE]
->This list of utilities is not exhaustive! There are many more utilities available throughout BunyipsLib that can be best found by searching the codebase or [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/).
+>This list of utilities is not exhaustive! There are many more utilities available throughout BunyipsLib that can be best found by searching the codebase or [API documentation](https://bunyipslib.api.bubner.me/).
 
 # Unit system
 >The BunyipsLib unit system is modelled after the [WPILib Java Units Library](https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html) (*prior to* the 2025 [rewrite](https://github.com/wpilibsuite/allwpilib/pull/6958))
@@ -310,7 +310,7 @@ new UserSelection(this::callback, Arrays.asList("a", "b", "c"), Arrays.asList(1,
 setOpModes(10, 20, 30, 40).captionLayer(0, "PICK DISTANCE");
 ```
 
-For more information, review the API docs of `UserSelection` ([here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)).
+For more information, review the API docs of `UserSelection` ([here](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-user-selection/index.html)).
 
 # HTML and `Text`
 The `DualTelemetry` object used natively in the `BunyipsOpMode` uses HTML formatting to provide colours, text size, and styling to telemetry messages.

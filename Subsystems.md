@@ -14,20 +14,20 @@ Drive subsystems are special subsystems that implement the `Moveable` interface.
 </div>
 <br>
 
-[Localizer](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizer/index.html) instances record pose deltas, passing them into an [Accumulator](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization.accumulators/-accumulator/index.html) which tallies up all pose deltas, exposed as part of the [Localizable](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizable/index.html) interface which is a subset of the [Moveable](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-moveable/index.html) interface. The Moveable interface exposes an additional method, `setPower()`, to set a target velocity vector.
+[Localizer](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizer/index.html) instances record pose deltas, passing them into an [Accumulator](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization.accumulators/-accumulator/index.html) which tallies up all pose deltas, exposed as part of the [Localizable](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizable/index.html) interface which is a subset of the [Moveable](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-moveable/index.html) interface. The Moveable interface exposes an additional method, `setPower()`, to set a target velocity vector.
 ```java
 drive.setPower(Geometry.vel(1, 1, 0)); // Sets power to move the drive left-forward
 drive.setPower(Geometry.zeroVel()); // Stops the drive
 ```
 
-## [SimpleMecanumDrive](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-simple-mecanum-drive/index.html) and [SimpleTankDrive](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-simple-tank-drive/index.html)
+## [SimpleMecanumDrive](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-simple-mecanum-drive/index.html) and [SimpleTankDrive](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-simple-tank-drive/index.html)
 The SimpleDrive variants exposes nullable Localizer instances, as Localizers are not expected to be used with a simple drive. This is most useful in TeleOp where you don't need to use any features from RoadRunner including localization - which may optimise your loop times if not reading from encoders.
 ```java
 SimpleTankDrive simpleTankDrive = new SimpleTankDrive(Arrays.asList(hw.fl, hw.bl), Arrays.asList(hw.fr, hw.br));
 SimpleMecanumDrive simpleMecanumDrive = new SimpleMecanumDrive(hw.fl, hw.bl, hw.fr, hw.br);
 ```
 
-## [MecanumDrive](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-mecanum-drive/index.html) and [TankDrive](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-tank-drive/index.html)
+## [MecanumDrive](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-mecanum-drive/index.html) and [TankDrive](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-tank-drive/index.html)
 The standard MecanumDrive and TankDrive classes are used in conjunction with RoadRunner v1.0 to provide localization and tasks to run RoadRunner trajectories. These instances will always be running localization and accumulation in the background, and are moreso the standard drive instances to use in BunyipsLib. More information regarding trajectories is covered in the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) section.
 ```java
 // See RoadRunner section for more information on driveModel, motionProfile, IMU, and mecanumGains parameters,
@@ -36,28 +36,28 @@ MecanumDrive mecanumDrive = new MecanumDrive(driveModel, motionProfile, mecanumG
 TankDrive tankDrive = new TankDrive(driveModel, motionProfile, tankGains, Arrays.asList(hw.fl, hw.bl), Arrays.asList(hw.fr, hw.br), hw.imu, hardwareMap.voltageSensor);
 ```
 
-# [HoldableActuator](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-holdable-actuator/index.html)
+# [HoldableActuator](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-holdable-actuator/index.html)
 The HoldableActuator is one of the most important built-in subsystems, modelling a generic arm that is able to hold a position and move to any desired position. It is doubly-compatible with the `Motor` class and normal `DcMotor` instances, allowing custom PIDs to be used.
 
-A HoldableActuator takes in an instance of a `DcMotor` and by default, setting the power to 0 through `setPower()` will switch the arm to run to position to the current position of the arm. Setting powers manually will move the arm at raw speeds. This behaviour can be switched to pure setpoint control through the [withUserSetpointControl](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-holdable-actuator/with-user-setpoint-control.html) method.
+A HoldableActuator takes in an instance of a `DcMotor` and by default, setting the power to 0 through `setPower()` will switch the arm to run to position to the current position of the arm. Setting powers manually will move the arm at raw speeds. This behaviour can be switched to pure setpoint control through the [withUserSetpointControl](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-holdable-actuator/with-user-setpoint-control.html) method.
 
 HoldableActuators can have limit switches mapped to the top or bottom of their travel distance to home encoders, and can also be used to make tasks to run the arm to specific spots.
 
-[Review the full API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-holdable-actuator/index.html) for more features the HoldableActuator is able to do, including homing, integrating several safety features such as steady-state detection and stall detection.
+[Review the full API documentation](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-holdable-actuator/index.html) for more features the HoldableActuator is able to do, including homing, integrating several safety features such as steady-state detection and stall detection.
 
 >[!CAUTION]
 >It is highly recommended to review and use the safety features of `HoldableActuator`. Many features, namely stall detection, can help you avoid dangerous conditions where the motor is forcing against a hard stop, drawing several amps and heating up rapidly. Always, when configuring a new actuator, ensure it does not stall against an endpoint and the proper safety bounds have been set to allow BunyipsLib to try to recover from stall conditions.
 >
 >It is possible to find your motor's "stall current" via Hardware Tester, observing the amperage as the motor stalls against a hard stop.
 
-# [Switch](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-switch/index.html)
+# [Switch](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-switch/index.html)
 The Switch subsystem is used for controlling a single servo as part of a subsystem. It offers bounds, toggling capabilities, and exposes several tasks for delta or positional control.
 
-# [DualServos](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-dual-servos/index.html)
+# [DualServos](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-dual-servos/index.html)
 DualServos is a simplified version of Switch which only supports two fixed, known positions. It is useful for applications such as claws that use two servos and should only reflect two known positions.
 
-# [BlinkinLights](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-blinkin-lights/index.html)
+# [BlinkinLights](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-blinkin-lights/index.html)
 BlinkinLights manages a REV Blinkin LED Driver and provides a task interface to scheduling lighting patterns. It also comes with utility methods to send raw PWM pulses for debugging factory code issues.
 
-# [Vision](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-vision/index.html)
+# [Vision](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.vision/-vision/index.html)
 The Vision subsystem handles Camera operations, and is explained in further detail in the [Vision](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Vision) section. Vision is not a traditional subsystem in the sense calculations will perform in the `periodic()` method, but instead offloads this to the internal [VisionPortal](https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/visionportal_overview/visionportal-overview.html) for data to be accessed via the BunyipsLib `Processor`. As such, there are no viable tasks that can be affixed to Vision.

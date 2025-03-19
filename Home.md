@@ -26,7 +26,7 @@ For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bu
 
 To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms).
 
-If you're a more **advanced Java/Kotlin programmer**, go [here](https://murray-bridge-bunyips.github.io/BunyipsLib/) to read the accompanying API documentation.
+If you're a more **advanced Java/Kotlin programmer**, go [here](https://bunyipslib.api.bubner.me/) to read the accompanying API documentation.
 
 You can navigate this wiki with the sidebar to access examples, tutorials, and information about BunyipsLib. Note that all examples and code throughout this wiki will be written in Java. Several Kotlin-friendly integrations and extension functions are available in BunyipsLib. You may wish to review [BunyipsFTC](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC) or API docs for examples.
 

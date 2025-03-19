@@ -31,7 +31,7 @@ Ensure to review the Geometry section of the [Paradigms](https://github.com/Murr
 >[!TIP]
 >Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner drive and BunyipsLib components interact with each other.
 ## Localizers
-The four main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these four standard localizers below.
+The four main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these four standard localizers below.
 ### MecanumLocalizer (default for MecanumDrive)
 Uses the IMU and four Mecanum wheel encoders to localize the robot. Does not require localizer-specific parameters.
 ### TankLocalizer (default for TankDrive)
@@ -161,7 +161,7 @@ Tuning is the most significant step when using RoadRunner. Tuning allows the cor
 >[!TIP]
 >Many of the tuning procedures requires the use of FtcDashboard. Various OpModes throughout the tuning process will expose static properties that will appear under the Configuration tab. If you change some of these values for derived tuning OpModes, you may need to reinitialise the respective OpMode. Review FtcDashboard in the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
 
-To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.tuning/-road-runner-tuning-op-mode/index.html). You will be given access to one method override, which should return the `RoadRunnerDrive` instance you wish to tune.
+To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.tuning/-road-runner-tuning-op-mode/index.html). You will be given access to one method override, which should return the `RoadRunnerDrive` instance you wish to tune.
 
 >[!IMPORTANT]
 >If you are using a custom Accumulator, switch it back to the default by temporarily commenting it out! Accumulators other than the default are not useful in the tuning process and can cause your tuning to be inaccurate or wrong. Ensure to set the Localizer you wish to use.
@@ -541,7 +541,7 @@ In order to construct a trajectory, a `TaskBuilder` instance is used. This insta
 The following commands use a builder pattern to construct a RoadRunner path. The methods elaborated here can be combined to form full trajectories. References found throughout this section come from the [Cookbook](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html), with additions to include the unit system of BunyipsLib.
 
 >[!TIP]
-> See the accompanying API documentation for this builder [here](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner/-task-builder/index.html).
+> See the accompanying API documentation for this builder [here](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner/-task-builder/index.html).
 
 ### Unit system
 All builder methods support BunyipsLib units, to allow for units other than the inch and radian to be used. These are optional parameters - passing in regular parameters as per the standard RoadRunner `TrajectoryBuilder` will work for most of the old methods (most examples shown in the [Complete Reference Guide](https://cookbook.dairy.foundation/roadrunner_10/complete_trajectorybuilder_reference.html) work as-is). Kotlin users using the builder may need to pass in hints to the parameters if using implicit arguments (e.g. `Vector2d(0, 0), heading = PI / 2`)

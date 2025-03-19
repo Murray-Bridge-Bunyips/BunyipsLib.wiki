@@ -263,7 +263,7 @@ To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. Th
 | `remove(Task)` | Removes a specific task instance from the queue. |
 | *Other variants* | Additional methods such as `deferLast`, etc., also exist. |
 
-Review the [API documentation](https://murray-bridge-bunyips.github.io/BunyipsLib/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
+Review the [API documentation](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
 
 ## Simple tasks in Auto
 This example will use a `HoldableActuator` and `SimpleMecanumDrive` (from an external example RobotConfig) to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section. 
