@@ -371,6 +371,23 @@ public class MyAutoInitInhibitedOpMode extends OpMode { // can be any OpMode typ
 >[!WARNING]
 >Inhibiting auto-initialisation will make all of your hardware fields in `Robot.instance` null. Note you can manually call `Robot.instance.init()` if you'd like.
 
+>[!CAUTION]
+> Attaching `@Config` to your `RobotConfig` instance may cause the class to not show up on the dashboard, as it will try to recursively add itself to the config. To combat this you will need to use inner static or an entirely different class to hold your constants.
+>```java
+>@RobotConfig.AutoInit
+>public class Robot extends RobotConfig {
+>    @Config
+>    public static class Constants {
+>        public static double SOME_CONSTANT = 1;
+>        // ...
+>    }
+>    
+>    public static Robot instance = new Robot();
+>    // ...
+>}
+>```
+
+
 Examples across the wiki do not show auto-initialisation to make it clear on the initialisation of a `RobotConfig` object, however,
 all examples that do use `RobotConfig` can be used with this paradigm.
 
