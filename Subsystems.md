@@ -58,6 +58,9 @@ The Actuator subsystem is a simplified version of the `HoldableActuator`.
 
 Actuator supports the `DcMotorSimple` interface, allowing you to assign a subsystem to a continuous servo or motor that doesn't have an encoder attached (such as a motor that does nothing but spin). The API surface is very similar to overlap with the `HoldableActuator`.
 
+>[!TIP]
+>Especially for intakes where a certain power (1 or -1) represents intaking or outtaking, assigning these numbers to constants in your config to reference is very useful and avoids confusion!
+
 >[!WARNING]
 >Where possible, use the `HoldableActuator` subsystem if your motor supports encoder-based features and current detection. `Actuator` does not boast any safety features and is designed for use primarily with continuous servos.
 
