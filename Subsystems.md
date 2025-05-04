@@ -50,6 +50,17 @@ HoldableActuators can have limit switches mapped to the top or bottom of their t
 >
 >It is possible to find your motor's "stall current" via Hardware Tester, observing the amperage as the motor stalls against a hard stop.
 
+# [Actuator](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-actuator/index.html)
+The Actuator subsystem is a simplified version of the `HoldableActuator`.
+
+>[!NOTE]
+>`Actuator` is a new subsystem as of BunyipsLib v7.2.0!
+
+Actuator supports the `DcMotorSimple` interface, allowing you to assign a subsystem to a continuous servo or motor that doesn't have an encoder attached (such as a motor that does nothing but spin). The API surface is very similar to overlap with the `HoldableActuator`.
+
+>[!WARNING]
+>Where possible, use the `HoldableActuator` subsystem if your motor supports encoder-based features and current detection. `Actuator` does not boast any safety features and is designed for use primarily with continuous servos.
+
 # [Switch](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems/-switch/index.html)
 The Switch subsystem is used for controlling a single servo as part of a subsystem. It offers bounds, toggling capabilities, and exposes several tasks for delta or positional control.
 
