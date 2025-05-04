@@ -146,5 +146,8 @@ apply plugin: "dev.frozenmilk.sinister.sloth.load"
 >[!NOTE]
 >Sloth Load will hot-reload any changes made inside your robot module. It will not fast-reload any changes you make to BunyipsLib; a conventional install will be required. Changing BunyipsLib code and performing a fast-reload with dependencies on changed code will result in undefined/crashing behaviour.
 
+>[!IMPORTANT]
+>Sloth is very recent software. It may have unexpected crashes or undefined behaviour. Always run a full build when in doubt.
+
 # What's next?
 Once you've installed BunyipsLib, start looking at the various [paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) related to using BunyipsLib, as well as how to [configure your robot](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration).
