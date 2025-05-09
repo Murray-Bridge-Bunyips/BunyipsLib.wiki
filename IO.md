@@ -402,7 +402,7 @@ General tips for PID include:
 
 Note that loop times do affect PID, if you are having strange differences in PID performance, tune in an OpMode that has similar loop times to the one you plan to use the PID in (`BunyipsOpMode.setLoopSpeed()` is one way for slowing down tuning OpModes).
 
-The `PIDFController` class also has some additional features that can be customised, along with composition into a `CompositeController`:
+The `PIDFController` class also has some additional features that can be customised, along with composition into a `CompositeController` to add feedforward components (explained in Feedforward controllers below).
 
 #### Maximum Integrator Value
 >[!NOTE]
