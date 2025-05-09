@@ -416,7 +416,7 @@ Oftentimes, storing data in your OpModes is necessary for operation. However, st
 There exists a few integrated fields for volatile memory storage, including last known odometry position, last known alliance from a `StartingConfiguration` selection via `UserSelection`, a list of all hardware device errors from a `RobotConfig`, and a general in-memory `HashMap` for you to use. These can be accessed via the `Storage.memory()` singleton.
 ```java
 Storage.memory().lastKnownPosition; // auto-updated via the Accumulator
-Storage.memory().lastKnownAlliance; // auto-updated via a StartingConfiguration selection on UserSelection
+Storage.memory().lastKnownStartingConfiguration; // auto-updated via a StartingConfiguration selection on UserSelection
 Storage.memory().setVolatile("key", "value");
 Storage.memory().getVolatile("key"); // returns "value" as an Object
 ```
