@@ -110,7 +110,7 @@ DynamicTask task = Task.task() // by default, builder methods that are not calle
 ```
 
 >[!NOTE]
->To track state in a `DynamicTask` without creating a new class file, an anonymous class (of `Task`) should generally be used.
+>To track state in a `DynamicTask` without creating a new class definition, an anonymous class (of `Task`) should generally be used.
 >
 >An anonymous class instance is simpler when tracking a lot of state, however, if you only need to track a simple object the `sharedRef` field is accessible by the `DynamicTask` supplier variants (e.g. `.init((t) -> t.sharedRef)`) and is a `LateInitCell` of generic type `Object` that you can use to store some simple state or object that you can cast.
 
