@@ -396,9 +396,12 @@ With an above configuration, or similar with your own loop or reference to the c
 
 General tips for PID include:
 * System not responding enough? Increase `kP`.
-* System oscillates too much but `kP` can't be adjusted? Increase `kD`.
-* Avoid `kI` where possible, a sufficiently tuned `PDController` will operate better than a `PIDController` with `kI` tuned due to integral windup
+* System oscillates too much but `kP` can't be adjusted? Increase `kD` by a very small factor, avoiding rattling oscillations.
+* Use `kI` in moderation, a sufficiently tuned `PDController` will operate better than a `PIDController` with `kI` tuned due to integral windup
 * System acts weirdly around certain setpoints? Add a feedforward (using a feedforward controller below, or use `kF` for a gain based on the setpoint)
+
+>[!CAUTION]
+>Too high of a `kD` can cause severe rattling oscillations (triangle waves) since the system response rate is not fast enough to account for the system dynamics. 
 
 Note that loop times do affect PID, if you are having strange differences in PID performance, tune in an OpMode that has similar loop times to the one you plan to use the PID in (`BunyipsOpMode.setLoopSpeed()` is one way for slowing down tuning OpModes).
 
