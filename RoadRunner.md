@@ -34,8 +34,33 @@ Ensure to review the Geometry section of the [Paradigms](https://github.com/Murr
 The four main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these four standard localizers below.
 ### MecanumLocalizer (default for MecanumDrive)
 Uses the IMU and four Mecanum wheel encoders to localize the robot. Does not require localizer-specific parameters.
+
+>[!WARNING]
+>The direction of each motor is *independent* of the localizer direction. **If you reverse a motor, it does not impact the encoder direction**, and if you reverse an encoder, it does not impact the motor direction. You will need to reverse the encoder *and* the motor if you want to reverse the entire motor.
+>
+>If you wish to reverse some encoders on the `MecanumLocalizer`, you can access the default localizer with `getLocalizer()` and cast it to `MecanumLocalizer` and make modifications. Note this only works if no other localizer has been selected.
+>```java
+>drive = new MecanumDrive(/* ... */); // Note: no withLocalizer() call so uses default MecanumLocalizer localizer
+>MecanumLocalizer localizer = (MecanumLocalizer) drive.getLocalizer();
+>localizer.frontLeft.setDirection(/* ... */); // repeat for other three motors backLeft, backRight, frontRight
+>```
+
 ### TankLocalizer (default for TankDrive)
 Uses the left and right sets of wheel encoders to localize the robot. Does not require localizer-specific parameters.
+
+>[!WARNING]
+>The direction of each motor is *independent* of the localizer direction. **If you reverse a motor, it does not impact the encoder direction**, and if you reverse an encoder, it does not impact the motor direction. You will need to reverse the encoder *and* the motor if you want to reverse the entire motor.
+>
+>If you wish to reverse some encoders on the `TankLocalizer`, you can access the default localizer with `getLocalizer()` and cast it to `TankLocalizer` and make modifications to each encoder list. Note this only works if no other localizer has been selected.
+>```java
+>drive = new TankDrive(/* ... */); // Note: no withLocalizer() call so uses default MecanumLocalizer localizer
+>TankLocalizer localizer = (TankLocalizer) drive.getLocalizer();
+>// leftEncs and rightEncs are presented as List objects depending on the motors supplied to TankDrive
+>localizer.leftEncs.get(0).setDirection(/* ... */); // first encoder on the left side
+>localizer.rightEncs.get(0).setDirection(/* ... */); // first encoder on the right side
+>localizer.leftEncs.forEach(e -> e.setDirection(/* ... */)); // can also optionally specify every encoder on a side using List functions
+>```
+
 ### ThreeWheelLocalizer
 Uses three dead wheels (two parallel, one perpendicular) to localize the robot. Offers faster loop times compared to the TwoWheelLocalizer. Uses an instance of `ThreeWheelLocalizer.Params` to define the `par0Ticks`, `par1Ticks`, and `perpXTicks` fields (found during Tuning).
 <div align="center">
