@@ -74,7 +74,9 @@ Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize 
 </div>
 
 ### goBILDA® Pinpoint Odometry Computer
-Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. This is very similar to the `TwoWheelLocalizer` and the tuning process holds fairly similar. Since these localizers are so similar, the Pinpoint localizer also uses an instance of `TwoWheelLocalizer.Params`.
+Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. This is very similar to the `TwoWheelLocalizer` and the tuning process holds fairly similar. Since these localizers are so similar, the Pinpoint localizer uses an extension of `TwoWheelLocalizer.Params`.
+
+To set the direction of your Pinpoint wheels, define them in the `PinpointLocalizer.Params` extension, which will be applied to the driver on localizer initialisation. **Do not set them directly on the driver** as tuning support will not work.
 
 The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy. The tuning process for the Pinpoint is the same as tuning for `TwoWheelLocalizer`.
 
