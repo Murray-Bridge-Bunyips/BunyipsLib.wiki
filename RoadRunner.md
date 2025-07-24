@@ -934,6 +934,8 @@ drive.makeTrajectory(initial) // initial parameter can actually be omitted here 
 
 ### 2. The implicit constructor makes a trajectory from where the robot was initially, not where it is now!
 The implicit `makeTrajectory()` call will capture the current pose of the robot **at the time the trajectory is created.**
+>[!CAUTION]
+>This also applies to not deferred calls of `getPose()`, and any other method! This is due to the fundamental non-blocking execution of the initialisation block. Extreme care must be taken to know what value your variables will be at the time they are called if they are not in a lambda function (deferred).
 This means if you call it expecting to be progressed along the path at the new robot pose, the entire trajectory will try
 to correct back to wherever the initial pose was.
 
