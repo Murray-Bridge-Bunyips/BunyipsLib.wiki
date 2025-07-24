@@ -934,10 +934,13 @@ drive.makeTrajectory(initial) // initial parameter can actually be omitted here 
 
 ### 2. The implicit constructor makes a trajectory from where the robot was initially, not where it is now!
 The implicit `makeTrajectory()` call will capture the current pose of the robot **at the time the trajectory is created.**
+
 >[!CAUTION]
->This also applies to not deferred calls of `getPose()`, and any other method! This is due to the fundamental non-blocking execution of the initialisation block. Extreme care must be taken to know what value your variables will be at the time they are called if they are not in a lambda function (deferred).
-This means if you call it expecting to be progressed along the path at the new robot pose, the entire trajectory will try
-to correct back to wherever the initial pose was.
+>This also applies to not deferred calls of `getPose()`, and any other method!
+>
+>This is due to the fundamental non-blocking execution of the initialisation block. **Extreme care must be taken** to know what value your variables will be at the time they are called if they are not in a lambda function (deferred).
+
+This means if you call `makeTrajectory()` implicitly expecting the start point to be the current position of the robot at the time the trajectory is run or the last endpoint from the last trajectory, _**this is incorrect.**_
 
 This is not ideal, and there are two ways this problem can be solved:
 
@@ -962,5 +965,7 @@ defer(() -> robot.drive.makeTrajectory() // initial pose will now be the current
 ```
 
 Deferrals are also useful for other applications, such as making trajectories that are dependent on runtime information, such as the TEAM PROP from CENTERSTAGE.
+
+Always view your trajectories on FtcDashboard Field view to ensure they are properly constructed.
 
 ###### Credit for materials on this page goes to the creators of RoadRunner at ACME Robotics (https://rr.brott.dev/), and the resources at https://learnroadrunner.com/!
