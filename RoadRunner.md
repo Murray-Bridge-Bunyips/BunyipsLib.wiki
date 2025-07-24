@@ -942,7 +942,7 @@ This is not ideal, and there are two ways this problem can be solved:
 #### Solution 1. Pass a pose to the builder
 This is the proper way to resolve this problem, as the implicit pose is far too stale to use if you experience this problem.
 
-You can review splicing poses between builders in the above section, or you can simply supply the start yourself.
+You can review **splicing poses using a `RefCell` between builders in the above section** (recommended if you don't know the pose but do have control over the builders), or you can simply supply the start yourself.
 Solution 2 offers a solution if knowing the current pose is not possible.
 
 #### Solution 2. Use a task deferral
