@@ -900,7 +900,7 @@ drive.makeTrajectory(initialPose, poseMap)
 If using an implicit `makeTrajectory()` call (no pose argument) and you provide a PoseMap (`makeTrajectory(poseMap)`), an additional operation will be performed to doubly transform the pose to maintain global coordinates. This will pass the current pose of the robot into the pose mapping, then again when it is actually mapped to return to the original pose.
 
 >[!NOTE]
->If your PoseMap is not idempotent, such that mapping the mapped pose does not return the original pose, this operation will fail. The default three provided PoseMaps are idempotent.
+>If your PoseMap is not self-invertible, such that mapping the mapped pose does not return the original pose, this operation will fail. The default three provided PoseMaps are self-invertible.
 
 If you wish to map the pose anyways, explicitly pass the pose parameter (the used parameter in an implicit calling is `Storage.memory().lastKnownPosition`).
 
