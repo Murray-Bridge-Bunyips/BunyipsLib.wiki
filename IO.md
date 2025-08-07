@@ -386,7 +386,7 @@ public class Robot extends RobotConfig {
 }
 ```
 
-The `Motor` instance is described in the section below, but exposes the ability for a motor to respond directly to a `SystemController`.
+The `Motor` instance is described in the section below, which exposes the ability for a motor to respond directly to a `SystemController` via `setRunToPositionController` and `setRunUsingEncoderController`.
 
 >[!CAUTION]
 >You may have noticed an extra `0.0` parameter on the `setCoefficients` call. This is because `PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
