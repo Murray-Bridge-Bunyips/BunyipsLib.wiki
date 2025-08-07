@@ -135,6 +135,9 @@ public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
         config.init();
 
         // Same instantiation of subsystems from the iterative approach
+        // Note: The OpMode usually doesn't define subsystems, it is handled in the RobotConfig.
+        //    Initialistion is shown here for clarity regarding which subsystems are in use.
+        //    This block of code is redundant if your RobotConfig exposes subsystems.
         drive = new SimpleMecanumDrive(config.front_left, config.back_left, config.back_right, config.front_right);
         arm = new HoldableActuator(config.arm);
         claws = new DualServos(config.left_claw, config.right_claw);
