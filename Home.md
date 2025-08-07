@@ -23,7 +23,7 @@ Regardless of your use case, we hope BunyipsLib will meet your every need—unle
 
 For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation).
 
-To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms).
+To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms), or looking at somewhere to start.
 
 If you're a more **advanced Java/Kotlin programmer**, go [here](https://bunyipslib.api.bubner.me/) to read the accompanying API documentation.
 
@@ -39,6 +39,13 @@ While BunyipsLib is designed to support you on your FTC programming journey, it 
 This wiki will cover more advanced features, such as vision, odometry, Autonomous, control systems, and provide an essential guide to using our library. BunyipsLib is built around the SDK, so it's important you have a baseline idea of how OpModes work—even just in Blocks—before using our abstractions.
 
 Without this prerequisite, it will feel like learning calculus before you can count.
+
+## Somewhere to start?
+Particularly for MBHS Student Robotics Club members, an introductory guide for BunyipsLib has been created to assist in the setup and basic TeleOp phase of using BunyipsLib.
+
+It serves as a beginner-friendly templated guide into getting started.
+
+You can find it at: **https://bunyipslib-for-rookies.wiki.bubner.me/**
 
 ## Release cycle
 The release cycle of BunyipsLib follows a variant of semantic versioning, where changes are reflected by the change in numbering to the version. Features and other integrations to our library are based on what we need as a team, and while it does not include every possible built-in subsystem or feature for every conceivable robot component, it makes it so that BunyipsLib has many new features being integrated to fit our club needs.
