@@ -5,7 +5,9 @@
 
 **Welcome to the BunyipsLib wiki!**
 
-**BunyipsLib** is an FTC (FIRST® Tech Challenge) custom library created by the MBHS Student Robotics Club to simplify and reuse common code components for robot operation, especially in the context of multi-bot repositories. BunyipsLib has functions and classes created for subsystems, tasks, vision, deadwheels, command-based programming, Autonomous, RoadRunner v1.0, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
+**BunyipsLib** is an FTC (FIRST® Tech Challenge) custom library created by the MBHS Student Robotics Club to simplify and reuse common code components for robot operation, especially in the context of multi-bot repositories.
+
+BunyipsLib has functions and classes created for subsystems, tasks, vision, deadwheels, command-based programming, Autonomous, RoadRunner v1.0, and is constantly being updated with new functionality. BunyipsLib takes inspiration from libraries such as WPILib, FTCLib, and RoadRunner, and tries to centralise these features into readable, reusable modules.
 
 If you're reading this, you're probably either
 * A new programmer in the MBHS Student Robotics Club
@@ -23,7 +25,7 @@ Regardless of your use case, we hope BunyipsLib will meet your every need—unle
 
 For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation).
 
-To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms), or looking at [somewhere to start](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki#somewhere-to-start).
+To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms), or looking at [somewhere to start](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki#somewhere-to-start) for rookies.
 
 If you're a more **advanced Java/Kotlin programmer**, go [here](https://bunyipslib.api.bubner.me/) to read the accompanying API documentation.
 
