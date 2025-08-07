@@ -41,7 +41,7 @@ This wiki will cover more advanced features, such as vision, odometry, Autonomou
 Without this prerequisite, it will feel like learning calculus before you can count.
 
 ## Somewhere to start?
-Particularly for MBHS Student Robotics Club members, an introductory guide for BunyipsLib has been created to assist in the setup and basic TeleOp phase of using BunyipsLib.
+Particularly for MBHS Student Robotics Club members, an introductory guide for BunyipsLib has been created to assist in the setup and basic TeleOp phase of using BunyipsLib in the context of the [BunyipsFTC](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/) project.
 
 It serves as a beginner-friendly templated guide into getting started.
 
