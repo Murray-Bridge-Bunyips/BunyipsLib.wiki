@@ -23,7 +23,7 @@ Regardless of your use case, we hope BunyipsLib will meet your every need—unle
 
 For how to **install BunyipsLib**, go [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Installation).
 
-To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms), or looking at somewhere to start.
+To **start learning** about BunyipsLib, start by reviewing the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms), or looking at [somewhere to start](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki#somewhere-to-start).
 
 If you're a more **advanced Java/Kotlin programmer**, go [here](https://bunyipslib.api.bubner.me/) to read the accompanying API documentation.
 
