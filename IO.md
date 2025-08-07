@@ -356,7 +356,7 @@ The most important part of any system controller is the tuning process. In order
 
 `setCoefficients` is a generic method that takes in a number of `double` arguments, with the specification of how many arguments being defined by the controller itself at runtime.
 
-A common pattern is to have PID coefficients update based on inputs from FtcDashboard, live from any `BunyipsOpMode` via the `RobotConfig`:
+A common pattern is to have PID coefficients update a `Motor` instance based on inputs from FtcDashboard, live from any `BunyipsOpMode` via the `RobotConfig`:
 ```java
 @Config // for FtcDashboard tuning kP kI kD
 public class Robot extends RobotConfig {
@@ -385,6 +385,8 @@ public class Robot extends RobotConfig {
     }
 }
 ```
+
+The `Motor` instance is described in the section below, but exposes the ability for a motor to respond directly to a `SystemController`.
 
 >[!CAUTION]
 >You may have noticed an extra `0.0` parameter on the `setCoefficients` call. This is because `PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
