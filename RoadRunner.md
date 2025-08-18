@@ -48,6 +48,8 @@ PinpointLocalizer.Params pinpointParams = new PinpointLocalizer.Params.Builder()
         .build();
 ```
 
+The tuning steps will guide you in finding these parameters and what to call on the builders.
+
 ## Defining an IMU
 If using the Pinpoint, OTOS, 3-wheel, or tank drive for localization, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`. This `IMU` instance will be used later when constructing your drive instance.
 
