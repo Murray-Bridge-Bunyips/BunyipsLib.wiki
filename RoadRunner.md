@@ -28,6 +28,8 @@ drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, 
         .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
 ```
 
+Specific information about localizer and accumulator selections are available in the next section.
+
 To construct various parameters the constructors will ask you for, builder classes are exposed. Instantiate these and call `.build()` at the end to construct your parameters. E.g.:
 ```java
 DriveModel driveModel = new DriveModel.Builder()
