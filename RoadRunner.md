@@ -51,14 +51,14 @@ PinpointLocalizer.Params pinpointParams = new PinpointLocalizer.Params.Builder()
 The tuning steps will guide you in finding these parameters and what to call on the builders.
 
 ## Defining an IMU
-If using the Pinpoint, OTOS, 3-wheel, or tank drive for localization, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`. This `IMU` instance will be used later when constructing your drive instance.
+If using the Pinpoint, OTOS, 3-wheel, or tank drive for localization, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU when an `IMU` parameter appears on the drive constructor. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`. This `IMU` instance will be used later when constructing your drive instance.
 
 >[!TIP]
 >In previous versions of BunyipsLib and RoadRunner, a `LazyImu` instance was mandated which lazily initialized the IMU in case it was not required. You can replicate that behaviour with the `IMUEx` and the `lazyInitialize` method. For more information, review the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
 
 ## Defining Dead Wheels
 Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRunner, this is represented by the `RawEncoder`.
-In RobotConfig, to define dead wheels, you can simply use the `getHardware()` method. Declare these as regular hardware if you're going to use them.
+In RobotConfig, to define dead wheels, you can simply use the `getHardware()` method. Declare these as regular hardware if you're going to use them, and pass them into your localizer constructor for the `RawEncoder` parameters.
 ```java
 // Deadwheels can be connected to ports with other motors on them! This is perfectly fine to do as directionality is unaffected on the actual motor.
 hw.dwleft = getHardware("br", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
