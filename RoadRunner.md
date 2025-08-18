@@ -12,6 +12,23 @@ You can also find information about specific RoadRunner terminology used (locali
 # Picking your components
 >[!TIP]
 >Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner drive and BunyipsLib components interact with each other.
+
+## Defining an IMU
+If using the Pinpoint, OTOS, 3-wheel, or tank drive for localization, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`. This `IMU` instance will be used later when constructing your drive instance.
+
+>[!TIP]
+>In previous versions of BunyipsLib and RoadRunner, a `LazyImu` instance was mandated which lazily initialized the IMU in case it was not required. You can replicate that behaviour with the `IMUEx` and the `lazyInitialize` method. For more information, review the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
+
+## Defining Dead Wheels
+Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRunner, this is represented by the `RawEncoder`.
+In RobotConfig, to define dead wheels, you can simply use the `getHardware()` method. Declare these as regular hardware if you're going to use them.
+```java
+// Deadwheels can be connected to ports with other motors on them! This is perfectly fine to do as directionality is unaffected on the actual motor.
+hw.dwleft = getHardware("br", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
+hw.dwright = getHardware("fl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
+hw.dwx = getHardware("bl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.REVERSE));
+```
+
 ## Localizers
 The six main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these six standard localizers below.
 ### MecanumLocalizer (default for MecanumDrive)
@@ -169,21 +186,7 @@ PinpointLocalizer.Params pinpointParams = new PinpointLocalizer.Params.Builder()
         .build();
 ```
 
-## Defining an IMU
-For the Pinpoint, OTOS, 3-wheel, or tank localizers, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`.
 
->[!TIP]
->In previous versions of BunyipsLib and RoadRunner, a `LazyImu` instance was mandated which lazily initialized the IMU in case it was not required. You can replicate that behaviour with the `IMUEx` and the `lazyInitialize` method. For more information, review the [IO](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO) section.
-
-## Defining Dead Wheels
-Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRunner, this is represented by the `RawEncoder`.
-In RobotConfig, to define dead wheels, you can simply use the `getHardware()` method.
-```java
-// Deadwheels can be connected to ports with other motors on them! This is perfectly fine to do as directionality is unaffected on the actual motor.
-hw.dwleft = getHardware("br", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
-hw.dwright = getHardware("fl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
-hw.dwx = getHardware("bl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.REVERSE));
-```
 
 # Tuning
 Tuning is the most significant step when using RoadRunner. Tuning allows the correct coefficients to be selected for feedforward, feedback, and localization controls. As of RoadRunner v1.0.0, the tuning process has been simplified down to several regressions, eliminating the need for the overly complex tuning process of older versions. The official docs for tuning is located at https://rr.brott.dev/docs/v1-0/tuning/.
