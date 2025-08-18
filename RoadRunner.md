@@ -13,7 +13,7 @@ You can also find information about specific RoadRunner terminology used (locali
 >[!TIP]
 >Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner drive and BunyipsLib components interact with each other.
 
-The RoadRunner-compatible drive instances are the `MecanumDrive` and `TankDrive` instances. These differ from the `SimpleMecanumDrive` and `SimpleTankDrive` instances and have more parameters in order to construct it. These parameters are explained below.
+The RoadRunner-compatible drive instances are the `MecanumDrive` and `TankDrive` instances. These differ from the `SimpleMecanumDrive` and `SimpleTankDrive` instances and have more parameters in order to construct it. These parameters depend on what drive and localizer you choose to use.
 
 ## Constructing
 To set a desired localizer and accumulator with your drive instance (`TankDrive` or `MecanumDrive`), pass them as arguments to the `withLocalizer()` and `withAccumulator()` methods on the constructor.
