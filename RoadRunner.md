@@ -15,6 +15,37 @@ You can also find information about specific RoadRunner terminology used (locali
 
 The RoadRunner-compatible drive instances are the `MecanumDrive` and `TankDrive` instances. These differ from the `SimpleMecanumDrive` and `SimpleTankDrive` instances and have more parameters in order to construct it. These parameters are explained below.
 
+## Constructing
+To set a desired localizer and accumulator with your drive instance (`TankDrive` or `MecanumDrive`), pass them as arguments to the `withLocalizer()` and `withAccumulator()` methods on the constructor.
+
+You do not have to call `withAccumulator` if you want to use a standard `Accumulator`, and you do not have to call `withLocalizer` if you want to use a standard `TankLocalizer` or `MecanumLocalizer` (depending on your drive instance)
+
+An example for a `MecanumDrive` using a `ThreeWheelLocalizer` and `PeriodicIMUAccumulator` is shown using a generic RobotConfig:
+```java
+// definitions for driveModel, motionProfile, mecanumGains, and localiserParams are defined during tuning
+drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, hw.imu, hardwareMap.voltageSensor)
+        .withLocalizer(new ThreeWheelLocalizer(driveModel, localiserParams, hw.dwleft, hw.dwright, hw.dwx))
+        .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
+```
+
+To construct various parameters the constructors will ask you for, builder classes are exposed. Instantiate these and call `.build()` at the end to construct your parameters. E.g.:
+```java
+DriveModel driveModel = new DriveModel.Builder()
+         // Access various builder methods here...
+        .build();
+MotionProfile motionProfile = new MotionProfile.Builder()
+        // Access various builder methods here...
+        .build();
+
+// Localisers and drive parameters work similarly
+MecanumGains mecanumGains = new MecanumGains.Builder()
+        // ...
+        .build();
+PinpointLocalizer.Params pinpointParams = new PinpointLocalizer.Params.Builder()
+        // ...
+        .build();
+```
+
 ## Defining an IMU
 If using the Pinpoint, OTOS, 3-wheel, or tank drive for localization, IMU configuration is not required and you can use `IMUEx.none()` to pass in a "dummy" IMU. Otherwise, define (and initialise!) an IMU as you normally would through `RobotConfig`. This `IMU` instance will be used later when constructing your drive instance.
 
@@ -156,38 +187,6 @@ Read more about this accumulator configuration in the [Vision](https://github.co
 A standard accumulator with restrictions/clamps on where the robot pose is able to be positioned, such as restricting the pose to the field to allow for relocalization by running into a wall.
 ### PeriodicIMUAccumulator
 Periodically polls the IMU every time period you define to set the current pose of the robot to the IMU heading. Useful for relocalizing three-wheel odometry.
-
-## Setting Localizers and Accumulators
-To set a desired localizer and accumulator, pass them as arguments to the `withLocalizer()` and `withAccumulator()` methods.
-
-You do not have to call `withAccumulator` if you want to use a standard `Accumulator`, and you do not have to call `withLocalizer` if you want to use a standard `TankLocalizer` or `MecanumLocalizer` (depending on your drive instance)
-
-An example for a `MecanumDrive` using a `ThreeWheelLocalizer` and `PeriodicIMUAccumulator` is shown using a generic RobotConfig:
-```java
-// definitions for driveModel, motionProfile, mecanumGains, and localiserParams are defined during tuning
-drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, hw.imu, hardwareMap.voltageSensor)
-        .withLocalizer(new ThreeWheelLocalizer(driveModel, localiserParams, hw.dwleft, hw.dwright, hw.dwx))
-        .withAccumulator(new PeriodicIMUAccumulator(hw.imu.get(), Seconds.of(5))) // imu resets every 5 seconds
-```
-
-To construct various parameters the constructors will ask you for, builder classes are exposed. Instantiate these and call `.build()` at the end to construct your parameters. E.g.:
-```java
-DriveModel driveModel = new DriveModel.Builder()
-         // Access various builder methods here...
-        .build();
-MotionProfile motionProfile = new MotionProfile.Builder()
-        // Access various builder methods here...
-        .build();
-
-// Localisers and drive parameters work similarly
-MecanumGains mecanumGains = new MecanumGains.Builder()
-        // ...
-        .build();
-PinpointLocalizer.Params pinpointParams = new PinpointLocalizer.Params.Builder()
-        // ...
-        .build();
-```
-
 
 
 # Tuning
