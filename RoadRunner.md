@@ -234,8 +234,17 @@ RoadRunner tuning can now begin. If applicable to your robot (denoted by bracket
 ## HardwareTester (optional)
 ###### Goal: Hardware sanity check
 Use the BunyipsLib-integrated Hardware Tester OpMode to ensure motors and dead-wheels are configured and counting correctly.
+
 If you would like to reverse an encoder, it can be done on the internal encoder object (if using `RawEncoder`), or on the `Encoder` object
 by `Motor`. You can also reverse the entire motor with `setDirection()`.
+
+Note for Pinpoint devices you will need to reverse the direction on the `PinpointLocalizer.Params` object! For example:
+```java
+PinpointLocalizer.Params pinpointParams = new PinpointLocalizer.Params.Builder()
+        .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED)
+        .setInitialPerpDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+        .build();
+```
 
 >[!TIP]
 >HardwareTester is powerful and supports most devices! Get into the habit of using it and pairing multi-motor/servo controls with FtcDashboard through the Enable Dashboard controls.
