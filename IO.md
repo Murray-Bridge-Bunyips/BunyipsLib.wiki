@@ -61,6 +61,12 @@ protected void activeLoop() {
     if (gamepad1.getDebounced(Controls.A)) {
         // only executes once per press
     }
+    if (gamepad1.aWasJustPressed()) {
+       // alternative to the getDebounced but stateless
+    }
+    if (gamepad1.aWasJustReleased()) {
+       // executes once when A is released
+    }
 }
 ```
 
@@ -228,74 +234,7 @@ public class RobotConstants {
 ```
 It’s conventional to name variables in uppercase and treat them as constants inside the code. While saved dashboard changes instantly apply to the code fields, code-side changes only propagate to the client on explicit refresh.
 
-Also, keep the copy semantics of Java primitives in mind when using this feature. Why does the following OpMode fail to observe position offset changes during operation?
-
-```java
-public class ServoArm {
-    private Servo servo;
-    private double posOffset;
-
-    public ServoArm(HardwareMap hardwareMap, double posOffset) {
-        this.servo = hardwareMap.get(Servo.class, "servo");
-        this.posOffset = posOffset;
-    }
-
-    public void setPosition(double pos) {
-        servo.setPosition(posOffset + pos);
-    }
-}
-
-@TeleOp
-@Config
-public class StaleServoOpMode extends LinearOpMode {
-    public static double SERVO_POS_OFFSET = 0.27;
-
-    @Override
-    public void runOpMode() {
-        ServoArm arm = new ServoArm(hardwareMap, SERVO_POS_OFFSET);
-
-        waitForStart();
-
-        while (opModeIsActive()) {
-            arm.setPosition(-gamepad1.left_stick_y);
-        }
-    }
-}
-```
-
-The value of `SERVO_POS_OFFSET` is read once at the start of the OpMode to pass to the `ServoArm` constructor. The field `posOffset` gets an independent copy of `SERVO_POS_OFFSET`; it only gets the new `SERVO_POS_OFFSET` when the OpMode is reinitialised.
-
-With some slight adjustments, position offset modifications can appear truly live,
-
-```java
-@Config
-public class ServoArm {
-    public static double POS_OFFSET = 0.27;
-
-    private Servo servo;
-
-    public ServoArm(HardwareMap hardwareMap) {
-        this.servo = hardwareMap.get(Servo.class, "servo");
-    }
-
-    public void setPosition(double pos) {
-        servo.setPosition(POS_OFFSET + pos);
-    }
-}
-
-public class FixedServoOpMode extends LinearOpMode {
-    @Override
-    public void runOpMode() {
-        ServoArm arm = new ServoArm(hardwareMap);
-
-        waitForStart();
-
-        while (opModeIsActive()) {
-            arm.setPosition(-gamepad1.left_stick_y);
-        }
-    }
-}
-```
+Also, keep the copy semantics of Java primitives in mind when using this feature, value vs. reference behaviour that occurs when passing a value into functions.
 
 FtcDashboard also supports gamepad input, however, the binding system can be axially incorrect and using a modified version of the client will be required. The wiki does not cover this process.
 
