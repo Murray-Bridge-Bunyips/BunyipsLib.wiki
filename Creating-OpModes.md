@@ -78,11 +78,11 @@ public class BasicTeleOp extends BunyipsOpMode {
         // These methods are exposed as per the generic HoldableActuator subsystem 
         arm.setPower(-gamepad2.lsy);  // Sets the arm to be controlled with the second gamepad's left stick, reversed.
         
-        // getDebounced custom method on controllers removes the need to create your own rising-edge detection with booleans
-        // This method will do rising edge detection on a selected button, in this case gamepad2.x and gamepad2.b
-        if (gamepad2.getDebounced(Controls.X)) {
+        // These SDK methods will do rising edge detection on a selected button, in this case gamepad2.x and gamepad2.b
+        //   BunyipsLib also provides stateful rising-edge through the Controller extension, method getDebounced()
+        if (gamepad2.xWasPressed()) {
             claws.toggle(DualServos.ServoSide.LEFT);
-        } else if (gamepad2.getDebounced(Controls.B)) {
+        } else if (gamepad2.bWasPressed()) {
             claws.toggle(DualServos.ServoSide.RIGHT);
         }
 
