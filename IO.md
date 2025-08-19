@@ -62,10 +62,10 @@ protected void activeLoop() {
         // only executes once per press
     }
     if (gamepad1.aWasPressed()) {
-       // alternative to the getDebounced but stateless
+       // alternative to the getDebounced but stateless (SDK feature)
     }
     if (gamepad1.aWasReleased()) {
-       // executes once when A is released
+       // executes once when A is released (SDK feature)
     }
 }
 ```
