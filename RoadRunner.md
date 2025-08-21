@@ -205,6 +205,8 @@ To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](http
 >If you are using a custom Accumulator, switch it back to the default by temporarily commenting it out! Accumulators other than the default are not useful in the tuning process and can cause your tuning to be inaccurate or wrong. Ensure to set the Localizer you wish to use.
 
 ```java
+package org.firstinspires.ftc.teamcode;
+
 import androidx.annotation.NonNull;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -217,9 +219,10 @@ public class RoadRunnerTuning extends RoadRunnerTuningOpMode {
     @NonNull
     @Override
     protected RoadRunnerDrive getDrive() {
+        // TODO: Ensure to switch out `Robot` for your RobotConfig class
         Robot robot = new Robot(); // Assuming @RobotConfig.AutoInit is not being used
         robot.init();
-        return robot.drive; // robot.drive is using a standard Accumulator, with Localizer configured
+        return robot.drive; // Assumes `robot.drive` is exposing a tunable RoadRunnerDrive using a standard Accumulator, with Localizer configured
     }
 }
 ```
