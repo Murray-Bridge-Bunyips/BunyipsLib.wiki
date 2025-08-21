@@ -807,7 +807,7 @@ Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMod
 Set `kA` to a small value like `0.0000001` and slowly increase it by a factor of ten until it starts affecting the plot. Try to make the two lines in chart as close together as possible.
 
 > [!WARNING]
-> Your tuning graph should plateau (flatten) at the top and bottom of the vref lines. An example of an improper vref graph is shown:<div align="center"><img src="https://github.com/user-attachments/assets/9f3ceff1-1808-47e6-bc23-c0704b4192c1" width="40%" /></div><br>
+> Your tuning graph should plateau (flatten) at the top and bottom of the vref lines. An example of an ***improper*** vref graph is shown:<div align="center"><img src="https://github.com/user-attachments/assets/9f3ceff1-1808-47e6-bc23-c0704b4192c1" width="40%" /></div><br>
 > In this case, **increase DISTANCE of ManualFeedforwardTuner in FtcDashboard or decrease your robot `maxWheelVel`**, to ensure a trapezoidal plateau is followed.
 
 > [!IMPORTANT]
