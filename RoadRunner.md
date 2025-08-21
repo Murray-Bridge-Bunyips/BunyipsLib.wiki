@@ -557,7 +557,7 @@ The OpMode uses the following button mappings:
  */
 ```
 
-> [!WARNING]
+> [!CAUTION]
 > Pressing a button will run the corresponding motor. Ensure the space around the robot is clear.
 
 Reverse any motors running in the wrong direction with `setDirection(...)`, and do the same for corresponding drive encoders as well.
@@ -639,7 +639,7 @@ This routine slowly increases the forward power given to the robot and measures 
 
 Place your robot on flat tiles with as much distance in front of it as possible.
 
-> [!WARNING]
+> [!CAUTION]
 > The robot will begin moving forward automatically when the OpMode is started.
 
 Start the OpMode and **press stop immediately when the robot nears the edge of the field.** Don’t expect anything to be displayed in telemetry. All data collected is saved to a file for further analysis.
@@ -701,7 +701,7 @@ MotionProfile motionProfile = new MotionProfile.Builder()
 
 If all is configured correctly, the logger OpMode will move the robot to the left, increasing in speed as it goes (similar to `ForwardRampLogger`).
 
-> [!WARNING]
+> [!CAUTION]
 > The robot will begin moving left automatically when the OpMode is started.
 
 Stop it at any point, keeping in mind that longer runs will collect more data.
@@ -723,7 +723,7 @@ DriveModel driveModel = new DriveModel.Builder()
 
 This routine is very similar to the last except that it rotates in place instead of moving forward. Run it in the same fashion you would run a `ForwardRampLogger` or `LateralRampLogger`, with the added benefit the robot should not crash since it will rotate instead.
 
-> [!WARNING]
+> [!CAUTION]
 > The robot will begin rotating anti-clockwise at increasing speed when the OpMode is started.
 
 The longer the logger is run, the more accurate data will be collected. Run for about 30 seconds. After running the logger, follow the below specific instructions based on your localization method:
@@ -793,7 +793,7 @@ Use FtcDashboard to ensure the robot is tracking relatively accurately, the red 
 
 This routine repeatedly drives forward and back `DISTANCE` units, giving you an opportunity to finalize the feedforward parameters.
 
-> [!WARNING]
+> [!CAUTION]
 > When this OpMode is started, the robot will autonomously drive forward and backwards.
 >
 > At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
@@ -818,7 +818,7 @@ Set `kA` to a small value like `0.0000001` and slowly increase it by a factor of
 
 This routine also goes back and forth DISTANCE units but using combined feedforward and feedback.
 
-> [!WARNING]
+> [!CAUTION]
 > When this OpMode is started, the robot will autonomously drive forward and backwards.
 
 Use this opportunity to tune the feedforward parameters of your trajectory following controller.
