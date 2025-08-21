@@ -266,9 +266,9 @@ There are four built-in accumulators in BunyipsLib.
 
 `Accumulator` instances take constant small readings (pose deltas) from the `Localizer`, and performs some operation to keep track of these small deltas. This functionality is also known as an integrator. It is uncommon for users to use a non-default Accumulator and is not required to be set.
 
->[!NOTE]
->You may wonder, **what's the importance of an Accumulator?** An Accumulator allows you to set the global position of the robot at any time, irrespective of Localizer and track movement
->from the new origin. This behaviour is useful in relocalizing, such as AprilTag or "reasonable bounds" methods.
+> [!NOTE]
+> You may wonder, **what's the importance of an Accumulator?** An Accumulator allows you to set the global position of the robot at any time, irrespective of Localizer and track movement
+> from the new origin. This behaviour is useful in relocalizing, such as AprilTag or "reasonable bounds" methods.
 
 For tuning, leave your Accumulator as the default.
 
@@ -410,6 +410,8 @@ To begin tuning, create a new class that extends [`RoadRunnerTuningOpMode`](http
 > [!IMPORTANT]
 > If you are using a custom Accumulator, switch it back to the default by temporarily commenting it out! Accumulators other than the default are not useful in the tuning process and can cause your tuning to be inaccurate or wrong. Ensure to set the Localizer you wish to use.
 
+A template you can use is shown here for `RobotConfig` class users:
+
 ```java
 package org.firstinspires.ftc.teamcode;
 
@@ -437,7 +439,7 @@ When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tu
 
 RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients. **These coefficients should be built into one cumulative object per constants class, and defined locally wherever your drive is defined to pass them in as arguments (such as in RobotConfig).**
 
-# HardwareTester (optional)
+# `HardwareTester` (optional)
 
 ###### Goal: Hardware sanity check
 
@@ -456,12 +458,12 @@ Remember for Pinpoint devices you will need to reverse the direction on the `Pin
 
 # SparkFun Optical Tracking Odometry Sensor (OTOS only)
 
-If you are using a SparkFun OTOS, follow these tuning steps. Otherwise ignore.
+If you are using a SparkFun OTOS, follow these tuning steps. Otherwise, ignore and continue to the next section.
 
 > [!NOTE]
 > The tuning scalars and offsets presented here should be culminated into a single `OTOSLocalizer.Params` object to pass into the localizer.
 
-#### OTOSAngularScalarTuner (OTOS only)
+#### `OTOSAngularScalarTuner` (OTOS only)
 
 Press START and rotate the robot 10 times (3600 degrees) in place.
 Once you are done, copy the angular scalar displayed by telemetry to your `Params` object for the `OTOSLocalizer`.
@@ -476,9 +478,9 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 > [!NOTE]
 > Calling the `set` method on scalar parameters will take the average between all previous `set` calls. This means you can tune multiple times and repeatedly call `set` on the relevant Params field and internally an arithmetic average will be used between all values. This ensures maximum accuracy.
 
-#### OTOSLinearScalarTuner (OTOS only)
+#### `OTOSLinearScalarTuner` (OTOS only)
 
-Press START and push the robot forward a known distance (e.g. next to a tape measure).
+Press START and push the robot forward a known distance (e.g. **next to a tape measure**).
 Once you are done, record the "Uncorrected Distance Traveled X" value and compute the linear scalar by dividing by the distance travelled in inches. You can alternatively use the Params object which supports conversion between different units via `setMeasuredLinearScalar`.
 
 ```java
@@ -488,7 +490,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
     .build();
 ```
 
-#### OTOSHeadingOffsetTuner (OTOS only)
+#### `OTOSHeadingOffsetTuner` (OTOS only)
 
 > [!NOTE]
 > Ignore the prompt from the tuner to copy the value you get into the `OTOSLocalizer`. It should go into the `Params` object.
@@ -504,7 +506,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
     .build();
 ```
 
-#### OTOSPositionOffsetTuner (OTOS only)
+#### `OTOSPositionOffsetTuner` (OTOS only)
 
 > [!NOTE]
 > Ignore the prompt from the tuner to copy the value you get into the `OTOSLocalizer`. It should go into the `Params` object.
@@ -524,7 +526,7 @@ OTOSLocalizer.Params params = new OTOSLocalizer.Params.Builder()
 > [!NOTE]
 > The position and angular offsets can be measured yourself! These are empirical ways of doing it, and you can do them yourself if you simply measure distances to your robot's centre and calculate the rotation relative to forward on your robot. The only tuners which are "required" are the scalar tuners.
 
-## MecanumDirectionDebugger (mecanum only)
+# `MecanumDirectionDebugger` (mecanum only)
 
 ###### Goal: Ensure Mecanum wheels are configured correctly
 
@@ -555,23 +557,40 @@ The OpMode uses the following button mappings:
  */
 ```
 
+> [!WARNING]
+> Pressing a button will run the corresponding motor. Ensure the space around the robot is clear.
+
 Reverse any motors running in the wrong direction with `setDirection(...)`, and do the same for corresponding drive encoders as well.
 
-## DeadWheelDirectionDebugger (dead wheels only)
+# `DeadWheelDirectionDebugger` (dead wheels only)
 
-Run DeadWheelDirectionDebugger and manually spin the dead-wheels on your robot, either by hand or by pushing the robot. As the robot moves left, parallel deadwheel tick readings should remain relatively stationary, and the perpendicular readings should _increase_.
+###### Goal: ensure dead wheel directions are configured correctly
+
+Run DeadWheelDirectionDebugger and manually spin the dead-wheels on your robot, either by hand or by pushing the robot.
+
+As the robot moves left, parallel deadwheel tick readings should remain relatively stationary, and the perpendicular readings should _increase_.
+
 As the robot moves forward, parallel deadwheel tick readings should _increase_, while the perpendicular readings should remain relatively stationary.
 
-## ForwardPushTest (all minus OTOS)
+Reverse any dead wheels in the wrong direction with `setDirection(...)` on the `RawEncoder` instances.
+
+# `ForwardPushTest` (all minus OTOS)
 
 ###### Goal: determine `DriveModel` field `inPerTick` empirically
 
-Place the robot on the tiles with plenty of room in front. Square the robot up with the grid and make note of its starting position. Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tiles. Record the “ticks traveled” from telemetry before stopping the op mode. Without moving the robot, record also the forward distance traveled on the tiles in inches. Set the inPerTick variable in your drive class to the real distance _in inches_ traveled divided by the ticks traveled.
+You will need a tape measure.
+
+Place the robot on the tiles with plenty of room in front. Square the robot up with the grid and make note of its starting position.
+
+Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tiles.
+Make sure the wheels don’t slip! The motors should spin freely.
+
+Record the “ticks traveled” from telemetry before stopping the OpMode.
+
+Without moving the robot, record also the forward distance traveled on the tiles in inches. Call `setInPerTick()` and set it to the real distance _in inches_ traveled divided by the ticks traveled.
 
 > [!NOTE]
 > If using an OTOS, set `inPerTick` to 1 and record all tick values as inches, as the OTOS reports position in inches.
-
-Make sure the wheels don’t slip! The motors should spin freely.
 
 A DriveModel builder is used to set the `inPerTick` field.
 
@@ -588,11 +607,15 @@ DriveModel driveModel = new DriveModel.Builder()
 > [!NOTE]
 > If your robot is too light to do a ForwardPushTest (encoder slip), you can use a temporary computed value for `inPerTick` using the `setComputedInPerTick` method attached to the `DriveModel` builder.
 
-## LateralPushTest (mecanum with drive encoders only)
+# `LateralPushTest` (mecanum with drive encoders only, no dead wheels)
 
 ###### Goal: determine `DriveModel` field `lateralInPerTick` empirically
 
-This routine is simply a version of `ForwardPushTest` that measures leftward motion instead of forward motion. Set the robot up as before, slowly push it left, and set `lateralInPerTick` to the distance divided by ticks. The value you get should be positive.
+This routine is simply a version of `ForwardPushTest` that measures leftward motion instead of forward motion.
+
+Set the robot up as before, slowly push it left, and set `lateralInPerTick` to the distance divided by ticks. The value you get should be positive.
+
+Supply this value to the `DriveModel` builder in `setLateralInPerTick`/`DistPerTick`:
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
@@ -603,18 +626,23 @@ DriveModel driveModel = new DriveModel.Builder()
 
 You can use the same utility methods from previously for setting custom unit per ticks, but do note a raw decimal `lateralInPerTick` value for these parameters is required for tuning later.
 
-The measured value includes the inevitable strafing slip (previous versions compensated for this explicitly with lateralMultiplier), so you should expect it to be smaller than laterInPerTick by a modest amount.
+The measured value includes the inevitable strafing slip (previous versions compensated for this explicitly with `lateralMultiplier`), so you should expect it to be smaller than `inPerTick` by a modest amount.
 
 > [!TIP]
 > FtcDashboard is now going to be used hereon in the tuning process. Reviewing the IO section for FtcDashboard is strongly recommended if not done already.
 
-## ForwardRampLogger (dead wheels only)
+# `ForwardRampLogger` (dead wheels only)
 
 ###### Goal: determine `MotionProfile` fields `kS` and `kV` empirically
 
 This routine slowly increases the forward power given to the robot and measures the forward velocity over time to calculate the static and velocity feedforward parameters (kS and kV, respectively). By default, the power will increase by 0.1 each second until it reaches 0.9.
 
-Place your robot on the tiles with as much distance in front of it as possible. **Start the OpMode and press stop immediately when the robot nears the edge of the field.** Don’t expect anything to be displayed in telemetry. All data collected is saved to a file for further analysis.
+Place your robot on flat tiles with as much distance in front of it as possible.
+
+> [!WARNING]
+> The robot will begin moving forward automatically when the OpMode is started.
+
+Start the OpMode and **press stop immediately when the robot nears the edge of the field.** Don’t expect anything to be displayed in telemetry. All data collected is saved to a file for further analysis.
 
 > [!WARNING]
 > This OpMode does not terminate on its own, so be sure to press STOP when there is no more room! The longer the logger runs for, the more accurate the regression will be.
@@ -667,13 +695,18 @@ MotionProfile motionProfile = new MotionProfile.Builder()
         .build();
 ```
 
-## LateralRampLogger (mecanum with dead wheels only)
+# `LateralRampLogger` (mecanum with dead wheels only)
 
 ###### Goal: determine `DriveModel` field `lateralInPerTick` empirically
 
-If all is configured correctly, the logger OpMode will move the robot to the left, increasing in speed as it goes (similar to `ForwardRampLogger`). Stop it at any point, keeping in mind that longer runs will collect more data.
+If all is configured correctly, the logger OpMode will move the robot to the left, increasing in speed as it goes (similar to `ForwardRampLogger`).
 
-When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. The slope reported is `lateralInPerTick`.
+> [!WARNING]
+> The robot will begin moving left automatically when the OpMode is started.
+
+Stop it at any point, keeping in mind that longer runs will collect more data.
+
+When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. Use data filtering techniques from previously. The slope reported is `lateralInPerTick`, set through `DriveModel` `setLateralInPerTick()`.
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
@@ -686,17 +719,22 @@ DriveModel driveModel = new DriveModel.Builder()
 > A multiplicative factor alone unfortunately doesn’t adequately capture the strafing behavior of most robots. It’s common to see a plot with a plateau in the beginning:<div align="center"><img src="https://github.com/user-attachments/assets/a0c80375-9a0e-47c1-93dd-89a112cb6d76" width="50%" /></div>
 > There’s nothing much to be done about the poor fit during tuning. Future versions of Road Runner may change the strafing model to get a better fit (progress will be tracked on [this issue](https://github.com/acmerobotics/road-runner-ftc/issues/4)).
 
-## AngularRampLogger (all)
+# `AngularRampLogger` (all)
 
 This routine is very similar to the last except that it rotates in place instead of moving forward. Run it in the same fashion you would run a `ForwardRampLogger` or `LateralRampLogger`, with the added benefit the robot should not crash since it will rotate instead.
 
-The longer the logger is run, the more accurate data will be collected. After running the logger, follow the below specific instructions based on your localization method:
+> [!WARNING]
+> The robot will begin rotating anti-clockwise at increasing speed when the OpMode is started.
 
-### Drive Encoders or OTOS
+The longer the logger is run, the more accurate data will be collected. Run for about 30 seconds. After running the logger, follow the below specific instructions based on your localization method:
+
+## Drive Encoders or OTOS
 
 ###### Goal: determine `DriveModel` field `trackWidthTicks` and `MotionProfile` fields `kS` and `kV` empirically
 
-Go to http://192.168.43.1:8080/tuning/drive-encoder-angular-ramp.html and click the “Latest” button. Use the instructions from the `ForwardRampLogger` analysis to get `kS`, `kV` from the the “Ramp Regression” plot. Then use the same outlier-exclusion technique on the “Track Width Regression” and set `trackWidthTicks` to the “track width” value when you’re finished.
+Go to http://192.168.43.1:8080/tuning/drive-encoder-angular-ramp.html and click the “Latest” button. Use the instructions from the `ForwardRampLogger` analysis to get `kS`, `kV` from the the “Ramp Regression” plot.
+
+Then use the same outlier-exclusion technique on the “Track Width Regression” and call `setTrackWidthTicks()` on `DriveModel` to the “track width” value when you’re finished.
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
@@ -705,11 +743,13 @@ DriveModel driveModel = new DriveModel.Builder()
         .build();
 ```
 
-### Dead Wheels
+## Dead Wheels
 
 ###### Goal: determine `DriveModel` field `trackWidthTicks` and odometry `Params` fields (`perpXTicks`, etc.) empirically
 
-Go to http://192.168.43.1:8080/tuning/dead-wheel-angular-ramp.html and click the “Latest” button. Copy the kS and kV values from ForwardRampLogger into the appropriate boxes and click the “update” button. Use the instructions from the `ForwardRampLogger` analysis to fill in `trackWidthTicks` in `DriveModel` and the wheel position in your localizer `Params` object.
+Go to http://192.168.43.1:8080/tuning/dead-wheel-angular-ramp.html and click the “Latest” button. Copy the kS and kV values from ForwardRampLogger into the appropriate boxes and click the “update” button.
+
+Use the instructions from the `ForwardRampLogger` analysis to fill in `setTrackWidthTicks()` in `DriveModel` and the wheel position in your localizer `Params` object.
 
 **There should be multiple plots. Scroll down to make sure you don’t miss any.**
 
@@ -736,49 +776,59 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 > [!IMPORTANT]
 > To get an accurate `trackWidthTicks` value, you need accurate values for `kS` and `kV`.
 
-## LocalizationTest (all)
+# `LocalizationTest` (all)
 
 ###### Goal: verify robot localization
 
 Running the LocalizationTest, you should be able to control the robot using Gamepad 1.
+
 Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
 
 > [!WARNING]
 > If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly! Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
 
-## ManualFeedforwardTuner (all)
+## `ManualFeedforwardTuner` (all)
 
 ###### Goal: fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
 
 This routine repeatedly drives forward and back `DISTANCE` units, giving you an opportunity to finalize the feedforward parameters.
 
+> [!WARNING]
+> When this OpMode is started, the robot will autonomously drive forward and backwards.
+>
+> At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
+
 To adjust the feedforward components on the dashboard, under the Configuration tab adjust the "[RR] Tuning Parameters" subsection fields `tuningMotionProfile_kS`, `tuningMotionProfile_kV`, and `tuningMotionProfile_kA` entries. A refresh of the page while the OpMode is active may be required if these fields are null or not visible.
 
-Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMode, and graph `vref` against `v0`. Set `kA` to a small value like `0.0000001` and slowly increase it by a factor of ten until it starts affecting the plot. Try to make the two lines in chart as close together as possible.
+Open FTC Dashboard by navigating to http://192.168.43.1:8080/dash. Run the OpMode, and graph `vref` against `v0`.
+
+Set `kA` to a small value like `0.0000001` and slowly increase it by a factor of ten until it starts affecting the plot. Try to make the two lines in chart as close together as possible.
 
 > [!WARNING]
 > Your tuning graph should plateau (flatten) at the top and bottom of the vref lines. An example of an improper vref graph is shown:<div align="center"><img src="https://github.com/user-attachments/assets/9f3ceff1-1808-47e6-bc23-c0704b4192c1" width="40%" /></div><br>
 > In this case, **increase DISTANCE of ManualFeedforwardTuner in FtcDashboard or decrease your robot `maxWheelVel`**, to ensure a trapezoidal plateau is followed.
 
-> [!TIP]
-> At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
-
 > [!IMPORTANT]
 > If you see bumps on your graph when the robot is decelerating, as shown below, this is normal. <div align="center"><img src="https://github.com/user-attachments/assets/f0674c4f-5c82-44d3-ba3a-5b52c83df1f1" width="35%" /></div><br>
 > This issue is caused by a fundamental hardware issue in the robot hubs that cannot be resolved. There is not much you can do about these bumps, so you can ignore them and tune the rest of the graph as best as you can.
 
-## ManualFeedbackTuner (all)
+# `ManualFeedbackTuner` (all)
 
 ###### Goal: tune the `MecanumGains`/`TankGains` coefficients
 
 This routine also goes back and forth DISTANCE units but using combined feedforward and feedback.
+
+> [!WARNING]
+> When this OpMode is started, the robot will autonomously drive forward and backwards.
 
 Use this opportunity to tune the feedforward parameters of your trajectory following controller.
 
 > [!TIP]
 > If the robot goes off course, you can take over control by holding down the right bumper. Releasing will start following a straight line trajectory from the current robot pose forward.
 
-### MecanumDrive
+Follow the instructions depending on your drive:
+
+## MecanumDrive
 
 There are two gains for each travel direction (forward, lateral, heading). The first (“position gain”) is like the proportional term of a position PID, and the second (“velocity gain”) is like the derivative term of a position PID. Here are some tips:
 
@@ -792,7 +842,7 @@ These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tun
 > [!NOTE]
 > A browser page refresh may be required if you only see null fields for the Mecanum gains. The TankGains fields should remain null.
 
-### TankDrive
+## TankDrive
 
 The two Ramsete gains shouldn’t need much tuning. According to the [FRC Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/ramsete.html), “Larger values of `bBar` make convergence more aggressive like a proportional term whereas larger values of `zeta` provide more damping in the response.”
 
@@ -801,7 +851,7 @@ These fields can be tuned on the dashboard under "[RR] Tuning Parameters" > `tun
 > [!NOTE]
 > A browser page refresh may be required if you only see null fields for the tank gains. The MecanumGains fields should remain null.
 
-## SplineTest (all)
+# `SplineTest` (all, optional)
 
 ###### Goal: verify complete tuning process
 
