@@ -40,6 +40,7 @@ Odometry wheels are modelled from a limited `DcMotor` instance, where in RoadRun
 In `RobotConfig`, to define dead wheels, you can simply use the `getHardware()` method. Declare these as regular hardware if you're going to use them, and pass them into your localizer constructor for the `RawEncoder` parameters.
 
 For example, for two-wheel odometry, with a parallel (`par`) and perpendicular (`perp`) wheel:
+
 ```java
 // Deadwheels can be connected to ports with other motors on them! This is perfectly fine to do as directionality is unaffected on the actual motor.
 hw.par = getHardware("br", RawEncoder.class, (d) -> d.setDirection(DcMotorSimple.Direction.FORWARD));
@@ -53,7 +54,7 @@ Other devices such as the Pinpoint and OTOS are constructed as normally through 
 
 # Constructing
 
-**Recall:** A *Localizer* records small changes in position made by the robot within one hardware cycle. An *Accumulator* tallies these small steps up to give the general pose of the robot.
+**Recall:** A _Localizer_ records small changes in position made by the robot within one hardware cycle. An _Accumulator_ tallies these small steps up to give the general pose of the robot.
 
 To set a desired localizer and accumulator with your drive instance (`TankDrive` or `MecanumDrive`), pass them as arguments to the `withLocalizer()` and `withAccumulator()` methods on the constructor.
 
@@ -92,7 +93,9 @@ The tuning steps will guide you in finding these parameters and what to call on 
 
 ## Localizers
 
-The six main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these six standard localizers below.
+The six main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to.
+
+Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these six standard localizers below.
 
 <details>
 
@@ -113,6 +116,7 @@ Simply construct a `MecanumDrive` and ensure the four encoders are plugged into 
 > MecanumLocalizer localizer = (MecanumLocalizer) drive.getLocalizer();
 > localizer.frontLeft.setDirection(/* ... */); // repeat for other three motors backLeft, backRight, frontRight
 > ```
+
 </details>
 
 <details>
@@ -137,6 +141,7 @@ Simply construct a `TankDrive` and ensure the encoders are plugged into the whee
 > localizer.rightEncs.get(0).setDirection(/* ... */); // first encoder on the right side
 > localizer.leftEncs.forEach(e -> e.setDirection(/* ... */)); // can also optionally specify every encoder on a side using List functions
 > ```
+
 </details>
 
 <details>
@@ -149,9 +154,11 @@ Uses three dead wheels (two parallel, one perpendicular) to localize the robot. 
 </div>
 
 #### Using a ThreeWheelLocalizer
+
 Call `withLocalizer` on your drive instance, using a `ThreeWheelLocalizer` instance.
 
 This Localizer will rely on the `DriveModel` used in the main drive, a `ThreeWheelLocalizer.Params` object, and three `RawEncoder` dead wheels.
+
 ```java
 // driveModel should already be defined as it is needed by your drive constructor ...
 
@@ -164,6 +171,7 @@ ThreeWheelLocalizer.Params localizerParams = new ThreeWheelLocalizer.Params.Buil
 drive = new Drive(...)
     .withLocalizer(new ThreeWheelLocalizer(driveModel, localizerParams, parLeft, parRight, perp));
 ```
+
 </details>
 
 <details>
@@ -176,9 +184,11 @@ Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize 
 </div>
 
 #### Using a TwoWheelLocalizer
+
 Call `withLocalizer` on your drive instance, using a `TwoWheelLocalizer` instance.
 
 This Localizer will rely on the `DriveModel` used in the main drive, a `TwoWheelLocalizer.Params` object, two `RawEncoder` dead wheels, and one `IMU`.
+
 ```java
 // driveModel should already be defined as it is needed by your drive constructor ...
 
@@ -191,6 +201,7 @@ TwoWheelLocalizer.Params localizerParams = new TwoWheelLocalizer.Params.Builder(
 drive = new Drive(...)
     .withLocalizer(new TwoWheelLocalizer(driveModel, localizerParams, par, perp, imu));
 ```
+
 </details>
 
 <details>
@@ -201,6 +212,7 @@ The Pinpoint computer delegates odometry calculations to a co-processor allowing
 Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. Since these localizers are so similar, the Pinpoint localizer uses an extension of `TwoWheelLocalizer.Params`.
 
 #### Using a PinpointLocalizer
+
 Call `withLocalizer` on your drive instance, using a `PinpointLocalizer` instance.
 
 This Localizer will rely on the `DriveModel` used in the main drive, a `PinpointLocalizer.Params` object, and one `GoBildaPinpointDriver` hardware object.
@@ -221,6 +233,7 @@ PinpointLocalizer.Params localizerParams = new PinpointLocalizer.Params.Builder(
 drive = new Drive(...)
     .withLocalizer(new PinpointLocalizer(driveModel, localizerParams, pinpoint));
 ```
+
 </details>
 
 <details>
@@ -229,9 +242,11 @@ drive = new Drive(...)
 Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters found by Tuning.
 
 #### Using an OTOSLocalizer
+
 Call `withLocalizer` on your drive instance, using an `OTOSLocalizer` instance.
 
 This Localizer will rely on a `OTOSLocalizer.Params` object, and one `SparkFunOTOS` hardware object.
+
 ```java
 // Add this with your other params (DriveModel, MotionProfile, etc.)
 OTOSLocalizer.Params localizerParams = new OTOSLocalizer.Params.Builder()
@@ -242,26 +257,145 @@ OTOSLocalizer.Params localizerParams = new OTOSLocalizer.Params.Builder()
 drive = new Drive(...)
     .withLocalizer(new OTOSLocalizer(localizerParams, otos));
 ```
+
 </details>
 
 ## Accumulators
 
-### Accumulator (default)
+There are four built-in accumulators in BunyipsLib.
+
+`Accumulator` instances take constant small readings (pose deltas) from the `Localizer`, and performs some operation to keep track of these small deltas. This functionality is also known as an integrator. It is uncommon for users to use a non-default Accumulator and is not required to be set.
+
+> [!NOTE] >**What's the importance of an Accumulator?** An Accumulator allows you to set the global position of the robot at any time, irrespective of Localizer and track movement
+> from the new origin. This behaviour is useful in relocalizing, such as AprilTag or "reasonable bounds" methods.
+
+For tuning, leave your Accumulator as the default.
+
+<details>
+<summary><h3>Accumulator (default)</h3></summary>
 
 Accumulates pose based on updates by the Localizer and performs no other changes.
 
-### AprilTagRelocalizingAccumulator
+Mathematically, the accumulator performs the operation:
+
+```java
+pose = pose + localizer.update();
+```
+
+where a localizer update is a small change in the position of the robot since the last hardware loop.
+
+To use the Accumulator, no code is required. Do not call `withAccumulator` on your drive instance.
+
+</details>
+
+<details>
+<summary><h3>AprilTagRelocalizingAccumulator</h3></summary>
 
 Uses a configured `AprilTag` processor to relocalize the robot pose, internally uses Kalman filters to smoothen out and fuse readings.
-Read more about this accumulator configuration in the [Vision](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Vision) section.
+Read more about this processor configuration in the [Vision](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Vision) section.
 
-### BoundedAccumulator
+Mathematically, the `AprilTagRelocalizingAccumulator` functions the same as the `Accumulator`, but sets a new tracking origin when
+a registered AprilTag is detected.
 
-A standard accumulator with restrictions/clamps on where the robot pose is able to be positioned, such as restricting the pose to the field to allow for relocalization by running into a wall.
+To use the `AprilTagRelocalizingAccumulator`, construct one and pass it to `withAccumulator`:
 
-### PeriodicIMUAccumulator
+```java
+// Set up Vision and and AprilTag processor here ... Review the Vision section of the Wiki
 
-Periodically polls the IMU every time period you define to set the current pose of the robot to the IMU heading. Useful for relocalizing three-wheel odometry.
+drive = new Drive(...)
+    // Other Localizer setup goes here ...
+    .withAccumulator(new AprilTagRelocalizingAccumulator(aprilTag));
+```
+
+Review the API docs of `AprilTagRelocalizingAccumulator` to set Kalman gains or to use heading estimates from the tags.
+
+</details>
+
+<details>
+<summary><h3>BoundedAccumulator</h3></summary>
+
+By default, the Accumulator has no limit on what the robot pose can be. It is _not_ limited to the field dimensions.
+
+`BoundedAccumulator` is the standard `Accumulator` with restrictions/clamps on where the robot pose can be.
+
+By restricting the pose to the field, robots can relocalize by ramming into a wall until the pose estimate catches up.
+
+To use the `BoundedAccumulator`, construct one and pass it to `withAccumulator`.
+You will need to supply the robot radius (approximate distance from the center of the robot to the furthest edge) as the only constructor parameter:
+
+```java
+drive = new Drive(...)
+    // Other Localizer setup goes here ...
+    .withAccumulator(new BoundedAccumulator(Inches.of(9)));
+```
+
+By default, no zone restrictions are registered and functions exactly like a normal `Accumulator`.
+Set them with `.withRestrictedAreas()` on the `BoundedAccumulator`, as shown:
+
+```java
+new BoundedAccumulator(Inches.of(9)).withRestrictedAreas(Field.MAX_BOUNDS)
+```
+
+There also exists season-specific obstructions, e.g. `.withRestrictedAreas(Field.Season.INTO_THE_DEEP)`, or you can supply your own `Rect` instance:
+
+```java
+new BoundedAccumulator(Inches.of(9)).withRestrictedAreas(new Rect(new Vector2d(-1, -1), new Vector2d(2, 2), Meters));
+```
+
+</details>
+
+<details>
+<summary><h3>PeriodicIMUAccumulator</h3></summary>
+
+Periodically polls the IMU every time period you define to set the current pose heading of the robot to the IMU heading.
+
+This is useful for relocalizing three-wheel odometry that may drift over time.
+
+Note that this accumulator is useless if the REV Hub IMU is used as part of your localization to begin with (e.g. `TwoWheelLocalizer`, `MecanumLocalizer`).
+
+To use the `PeriodicIMUAccumulator`, construct one and pass it to `withAccumulator`. The constructor will take in one `IMU` and the relocalization interval.
+
+```java
+drive = new Drive(...)
+    // Other Localizer setup goes here ...
+    .withAccumulator(new PeriodicIMUAccumulator(imu, Seconds.of(10)));
+```
+
+</details>
+
+<details>
+<summary><h3>CustomAccumulator</h3></summary>
+
+A custom accumulator based on user instruction is available for special implementations of accumulation.
+
+This accumulator is intended for advanced users only.
+
+To use it, extend `CustomAccumulator` and supply it into `withAccumulator`.
+
+The `CustomAccumulator` has access to special methods that call on the root `Accumulator`, if you wish.
+You can mutate the fields `pose` and `velocity` to set the final accumulator readings.
+
+Ensure to register any accumulators you use inside your `CustomAccumulator` with `register()`.
+To run the base accumulation, call `internalAccumulate(twist)`. This will update `pose` and `velocity` with what the `Accumulator` would initially do.
+
+```java
+// An anonymous class can also be used as shown here
+drive = new Drive(...)
+    // Other localizer setup here ...
+    .withAccumulator(new CustomAccumulator() {
+        @Override
+        public void accumulate(@NonNull Twist2dDual<Time> twist) {
+            internalAccumulate(twist); // Update pose and velocity by the Localizer
+            pose = new Pose2d(pose.position, getExternalHeading()); // E.g. using some other heading source
+            // E.g. advanced actions
+            if (velocity.linearVel.norm() > 10) {
+                // Does something in the Accumulator if the robot is moving faster than 10 inches per second
+            }
+        }
+    });
+```
+
+</details>
 
 # Tuning
 
@@ -303,7 +437,9 @@ When you run the OpMode, you will be greeted by a `TelemetryMenu` to select a Tu
 RoadRunner tuning can now begin. If applicable to your robot (denoted by brackets after the step), run the OpMode in the title and follow the instructions under each section sequentially until you reach the bottom. The goal is to fill in all the coefficients for the `DriveModel`, `MotionProfile`, `Mecanum` or `TankGains`, and any other Localizer coefficients. **These coefficients should be built into one cumulative object per constants class, and defined locally wherever your drive is defined to pass them in as arguments (such as in RobotConfig).**
 
 # HardwareTester (optional)
+
 ###### Goal: Hardware sanity check
+
 Use the BunyipsLib-integrated Hardware Tester OpMode to ensure motors and dead-wheels are configured and counting correctly.
 
 If you would like to reverse an encoder, it can be done on the internal encoder object (if using `RawEncoder`), or on the `Encoder` object
