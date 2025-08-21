@@ -789,7 +789,7 @@ Use FtcDashboard to ensure the robot is tracking relatively accurately, the red 
 >
 >Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
 
-## `ManualFeedforwardTuner` (all)
+# `ManualFeedforwardTuner` (all)
 
 ###### Goal: fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
 
