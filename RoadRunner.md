@@ -94,7 +94,9 @@ The tuning steps will guide you in finding these parameters and what to call on 
 
 The six main localizers used in RoadRunner are listed here. Picking a localizer depends on what hardware you have access to. Additional Localizers exist with alternative/partial localization capabilities and can be read on the [official accompanying Javadoc](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/index.html). Partial localizers cannot be tuned for as they do not function like these six standard localizers below.
 
-### MecanumLocalizer (default for MecanumDrive)
+<details>
+
+<summary><h3>MecanumLocalizer (default for MecanumDrive)</h3></summary>
 
 Uses the IMU and four Mecanum wheel encoders to localize the robot. Does not require localizer-specific parameters.
 
@@ -102,7 +104,6 @@ Uses the IMU and four Mecanum wheel encoders to localize the robot. Does not req
 
 Simply construct a `MecanumDrive` and ensure the four encoders are plugged into the wheels. This is the default localizer for `MecanumDrive`.
 
-> [!WARNING]
 > The direction of each motor is _independent_ of the localizer direction. **If you reverse a motor, it does not impact the encoder direction**, and if you reverse an encoder, it does not impact the motor direction. You will need to reverse the encoder _and_ the motor if you want to reverse the entire motor.
 >
 > If you wish to reverse some encoders on the `MecanumLocalizer`, you can access the default localizer with `getLocalizer()` and cast it to `MecanumLocalizer` and make modifications. Note this only works if no other localizer has been selected.
@@ -112,8 +113,11 @@ Simply construct a `MecanumDrive` and ensure the four encoders are plugged into 
 > MecanumLocalizer localizer = (MecanumLocalizer) drive.getLocalizer();
 > localizer.frontLeft.setDirection(/* ... */); // repeat for other three motors backLeft, backRight, frontRight
 > ```
+</details>
 
-### TankLocalizer (default for TankDrive)
+<details>
+
+<summary><h3>TankLocalizer (default for TankDrive)</h3></summary>
 
 Uses the left and right sets of wheel encoders to localize the robot. Does not require localizer-specific parameters.
 
@@ -121,7 +125,6 @@ Uses the left and right sets of wheel encoders to localize the robot. Does not r
 
 Simply construct a `TankDrive` and ensure the encoders are plugged into the wheels. This is the default localizer for `TankDrive`.
 
-> [!WARNING]
 > The direction of each motor is _independent_ of the localizer direction. **If you reverse a motor, it does not impact the encoder direction**, and if you reverse an encoder, it does not impact the motor direction. You will need to reverse the encoder _and_ the motor if you want to reverse the entire motor.
 >
 > If you wish to reverse some encoders on the `TankLocalizer`, you can access the default localizer with `getLocalizer()` and cast it to `TankLocalizer` and make modifications to each encoder list. Note this only works if no other localizer has been selected.
@@ -134,8 +137,10 @@ Simply construct a `TankDrive` and ensure the encoders are plugged into the whee
 > localizer.rightEncs.get(0).setDirection(/* ... */); // first encoder on the right side
 > localizer.leftEncs.forEach(e -> e.setDirection(/* ... */)); // can also optionally specify every encoder on a side using List functions
 > ```
+</details>
 
-### ThreeWheelLocalizer
+<details>
+<summary><h3>ThreeWheelLocalizer</h3></summary>
 
 Uses three dead wheels (two parallel, one perpendicular) to localize the robot. Offers faster loop times compared to the TwoWheelLocalizer. Uses an instance of `ThreeWheelLocalizer.Params` to define the `par0Ticks`, `par1Ticks`, and `perpXTicks` fields (found during Tuning).
 
@@ -159,8 +164,10 @@ ThreeWheelLocalizer.Params localizerParams = new ThreeWheelLocalizer.Params.Buil
 drive = new Drive(...)
     .withLocalizer(new ThreeWheelLocalizer(driveModel, localizerParams, parLeft, parRight, perp));
 ```
+</details>
 
-### TwoWheelLocalizer
+<details>
+<summary><h3>TwoWheelLocalizer</h3></summary>
 
 Uses two dead wheels (one parallel, one perpendicular) plus the IMU to localize the robot. Uses an instance of `TwoWheelLocalizer.Params` to define the `parYTicks` and `perpXTicks` fields (found during Tuning).
 
@@ -184,8 +191,10 @@ TwoWheelLocalizer.Params localizerParams = new TwoWheelLocalizer.Params.Builder(
 drive = new Drive(...)
     .withLocalizer(new TwoWheelLocalizer(driveModel, localizerParams, par, perp, imu));
 ```
+</details>
 
-### goBILDA® Pinpoint Odometry Computer
+<details>
+<summary><h3>goBILDA® Pinpoint Odometry Computer</h3></summary>
 
 The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy. The tuning process for the Pinpoint is the same as tuning for `TwoWheelLocalizer`.
 
@@ -196,7 +205,6 @@ Call `withLocalizer` on your drive instance, using a `PinpointLocalizer` instanc
 
 This Localizer will rely on the `DriveModel` used in the main drive, a `PinpointLocalizer.Params` object, and one `GoBildaPinpointDriver` hardware object.
 
-> [!WARNING]
 > To set the direction of your Pinpoint wheels, define them in the `PinpointLocalizer.Params` extension, which will be applied to the driver on localizer initialisation. **Do not set them directly on the `GoBildaPinpointDriver`** as tuning support will not work.
 
 ```java
@@ -213,7 +221,10 @@ PinpointLocalizer.Params localizerParams = new PinpointLocalizer.Params.Builder(
 drive = new Drive(...)
     .withLocalizer(new PinpointLocalizer(driveModel, localizerParams, pinpoint));
 ```
-### SparkFun Optical Tracking Odometry Sensor (OTOS)
+</details>
+
+<details>
+<summary><h3>SparkFun Optical Tracking Odometry Sensor (OTOS)</h3></summary>
 
 Uses a floor-mounted laser to track relative robot movements over field tiles, in combination with an internal IMU to localize. Uses an instance of `OTOSLocalizer.Params` with parameters found by Tuning.
 
@@ -231,6 +242,7 @@ OTOSLocalizer.Params localizerParams = new OTOSLocalizer.Params.Builder()
 drive = new Drive(...)
     .withLocalizer(new OTOSLocalizer(localizerParams, otos));
 ```
+</details>
 
 ## Accumulators
 
