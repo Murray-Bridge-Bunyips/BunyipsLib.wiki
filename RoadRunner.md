@@ -266,8 +266,9 @@ There are four built-in accumulators in BunyipsLib.
 
 `Accumulator` instances take constant small readings (pose deltas) from the `Localizer`, and performs some operation to keep track of these small deltas. This functionality is also known as an integrator. It is uncommon for users to use a non-default Accumulator and is not required to be set.
 
-> [!NOTE] >**What's the importance of an Accumulator?** An Accumulator allows you to set the global position of the robot at any time, irrespective of Localizer and track movement
-> from the new origin. This behaviour is useful in relocalizing, such as AprilTag or "reasonable bounds" methods.
+>[!NOTE]
+>You may wonder, **what's the importance of an Accumulator?** An Accumulator allows you to set the global position of the robot at any time, irrespective of Localizer and track movement
+>from the new origin. This behaviour is useful in relocalizing, such as AprilTag or "reasonable bounds" methods.
 
 For tuning, leave your Accumulator as the default.
 
