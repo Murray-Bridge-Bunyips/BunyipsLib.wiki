@@ -14,7 +14,12 @@ Drive subsystems are special subsystems that implement the `Moveable` interface.
 </div>
 <br>
 
-[Localizer](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizer/index.html) instances record pose deltas, passing them into an [Accumulator](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization.accumulators/-accumulator/index.html) which tallies up all pose deltas, exposed as part of the [Localizable](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizable/index.html) interface which is a subset of the [Moveable](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-moveable/index.html) interface. The Moveable interface exposes an additional method, `setPower()`, to set a target velocity vector.
+[Localizer](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizer/index.html) instances record pose deltas (small changes to the pose), passing them into an [Accumulator](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization.accumulators/-accumulator/index.html) which tallies up all pose deltas, exposed as part of the [Localizable](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization/-localizable/index.html) interface which is a subset of the [Moveable](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive/-moveable/index.html) interface.
+
+>[!IMPORTANT]
+>A Localizer will capture any small changes to the robot's position since the last loop and send them to the Accumulator. The Accumulator will sum these small changes up. The Accumulator is read by Localizable interface to expose the robot's global position.
+
+The Moveable interface exposes an additional method, `setPower()`, to set a target velocity vector.
 ```java
 drive.setPower(Geometry.vel(1, 1, 0)); // Sets power to move the drive left-forward
 drive.setPower(Geometry.zeroVel()); // Stops the drive
