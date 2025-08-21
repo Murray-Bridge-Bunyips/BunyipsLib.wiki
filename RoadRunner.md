@@ -10,7 +10,7 @@ Ensure to review the Geometry section of the [Paradigms](https://github.com/Murr
 
 You can also (optionally) find information about specific RoadRunner terminology used (localization, motion profile, dead wheel, open/closed loop) [here](https://learnroadrunner.com/before-you-start.html#terms-to-know) and [here](https://learnroadrunner.com/introduction.html#frequently-asked-questions).
 
-# Picking your components
+# Hardware abstractions
 
 > [!TIP]
 > Review [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems#drive-subsystems) section from the Subsystems page for a quick overview of how RoadRunner drive and BunyipsLib components interact with each other.
@@ -51,7 +51,7 @@ hw.perp = getHardware("bl", RawEncoder.class, (d) -> d.setDirection(DcMotorSimpl
 
 Other devices such as the Pinpoint and OTOS are constructed as normally through `getHardware()` in a `RobotConfig` (or by the conventional `hardwareMap`).
 
-## Constructing
+# Constructing
 
 **Recall:** A *Localizer* records small changes in position made by the robot within one hardware cycle. An *Accumulator* tallies these small steps up to give the general pose of the robot.
 
