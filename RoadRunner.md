@@ -785,13 +785,15 @@ Running the LocalizationTest, you should be able to control the robot using Game
 Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
 
 > [!WARNING]
-> If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly! Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
+> If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly!
+>
+>Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
 
 ## `ManualFeedforwardTuner` (all)
 
 ###### Goal: fine-tune `MotionProfile` fields `kS`, `kV`, and adding in `kA`
 
-This routine repeatedly drives forward and back `DISTANCE` units, giving you an opportunity to finalize the feedforward parameters.
+This routine repeatedly drives forward and back (by default) 72 inches (3 field tiles), giving you an opportunity to finalise the feedforward parameters. This distance can be adjusted by modifying the value `ManualFeedforwardTuner.DISTANCE` in inches.
 
 > [!CAUTION]
 > When this OpMode is started, the robot will autonomously drive forward and backwards.
@@ -816,7 +818,8 @@ Set `kA` to a small value like `0.0000001` and slowly increase it by a factor of
 
 ###### Goal: tune the `MecanumGains`/`TankGains` coefficients
 
-This routine also goes back and forth DISTANCE units but using combined feedforward and feedback.
+This routine also goes back and forth (by default) 64 inches (2.7 field tiles), but using combined feedforward and feedback.
+This distance can be adjusted by modifying the value `ManualFeedbackTuner.DISTANCE` in inches.
 
 > [!CAUTION]
 > When this OpMode is started, the robot will autonomously drive forward and backwards.
