@@ -607,7 +607,7 @@ DriveModel driveModel = new DriveModel.Builder()
 > [!NOTE]
 > If your robot is too light to do a ForwardPushTest (encoder slip), you can use a temporary computed value for `inPerTick` using the `setComputedInPerTick` method attached to the `DriveModel` builder.
 
-# `LateralPushTest` (mecanum with drive encoders only, no dead wheels)
+# `LateralPushTest` (mecanum with drive encoders only)
 
 ###### Goal: determine `DriveModel` field `lateralInPerTick` empirically
 
