@@ -308,7 +308,7 @@ drive = new Drive(...)
     .withAccumulator(new AprilTagRelocalizingAccumulator(aprilTag));
 ```
 
-Review the API docs of `AprilTagRelocalizingAccumulator` to set Kalman gains or to use heading estimates from the tags.
+Review the API docs of [`AprilTagRelocalizingAccumulator`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.localization.accumulators/-april-tag-relocalizing-accumulator/index.html) to set Kalman gains or to use heading estimates from the tags.
 
 </details>
 
