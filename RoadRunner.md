@@ -1359,7 +1359,8 @@ If using an implicit `makeTrajectory()` call (no pose argument) and you provide 
 
 If you wish to map the pose anyways, explicitly pass the pose parameter (the used parameter in an implicit calling is `Storage.memory().lastKnownPosition`).
 
-> [!IMPORTANT] >_Why does this happen?_ When an implicit call to makeTrajectory() is made, it is assumed that the current pose of the robot at the time of calling will be used. As such, performing a PoseMap on this current pose will discard the fact that the current pose does not need to be mapped, and will cause unexpected behaviour.
+> [!IMPORTANT]
+>_Why does this happen?_ When an implicit call to makeTrajectory() is made, it is assumed that the current pose of the robot at the time of calling will be used. As such, performing a PoseMap on this current pose will discard the fact that the current pose does not need to be mapped, and will cause unexpected behaviour.
 
 You can review more about how the pose map impacts the coordinates on the official docs linked above.
 
