@@ -803,7 +803,7 @@ This routine repeatedly drives forward and back (by default) 72 inches (3 field 
 > [!CAUTION]
 > When this OpMode is started, the robot will autonomously drive forward and backwards.
 >
-> At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, allowing you to reset the position of the bot. Pressing B/O (Xbox/PS4) will return to the tuning process.
+> At this point, the robot still has no feedback and may drift over many cycles. Pressing Y/Δ (Xbox/PS4) will pause the tuning process and enter driver override, enabling Gamepad 1 to drive the robot to correct the position. Pressing B/O (Xbox/PS4) will return to the tuning process.
 
 To adjust the feedforward components on the dashboard, under the Configuration tab adjust the "[RR] Tuning Parameters" subsection fields `tuningMotionProfile_kS`, `tuningMotionProfile_kV`, and `tuningMotionProfile_kA` entries. A refresh of the page while the OpMode is active may be required if these fields are null or not visible.
 
