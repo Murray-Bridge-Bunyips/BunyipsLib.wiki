@@ -585,14 +585,14 @@ Place the robot on the tiles with plenty of room in front. Square the robot up w
 Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tiles.
 Make sure the wheels don’t slip! The motors should spin freely.
 
-Record the “ticks traveled” from telemetry before stopping the OpMode.
+Record the “ticks traveled” from telemetry before stopping the OpMode. If you start your tape measure at the front of the robot, push the robot until the front of the robot moves to the end of the tape measure. This means you should measure center-to-center, front-to-front, etc.
 
 Without moving the robot, record also the forward distance traveled on the tiles in inches. Call `setInPerTick()` and set it to the real distance _in inches_ traveled divided by the ticks traveled.
 
 > [!NOTE]
 > If using an OTOS, set `inPerTick` to 1 and record all tick values as inches, as the OTOS reports position in inches.
 
-A DriveModel builder is used to set the `inPerTick` field.
+A DriveModel builder is used to set the `inPerTick` field. **Make sure you use decimals when dividing, e.g. `.setInPerTick(100.0 / 12345)`.**
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
