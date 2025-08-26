@@ -705,7 +705,7 @@ If all is configured correctly, the logger OpMode will move the robot to the lef
 
 Stop it at any point, keeping in mind that longer runs will collect more data.
 
-When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. Use data filtering techniques from previously. The slope reported is `lateralInPerTick`, set through `DriveModel` `setLateralInPerTick()`.
+When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. Use data filtering techniques from previously. The slope reported is `lateralInPerTick`, set through `DriveModel` `setLateralInPerTick()`. **Lateral in-per-tick should not be negative. You may need to invert it.**
 
 You will need to paste a decimal version of your `inPerTick`, as well as your `kV` and `kA` to see the graph. Press "update" when you input these values.
 
@@ -752,7 +752,7 @@ Go to http://192.168.43.1:8080/tuning/dead-wheel-angular-ramp.html and click the
 
 Use the instructions from the `ForwardRampLogger` analysis to fill in `setTrackWidthTicks()` in `DriveModel` and the wheel position in your localizer `Params` object.
 
-**There should be multiple plots. Scroll down to make sure you don’t miss any.**
+***There should be multiple plots. Scroll down to make sure you don’t miss any.***
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
@@ -781,9 +781,13 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
 
 ###### Goal: verify robot localization
 
+Ensure to build your code to the robot before proceeding.
+
 Running the LocalizationTest, you should be able to control the robot using Gamepad 1.
 
 Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
+
+If you haven't used FtcDashboard, review it [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO#ftcdashboard), and switch to "Field" view using the dropdown in the top right.
 
 > [!WARNING]
 > If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly!
