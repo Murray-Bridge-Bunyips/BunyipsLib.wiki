@@ -580,12 +580,11 @@ Reverse any dead wheels in the wrong direction with `setDirection(...)` on the `
 
 You will need a tape measure.
 
-Place the robot on the tiles with plenty of room in front. Square the robot up with the grid and make note of its starting position.
+Place the robot on the tiles with plenty of room in front. Square the robot up with the tape measure and make note of its starting position.
 
-Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tiles.
-Make sure the wheels don’t slip! The motors should spin freely.
+Run ForwardPushTest and then slowly push or pull the robot straight until the end of the tape measure. If you start your tape measure at the front of the robot, push the robot until the front of the robot moves to the end of the tape measure. This means you should measure center-to-center, front-to-front, etc.
 
-Record the “ticks traveled” from telemetry before stopping the OpMode. If you start your tape measure at the front of the robot, push the robot until the front of the robot moves to the end of the tape measure. This means you should measure center-to-center, front-to-front, etc.
+Make sure the wheels don’t slip! The motors should spin freely. Record the “ticks traveled” from telemetry before stopping the OpMode. 
 
 Without moving the robot, record also the forward distance traveled on the tiles in inches. Call `setInPerTick()` and set it to the real distance _in inches_ traveled divided by the ticks traveled.
 
