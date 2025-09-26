@@ -209,7 +209,7 @@ drive = new Drive(...)
 
 The Pinpoint computer delegates odometry calculations to a co-processor allowing much faster odometry accuracy. The tuning process for the Pinpoint is the same as tuning for `TwoWheelLocalizer`.
 
-Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. Since these localizers are so similar, the Pinpoint localizer uses an extension of `TwoWheelLocalizer.Params`.
+Uses two dead wheels (one parallel, one perpendicular) plus the Pinpoint IMU to localize. This makes the parameters for the `PinpointLocalizer` very similar to the `TwoWheelLocalizer`. The only difference is that the direction of wheels will also need to be set through this parameters object.
 
 #### Using a PinpointLocalizer
 
@@ -223,6 +223,7 @@ This Localizer will rely on the `DriveModel` used in the main drive, a `Pinpoint
 // driveModel should already be defined as it is needed by your drive constructor ...
 
 // Add this with your other params (DriveModel, MotionProfile, etc.)
+// This should replace your TwoWheelLocalizer.Params if you're using one!
 PinpointLocalizer.Params localizerParams = new PinpointLocalizer.Params.Builder()
         .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED) // Set directions here!
         .setInitialPerpDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
@@ -769,6 +770,13 @@ ThreeWheelLocalizer.Params localiserParams = new ThreeWheelLocalizer.Params.Buil
 
 // For two-wheel
 TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder()
+        .setParYTicks(parYTicks)
+        .setPerpXTicks(perpXTicks)
+        .build()
+
+// For Pinpoint
+PinpointParams.Params localiserParams = new PinpointParams.Params.Builder()
+        // ...
         .setParYTicks(parYTicks)
         .setPerpXTicks(perpXTicks)
         .build()
