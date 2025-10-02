@@ -325,7 +325,9 @@ public class Robot extends RobotConfig {
 }
 ```
 
-The `Motor` instance is described in the section below, which exposes the ability for a motor to respond directly to a `SystemController` via `setRunToPositionController` and `setRunUsingEncoderController`.
+The `Motor` instance is described in the section below, which exposes the ability for a motor to respond directly to a `SystemController` via `setRunToPositionController` and `setRunUsingEncoderController`. Note that the example above is for a *position* PID, not a *velocity* PID.
+
+Velocity controllers are tuned similarly and more information can be found here: https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html. Velocity controllers are used in the `RUN_USING_ENCODER` mode.
 
 >[!CAUTION]
 >You may have noticed an extra `0.0` parameter on the `setCoefficients` call. This is because `PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
@@ -417,6 +419,8 @@ Note that if you're not using `kV` or `kA`, you don't need to supply velocity or
 
 >[!TIP]
 >If possible, use an ElevatorFeedforward or ArmFeedforward to model your system! This feedforward is a general feedforward used if there are no better kinematic models. The other two feedforward controllers also have SimpleMotorFeedforward components, so nothing is lost.
+>
+>For velocity controllers, SimpleMotorFeedforward may be appropriate.
 
 #### [ElevatorFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-elevator-feedforward/index.html)
 ###### Elevator feedforward modelled as a lift _constantly_ acting against the force of gravity.
