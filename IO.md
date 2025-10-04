@@ -280,7 +280,9 @@ You can review the API documentation of this interface [here](https://bunyipslib
 
 The `SystemController` is implemented through several algorithms. These implementations can be combined with the use of the composition API. An image is shown below of the difference between feedback and feedforward in a control loop. Specific implementations of the `SystemController` are explained after introducing the `Motor` class.
 
-todo: image
+<div align="center">
+    <img width="80%" alt="image" src="https://github.com/user-attachments/assets/a276f12b-52f3-4781-8372-278f3476f726" />
+</div>
 
 ## The Motor class
 For effectively every application in FTC, you will be reaching for a motor object to interface with a motor connected to a port.
