@@ -272,30 +272,89 @@ A figure is provided labelling the standard output of a `BunyipsOpMode` with no 
 >Some features on `DualTelemetry`, such as `addLine()` and accessing `.log().add()` are no longer supported. They will raise deprecation warnings (the method list here is not exhaustive). Instead, use the alternative as listed by the JavaDoc (such as using `add()` or `.log(message)`).
 
 ## The System Controller
-Many applications throughout FTC require the usage of system controllers to correct for error. BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
+Many applications throughout FTC require the use of control efforts to regulate the state of a system. For example, a control algorithm that minimises positional error of a lift, or velocity of a flywheel are examples where control efforts are required.
+
+BunyipsLib provides an interface, called the `SystemController`, that represents any type of open-loop or closed-loop control. This interface is passed into several of the built-in functions and tasks of BunyipsLib, especially those which perform correction on measured error.
 
 You can review the API documentation of this interface [here](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control/-system-controller/index.html).
 
-The main implementations of this interface are PID (feedback), and various feedforward controllers.
+The `SystemController` is implemented through several algorithms. These implementations can be combined with the use of the composition API. An image is shown below of the difference between feedback and feedforward in a control loop. Specific implementations of the `SystemController` are explained after introducing the `Motor` class.
 
->[!TIP]
->System controllers can be tuned dynamically easily with the help of the `setCoefficients` method! Simply call it in an active loop environment to update your controllers with static variables (class annotated with `@Config`), and you can tune your PID in real time on FtcDashboard.
+todo: image
 
-### PID (Proportional-Integral-Derivative) controllers
-The main feedback controller is the PID(F) controller. The PID controller is the most well-known controller in control theory, allowing errors in a system to be corrected. The F in the PIDF controller is an additional parameter similar to a static friction gain (`kS`), as described in the feedforward sections. It is not usually considered a feedback element as it is technically a feedforward element.
+## The Motor class
+For effectively every application in FTC, you will be reaching for a motor object to interface with a motor connected to a port.
+By default, you will be utilising the `DcMotor` (and extension variant `DcMotorEx`).
+These motor interfaces come with four separate modes, as described in the official [Javadoc](https://ftctechnh.github.io/ftc_app/doc/javadoc/com/qualcomm/robotcore/hardware/DcMotor.RunMode.html).
+>[!IMPORTANT]
+>While the raw power mode is called `RUN_WITHOUT_ENCODER`, it does not imply the motor will run with encoders not tracking - it simply means it will not use encoders to regulate power output internally. Consult the table below for a description of each `DcMotor.RunMode`. Modes that use a `SystemController` will return true as being classified as a PID mode (via `RunMode.isPIDMode()`).
+
+| Mode | Purpose |
+| ---- | ------- |
+| `RUN_WITHOUT_ENCODER` | Runs the motor at whatever speed is achieved by applying a fraction (in [-1, 1]) of the available voltage to the motor. |
+| `RUN_USING_ENCODER` | Attempts to run the motor at the specified signed velocity, either through `setVelocity` or as a fraction of the maximum declared velocity of the motor in ticks per second through `setPower`. An encoder is required for this mode. |
+| `RUN_TO_POSITION` | Rotates the motor in whatever direction to cause the encoder reading to advance or retreat to the `setTargetPosition` position. An encoder is required for this mode. |
+| `STOP_AND_RESET_ENCODER` | Transient mode that resets the encoder reading back to 0 and removes power temporarily. Note that standard encoder readings persist until the robot is power cycled. Note for the `Motor`, the `Motor.resetEncoder()` method is internally called. |
+
+In subsystems such as the HoldableActuator, the `RUN_TO_POSITION` mode is used to run a motor from its current position to a target position.
+The `DcMotor` class regulates the default implementation of `RUN_TO_POSITION`. However, this run mode has a few major limiting factors.
+1. Limited update cycle locked at 20Hz
+
+While the RUN_TO_POSITION PID controller is run at the firmware level, not affecting the main loop times, it is - for some reason - **hard locked at a 20Hz update cycle**. This is very slow for a PID controller, and can cause unexpected behaviours due to too slow of a polling time. [This video](https://youtu.be/fusr9eTceEo?t=133) describes how polling interval affects the output of a PID controller.
+
+2. Coefficients are limited
+
+Since the controller is built into the hub, the coefficients for it can be changed but custom terms such as `kG`, `kF`, etc cannot be added to the system on the controller level. This means all you have for a `RUN_TO_POSITION` is a `kP` term that sets a velocity gain, which is very slow and hard to work with.
+
+### Solution: The [`Motor`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html)
+Without having to rewrite the internal code structures using `RUN_TO_POSITION`, BunyipsLib provides a drop-in replacement for the DcMotor. It leverages the same API surface as the DcMotor to provide `SystemController` access, as described in the previous section.
+
+Simply pass through a system controller using the methods `setRunToPositionController` or `setRunUsingEncoderController` for either mode (one is for the RUN_TO_POSITION positional tracking, one is for velocity tracking RUN_USING_ENCODERS), and calls to `setPower` will update these controllers.
+
+>[!NOTE]
+>Since `Motor` is not bound by the locked 20Hz update loop, and instead your OpMode loop time, update cycles can easily be tripled! Blazing!
+
+Using a RobotConfig allows an extremely simple way of getting a Motor instance up and running.
+```java
+// You can access Motor directly as if you were to get a DcMotor!
+protected void onRuntime() {
+    hw.motor = getHardware(Motor.class, "motor", d -> {
+        // perform initialisation as normal, while setting your system controllers!
+        // do note an exception will be thrown if you try to use a system controller on a Motor that has not been set.
+    });
+}
+```
+
+>[!CAUTION]
+>In order to update the internal system controllers, it is important that **`setPower` is called periodically on every loop**. BunyipsLib implementations that use motor instances already ensure that `setPower` is executed periodically.
+
+`Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling, voltage compensation, and gain scheduling using an interpolated lookup table. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
+
+>[!NOTE]
+>`Motor` works by taking the desired mode and otherwise ignoring it on the actual motor, the underlying object of the _actual_ motor on the firmware is always running in `RUN_WITHOUT_ENCODER` mode, allowing maximum speed control by your control algorithm.
+
+
+## PID (Proportional-Integral-Derivative) controllers
+The primary implementations that you will likely use of the `SystemController` are the PID feedback controller and various feedforward controllers.
+
+The main feedback controller is the PID(F) controller. The PID controller is the most well-known controller in control theory, supplying control efforts to minimise the error in a system. The F in the PIDF controller is an additional feedforward parameter which is built into PIDF, equivalent to the `kV` feedforward. It is not considered a feedback element. The three main gains are P for Proportional (error multiple), I for Integral (error sum) and D for Derivative (error rate).
+
+Let $s(t)$ represent the setpoint, or target value of the system, and $p(t)$ represent the process value, or current state of the system. Hence, the calculated error at a given time is $e(t)=s(t) - p(t)$.
+Therefore, the output of a PIDF controller is:
+$$u(t)=K_p \cdot e(t)+K_i \cdot \int_{0}^{t}e(\tau)d\tau+K_d\cdot \frac{d}{dt}e(t)+K_f\cdot s(t)$$
+where $K_p$, $K_i$, $K_d$, and $K_f$ are tuning constants.
 
 >[!TIP]
 >To learn more about the PID controller, have a look at this [Game Manual 0](https://gm0.org/en/latest/docs/software/concepts/control-loops.html) page.
 
-The equation used for a PIDF controller is:
-$$f(t)=K_p\cdot e(t)+K_i\cdot \int_{0}^{t}e(\tau)d\tau+K_d\cdot\frac{d}{dt}e(t)+K_f \cdot s_p,\quad e(t)=s_p - p_v$$, where $s_p$ is the setpoint, or target value, and $p_v$ is the process value, or current state of the system.
+### Tuning PID
+The most important part of any system controller is the tuning process.
 
-#### Tuning PID
-The most important part of any system controller is the tuning process. In order to dynamically set the coefficients of any `SystemController`, the `setCoefficients` method will help.
+The `SystemController` interface exposes the `setCoefficients` method to set the coefficients for any system controller.
 
 `setCoefficients` is a generic method that takes in a number of `double` arguments, with the specification of how many arguments being defined by the controller itself at runtime.
 
-A common pattern is to have PID coefficients update a `Motor` instance based on inputs from FtcDashboard, live from any `BunyipsOpMode` via the `RobotConfig`:
+A common pattern is to have PID coefficients update a `Motor` instance based on inputs from FtcDashboard, live from any `BunyipsOpMode` via the `RobotConfig` as shown below. Note this is for a PID controller handling position controls.
 ```java
 @Config // for FtcDashboard tuning kP kI kD
 public class Robot extends RobotConfig {
@@ -307,18 +366,15 @@ public class Robot extends RobotConfig {
             // any standard motor setup...
 
             PIDController pid = new PIDController(kP, kI, kD);
-            d.setRunToPositionController(pid);
+            d.setRunToPositionController(pid); // note: for a position pid
 
             BunyipsOpMode.ifRunning(o -> o.onActiveLoop(() -> {
                 // important line below! will update the PID coefficients dynamically on the execution of any BOM.
                 //     Do note if using a composite controller (as described later),
                 //     the coefficients will be the combination of all internal coefficients
                 pid.setCoefficients(kP, kI, kD, 0.0);
-
-                // also recommended for tuning PID, which will telemetry out the current and target positions for this motor.
-                //     you can graph these values on FtcDashboard for optimal tuning, as you will need to fit the current position line
-                //     to closely follow the target position line to achieve the best results.
-                Motor.debug(d, "motor", o.telemetry);
+                // optional but recommended: for graphing on FtcDashboard
+                Motor.debug(d, "motor", Motor.Scope.POSITION, Motor.Scope.TARGET); // minimum required scope
             }));
         });
     }
@@ -332,7 +388,13 @@ Velocity controllers are tuned similarly and more information can be found here:
 >[!CAUTION]
 >You may have noticed an extra `0.0` parameter on the `setCoefficients` call. This is because `PIDController` (and variants `PDController` and `PController`) are just instances of `PIDFController`, so the `setCoefficients` call will expect **four parameters (for P, I, D, F).**
 
-With an above configuration, or similar with your own loop or reference to the controllers, you are ready to tune PID. You should make a tuning (or even a No-op) OpMode to assist in tuning. Following the advice of logging "target vs. current position" is also recommended via `Motor.debug`.
+With an above configuration, or similar with your own loop or reference to the controllers, you are ready to tune PID. Following the advice of logging "target vs. current" is also recommended via `Motor.debug` for a position PID. For tuning velocity PID, it is recommended to telemetry out the current and target velocity like:
+```java
+BunyipsOpMode.ifRunning(o -> o.onActiveLoop(() -> {
+    o.telemetry.addData("currentVelocity", d.getVelocity());
+    o.telemetry.addData("targetVelocity", pid.getSetpoint());
+}));
+```
 
 >[!IMPORTANT]
 >System controller tuning is a delicate process. Be careful and don't sporadically set your coefficients unreasonably high just because things are not moving. You probably messed up 10 minutes ago.
@@ -394,148 +456,134 @@ You can adjust the used low-pass filter gain via the `setDerivativeSmoothingGain
 #### Output Clamping
 The output of a `PIDFController` can be clamped via the `setOutputClamps()` method - this ensures your output never responds with a value greater in magnitude than the specified domain.
 
-### Feedforward controllers
-While PID is a feedback controller, feedforward controllers take known kinematic properties of a system and assist the system's output to rely less on pure feedback. This can reduce oscillation as an error can be corrected before the error is created. In BunyipsLib, there are three feedforward controllers ported from WPILib that can be used. Each of these controllers have sets of new coefficients that can be tuned to model your system kinematically.
+### Profiled PID
+Advanced users may want to limit the velocity or acceleration of the PID response curve.
+
+This is available through the [`ProfiledPIDController`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.pid/-profiled-p-i-d-controller/index.html), an extension of the `PIDFController`. Internally, this controller uses a trapezoidal velocity profile to limit the speed of the response, which may be beneficial for systems that need smooth outputs.
+
+## Feedforward controllers
+While PID is a feedback controller, feedforward controllers take known kinematic properties of a system and assist the system's output to rely less on pure feedback. This can reduce oscillation as an error can be corrected before the error is created. In BunyipsLib, there are several "k-gain" feedforwards that can operate to model your system effectively.
+
+>[!IMPORTANT]
+>Feedforward controllers should be tuned before feedback controllers! It is also important to know that feedforward alone cannot bring a system to a precise setpoint. Feedforwards only assist in modelling system dynamics.
 
 Feedforward is added to the end of your feedback output controller, such that `output = pid + ff`. A `CompositeController` will assist in the merging process of feedback and feedforward.
 >[!TIP]
 >Be sure to use the same process as your feedback controllers using FtcDashboard to tune quickly! The composing controllers section below will elaborate on how `setCoefficients` calls work with multiple controllers.
 
-#### [SimpleMotorFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-simple-motor-feedforward/index.html)
-###### Simple permanent-magnet DC motor feedforward.
-The SimpleMotorFeedforward is used for any simple motor with static friction, velocity, and acceleration gains.
-The equation used for SimpleMotorFeedforward is:
-$$f(t)=K_s \cdot \text{sgn}(v(t)) + K_v \cdot v(t) + K_a \cdot a(t)$$
-```java
-SimpleMotorFeedforward smf = new SimpleMotorFeedforward(
-        0.0, // kS
-        0.0, // kV
-        0.0, // kA
-        () -> motorClassMotor.getVelocity(), // v(t) velocity supplier
-        () -> motorClassMotor.getAcceleration() // a(t) acceleration supplier - assumes you're using a Motor instance
-);
-```
-Note that if you're not using `kV` or `kA`, you don't need to supply velocity or acceleration information (returning `() -> 0` will work).
-
->[!TIP]
->If possible, use an ElevatorFeedforward or ArmFeedforward to model your system! This feedforward is a general feedforward used if there are no better kinematic models. The other two feedforward controllers also have SimpleMotorFeedforward components, so nothing is lost.
+### kA
+> Used to induce acceleration based on changes over time to the setpoint.
 >
->For velocity controllers, SimpleMotorFeedforward may be appropriate.
+> $$f(t)=K_a\cdot \frac{d}{dt}s(t)$$
 
-#### [ElevatorFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-elevator-feedforward/index.html)
-###### Elevator feedforward modelled as a lift _constantly_ acting against the force of gravity.
-The ElevatorFeedforward is the same as the SimpleMotorFeedforward but includes an extra gain for the constant force of gravity.
-The equation used is:
-$$f(t)=K_s \cdot \text{sgn}(v(t)) + K_v \cdot v(t) + K_a \cdot a(t) + K_g$$
->[!TIP]
->To tune `kG`, set all of your other coefficients to zero, then increase `kG` until the arm can hold itself relatively in place (to zero out against the force of gravity).
+The `kA` or acceleration gain applies an output proportional to the rate of change (or derivative) of the setpoint. This differs from a conventional `kA` gain for a target acceleration.
+
 ```java
-ElevatorFeedforward ef = new ElevatorFeedforward(
-        0.0, // kS
-        0.0, // kG
-        0.0, // kV
-        0.0, // kA
-        () -> motorClassMotor.getVelocity(), // v(t) velocity supplier
-        () -> motorClassMotor.getAcceleration() // a(t) acceleration supplier
-);
+SystemController ff = new kA(kA);
 ```
-As with SimpleMotorFeedforward, the velocity and acceleration suppliers can be set to zero if you don't plan on using kV or kA.
 
-#### [ArmFeedforward](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.external.control.ff/-arm-feedforward/index.html)
-###### Rotating arm modelled as a motor acting against the force of gravity on a beam suspended at an angle.
-The ArmFeedforward is an essential feedforward for rotating arms that may experience asymmetric weight balance if used with pure feedback control. The Arm feedforward uses a cosine to the angle of the arm, effectively gain scheduling more correction at the endpoints and zeroing the extra correction when the arm is vertical.
-The equation used for an ArmFeedforward is:
-$$f(t)=K_s \cdot \text{sgn}(v(t)) + K_v \cdot v(t) + K_a \cdot a(t) + K_{\text{cos}} \cdot \cos(s(t))$$
+>[!TIP]
+>The `kA` gain is often unused for most single-target systems and is acceptable to omit.
+
+### kCos
+> Used to overcome non-linear dynamics in rotation.
+>
+> $$f(t)=K_{cos}\cdot \cos(p_\theta(t)) \quad \text{ or }\quad f(t)=K_{cos}\cdot\cos(s_\theta(t))$$
+
+The `kCos` or cosine gain applies an output proportional to the cosine of the angle of the system. This allows for additional "assistance" to be applied to a rotating arm for instance, which experiences gravity non-linearly as it rotates.
 
 >[!NOTE]
 >This feedforward is the only one that requires the use of the BunyipsLib unit system! In the example provided below, an `EncoderTicks.Generator` will be used to convert encoder ticks into angles. Review the [docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-encoder-ticks/index.html) for `EncoderTicks.Generator` for more configuration options, such as adding a gear reduction.
 
 ```java
 EncoderTicks.Generator angleGenerator = EncoderTicks.createGenerator(motor);
-ArmFeedforward af = new ArmFeedforward(
-        0.0, // kS
-        0.0, // kCos
-        0.0, // kV
-        0.0, // kA
-        angleGenerator::getAngle,
-        angleGenerator::getAngularVelocity,
-        angleGenerator::getAngularAcceleration
-);
+```
+
+`kCos` accepts two constructors, either for encoder ticks, or to instead use the setpoint as
+the reference angle. It is recommended to use the encoder tick constructor as shown below as it will be more reactive to change. If you choose to use the setpoint as the reference angle, you will need to supply an `UnaryFunction` that converts ticks to angle in radians as the second parameter.
+```java
+// using the `angleGenerator` from above, recommended constructor
+SystemController ff = new kCos(kCos, angleGenerator::getAngle);
 ```
 
 >[!TIP]
 >To tune `kCos`, set all other coefficients to zero and increase `kCos` slowly at an endpoint until the arm can hold itself relatively in place. Ensure that it is able to hold itself in place for all angles it can be suspended from.
+>
+>You may also wish to "offset" the angle supplied to the feedforward if you would like to align it to a sine function instead (tuned from vertical). This is accomplished with `new kCos(kCos, () -> angleGenerator.getAngle().plus(Degrees.of(90)))` for 90 degrees.
 
-As with SimpleMotorFeedforward, the angular velocity and acceleration suppliers can be set to zero (returning `DegreesPerSecond.zero()` and `DegreesPerSecondPerSecond.zero()`) if you don't plan on using kV or kA.
+### kG
+> Used to overcome constant forces such as gravity.
+>
+> $$f(t)=K_g$$
 
-#### Composing Feedforward with Feedback
+Most useful on vertical lifts, the `kG` or gravity gain applies a constant output irrespective of the system state. This is useful for components always affected by gravity, such as vertical lifts.
+
+```java
+SystemController ff = new kG(kG);
+```
+
+>[!TIP]
+>To tune `kG` for a lift, set all other coefficients to zero and increase `kG` slowly at an endpoint until the lift can hold itself under its own weight. Tune the other coefficients as normal.
+
+### kS
+> Used to overcome friction.
+>
+> $$f(t)=K_s\cdot \text{sgn}(s(t))$$
+
+The static or friction gain `kS` applies a direct output in the direction (sign, positive or negative) of the setpoint. This gain is used to overcome static friction in the system.
+
+```java
+SystemController ff = new kS(kS);
+```
+
+>[!TIP]
+>Tuning `kS` should be the first coefficient you tune, as it will be the basis of overcoming friction in your system.
+
+### kV
+> Used to counter electromotive force and drag.
+>
+> $$f(t)=K_v\cdot s(t)$$
+
+The `kV` or velocity gain applies an output proportional to the setpoint of the system. This provides the force to overcome electromotive or back-forces in a DC motor, most effective for velocity controllers.
+
+>[!TIP]
+>`kS` is **exactly equivalent** to the `kF` gain in the `PIDFController`. It is just named differently. It is also rare to use a `kF`/`kV` gain for a position controller.
+
+## Composing system controllers together
 The `CompositeController` can be used to compose different `SystemController` instances.
-This new controller is in itself a `SystemController` instance, allowing you to pass it to the `Motor` class or wherever else as a singular instance. To compose, you can use the `.compose()` method on an existing SystemController, or use the standard constructor for `CompositeController`:
+This new controller is in itself a `SystemController` instance, allowing you to pass it to the `Motor` class or wherever else as a singular instance.
+
+This singular instance combines the outputs of internally composed controllers. For example, a PID and feedforward can be composed to `output = pid + ff`.
+
+To compose, you can use the `.compose()` method on an existing SystemController, or use the standard constructor for `CompositeController`:
 ```java
 PIDController pid = new PIDController(/* ... */);
-SimpleMotorFeedforward ff = new SimpleMotorFeedforward(/* ... */);
+SystemController ff = new kS(/* ... */);
 CompositeController c = pid.compose(ff, (a, b) -> a + b); // second arguments dictates
                                                           // how these controllers should be composed.
                                                           // usually you want to just add them so you
                                                           // can use this BiFunction here (or Double::sum)
+                                                          // An optional overload omits this parameter and will default to Double::sum
 
-motor.setRunToPositionController(c); // use c as you usually would
+motor.setRunToPositionController(c); // use c as you usually would for whichever mode
+// motor.setRunUsingEncoderController(c); // ... alternatively
 
 // Note: when calling setCoefficients on this new controller, the coefficients are now determined as the
 // union of coefficients, much as if you were to call setCoefficients on both controllers one after the other.
-c.setCoefficients(kP, kI, kD, kF, kS, kV, kA); // pidf + simplemotorfeedforward
+c.setCoefficients(kP, kI, kD, kF, kS); // pidf + kS gain in sequence. Newly composed controllers expect their coefficients tacked on the end.
+```
+
+This concept of sequenced parameters to `setCoefficients` also applies to multiple feedforward gains. The default `Double::sum` overload to `compose` is used and hence omitted in this example:
+```java
+PIDFController pidf = new PIDFController(/* ... */);
+SystemController ff = new kS(/* ... */).compose(new kA(/* ... */));
+CompositeController c = pidf.compose(ff);
+
+// use `c` wherever
+
+// to set coefficients, the method expects the ordered parameters from composition, so:
+c.setCoefficients(kP, kI, kD, kF, kS, kA);
 ```
 
 >[!NOTE]
 >Composing a PID controller with a feedforward controller will set the `pidf()` method of the `SystemController` to return the internal instance of the PID controller. Using two PIDs together is not supported and `pidf()` will throw an exception.
-
-## The Motor class
-For effectively every application in FTC, you will be reaching for a motor object to interface with a motor connected to a port.
-By default, you will be utilising the `DcMotor` (and extension variant `DcMotorEx`).
-These motor interfaces come with four separate modes, as described in the official [Javadoc](https://ftctechnh.github.io/ftc_app/doc/javadoc/com/qualcomm/robotcore/hardware/DcMotor.RunMode.html).
->[!IMPORTANT]
->While the raw power mode is called `RUN_WITHOUT_ENCODER`, it does not imply the motor will run with encoders not tracking - it simply means it will not use encoders to regulate power output internally. Consult the table below for a description of each `DcMotor.RunMode`. Modes that use a `SystemController` will return true as being classified as a PID mode (via `RunMode.isPIDMode()`).
-
-| Mode | Purpose |
-| ---- | ------- |
-| `RUN_WITHOUT_ENCODER` | Runs the motor at whatever speed is achieved by applying a fraction (in [-1, 1]) of the available voltage to the motor. |
-| `RUN_USING_ENCODER` | Attempts to run the motor at the specified signed velocity, either through `setVelocity` or as a fraction of the maximum declared velocity of the motor in ticks per second through `setPower`. An encoder is required for this mode. |
-| `RUN_TO_POSITION` | Rotates the motor in whatever direction to cause the encoder reading to advance or retreat to the `setTargetPosition` position. An encoder is required for this mode. |
-| `STOP_AND_RESET_ENCODER` | Transient mode that resets the encoder reading back to 0 and removes power temporarily. Note that standard encoder readings persist until the robot is power cycled. Note for the `Motor`, the `Motor.resetEncoder()` method is internally called. |
-
-In subsystems such as the HoldableActuator, the `RUN_TO_POSITION` mode is used to run a motor from its current position to a target position.
-The `DcMotor` class regulates the default implementation of `RUN_TO_POSITION`. However, this run mode has a few major limiting factors.
-1. Limited update cycle locked at 20Hz
-
-While the RUN_TO_POSITION PID controller is run at the firmware level, not affecting the main loop times, it is - for some reason - **hard locked at a 20Hz update cycle**. This is very slow for a PID controller, and can cause unexpected behaviours due to too slow of a polling time. [This video](https://youtu.be/fusr9eTceEo?t=133) describes how polling interval affects the output of a PID controller.
-
-2. Coefficients are limited
-
-Since the controller is built into the hub, the coefficients for it can be changed but custom terms such as `kG`, `kF`, etc cannot be added to the system on the controller level. This means all you have for a `RUN_TO_POSITION` is a `kP` term that sets a velocity gain, which is very slow and hard to work with.
-
-### Solution: The [`Motor`](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html)
-Without having to rewrite the internal code structures using `RUN_TO_POSITION`, BunyipsLib provides a drop-in replacement for the DcMotor. It leverages the same API surface as the DcMotor to provide `SystemController` access, as shown in the previous section.
-
-Simply pass through a system controller using the methods `setRunToPositionController` or `setRunUsingEncoderController` for either mode (one is for the RUN_TO_POSITION positional tracking, one is for velocity tracking RUN_USING_ENCODERS), and calls to `setPower` will update these controllers.
-
->[!NOTE]
->Since `Motor` is not bound by the locked 20Hz update loop, and instead your OpMode loop time, update cycles can easily be tripled! Blazing!
-
-Using a RobotConfig allows an extremely simple way of getting a Motor instance up and running.
-```java
-// You can access Motor directly as if you were to get a DcMotor!
-protected void onRuntime() {
-    hw.motor = getHardware(Motor.class, "motor", d -> {
-        // perform initialisation as normal, while setting your system controllers!
-        // do note an exception will be thrown if you try to use a system controller on a Motor that has not been set.
-    });
-}
-```
-
->[!CAUTION]
->In order to update the internal system controllers, it is important that **`setPower` is called periodically on every loop**. BunyipsLib implementations that use motor instances already ensure that `setPower` is executed periodically.
-
-`Motor` also supports several loop time optimisation techniques, including power caching, refresh rate, and other utilities such as power rescaling, voltage compensation, and gain scheduling using an interpolated lookup table. Read the [API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware/-motor/index.html) for more information on these methods.
-
->[!NOTE]
->`Motor` works by taking the desired mode and otherwise ignoring it on the actual motor, the underlying object of the _actual_ motor on the firmware is always running in `RUN_WITHOUT_ENCODER` mode, allowing maximum speed control by your control algorithm.
