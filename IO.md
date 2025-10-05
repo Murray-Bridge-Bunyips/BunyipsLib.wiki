@@ -3,7 +3,7 @@ In BunyipsLib, there are various utility classes that handle inputs and outputs.
 # Input
 ## Gamepad
 Gamepad objects in BunyipsLib can be replaced with the more modern `Controller` class. This class provides customizability of bindings at the gamepad level, including setting your own unary functions for mapping, and predicates for button selection.
-J
+
 >[!IMPORTANT]
 >`gamepad1` and `gamepad2` of `BunyipsOpMode` have been overridden to be `Controller` instances internally. No additional setup is required and this section will assume these gamepads are instances of `Controller`. For manual implementations, one will need to call the `update()` 
 method periodically.
