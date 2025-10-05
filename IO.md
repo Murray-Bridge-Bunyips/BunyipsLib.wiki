@@ -530,9 +530,9 @@ SystemController ff = new kG(kG);
 ### kS
 > Used to overcome friction.
 >
-> $$f(t)=K_s\cdot \text{sgn}(s(t))$$
+> $$f(t)=K_s\cdot \text{sgn}(s(t)-p(t))$$
 
-The static or friction gain `kS` applies a direct output in the direction (sign, positive or negative) of the setpoint. This gain is used to overcome static friction in the system.
+The static or friction gain `kS` applies a direct output in the direction (sign, positive or negative) of the error (desired output). This gain is used to overcome static friction in the system.
 
 ```java
 SystemController ff = new kS(kS);
