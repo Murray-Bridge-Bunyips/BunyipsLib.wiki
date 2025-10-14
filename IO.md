@@ -548,6 +548,10 @@ SystemController ff = new kS(kS);
 
 The `kV` or velocity gain applies an output proportional to the setpoint of the system. This provides the force to overcome electromotive or back-forces in a DC motor, most effective for velocity controllers.
 
+```java
+SystemController ff = new kV(kV);
+```
+
 >[!TIP]
 >`kS` is **exactly equivalent** to the `kF` gain in the `PIDFController`. It is just named differently. It is also rare to use a `kF`/`kV` gain for a position controller.
 
