@@ -117,7 +117,7 @@ DynamicTask task = Task.task() // by default, builder methods that are not calle
 >[!IMPORTANT]
 >Many of the built-in BunyipsLib subsystems contain tasks that can be used directly through their `tasks` field. The `tasks` package in BunyipsLib also defines various tasks that can be used by default for many different purposes. Subsystems and tasks work hand-in-hand.
 
-Tasks can be run either manually via their `execute()` or `run()` method, via `Tasks` which provides static utilities for running these tasks, via `AutonomousBunyipsOpMode`, or via a `Scheduler` which may or may not be affixed to `CommandBasedBunyipsOpMode`.
+Tasks can be run either manually via their `execute()` or `run()` method, via `AutonomousBunyipsOpMode`, or via the `Scheduler`.
 
 Tasks can also be dynamically edited via the `DynamicTask`, by calling `mutate()` on them. You can add functions to run after defined ones in the current task, or you can replace functionality and add to the task as you please.
 ```java
