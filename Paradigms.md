@@ -264,7 +264,7 @@ Each `BunyipsSubsystem` is given one task which it may "own" at any time, as wel
 >[!IMPORTANT]
 >The `execute()` method is actually a proxy for `run()`, which will attempt to schedule the task onto the subsystem for the subsystem to call `run()` when possible!
 
-To assign a "dependency" to a task, simply call `task.on(BunyipsSubsystem, boolean)`, where the first argument is the subsystem and the second argument is conflict behaviour. If the boolean is set to true, any existing task currently running on the subsystem will be cancelled with `finishNow()`, and the new task will take the spot. If false, which is the default, the new task will not be scheduled and the currently scheduled task will continue execution.
+To assign a "dependency" to a task, simply call `task.on(BunyipsSubsystem, boolean)`, where the first argument is the subsystem and the second argument is conflict behaviour. If the boolean is set to true, any existing task currently running on the subsystem will be cancelled with `finish()`, and the new task will take the spot. If false, which is the default, the new task will not be scheduled and the currently scheduled task will continue execution.
 
 As mentioned previously for integrated tasks on subsystems via the `tasks` field, all of these tasks internally call `on(this, true)`, meaning they can be used freely and know which subsystem to run on. Setting a task as a default task is equivalent to running `on(this, false)`.
 
@@ -278,7 +278,7 @@ This is because default tasks do not count as conflicts and will always be overr
 When a subsystem is not running a scheduled task, the default task will be running. A default task is like any other task but is performing some continuous action such as holding a position.
 
 >[!WARNING]
->Default tasks, when assigned, should never finish! This means if `poll()` is called on the task, it should never return true. A fatal exception will be thrown otherwise.
+>Default tasks, when assigned, should never finish! This means if `isFinished()` is called on the task, it should never return true. A fatal exception will be thrown otherwise.
 
 To assign a default task to a subsystem, either call `subsystem.setDefaultTask(...)` or `task.setAsDefaultTask()`.
 
@@ -302,18 +302,22 @@ The simplest and most naive implementation is the iterative paradigm. Commands a
 It is made with guarantee that without a call to `update()`, no hardware changes will propagate.
 
 ## Commanded
-The command-based OpMode is an extension of the iterative paradigm. A scheduler automatically handles the update cycle, and commanding methods are handled by triggering events. The commanded implementation is offered through the `Scheduler` class, alternatively built-in if you use the `CommandBasedBunyipsOpMode`.
+The command-based OpMode is an extension of the iterative paradigm. A scheduler automatically handles the update cycle, and commanding methods are handled by triggering events. The commanded implementation is offered through the `Scheduler` class, which is a static singleton. Command-based OpModes simply need to access the `Scheduler` singleton from within the init and active-loop cycle.
+
+This singleton matches WPILib's `CommandScheduler`, and has been designed to mirror similar functionality in BunyipsLib v8.0.0. You can review more about the command-based paradigm [here](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html). Several core concepts of implementing this declarative paradigm overlap with the WPILib docs, and is an excellent resource.
+
+The BunyipsLib `Scheduler` will automatically initialise tasks, update subsystems, poll binds, and schedule tasks during the update cycle. It is important to call `Scheduler.update()` in the active loop for this to function.
 <div align="center">
 <img src="https://github.com/user-attachments/assets/2931033a-c006-40e2-9d16-224a8247f354" width="80%" />
 </div>
 <br>
 
-Bindings are defined once per OpMode, along with tasks to accomplish when these bindings are met. These tasks are executed by the `Scheduler` on the desired subsystem, and the `update()` call is handled internally.
+Bindings are defined once per OpMode, along with tasks to accomplish when these bindings are met. These tasks are executed by the `Scheduler` on the desired subsystems and are very flexible in accomplishing complex routines due to using tasks.
 
-Thoroughly review the [`Scheduler` API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-scheduler/index.html) for the command binds that can be accomplished.
+Review the Creating OpModes section and thoroughly review the [`Scheduler` API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-scheduler/index.html) for the command binds that can be accomplished.
 
 ## Autonomous
-Autonomous operations are a subset of the command-based paradigm. A queue of tasks is scheduled in initialisation, then executed one by one until the queue is completed. This is similar to a commanded binding of a singular `SequentialTaskGroup`, set to run instantly when the OpMode begins. The queued autonomous paradigm is available in the `AutonomousBunyipsOpMode` OpMode.
+Autonomous operations are a subset of the command-based paradigm. A queue of tasks is scheduled in initialisation, then executed one by one until the queue is completed. This is equivalent to a commanded binding of a singular `SequentialTaskGroup`, set to run instantly when the OpMode begins. The queued autonomous paradigm is available in the `AutonomousBunyipsOpMode` OpMode.
 <div align="center">
 <img src="https://github.com/user-attachments/assets/97852d80-5963-4422-a06b-04e95135c281" width="60%" />
 </div>
