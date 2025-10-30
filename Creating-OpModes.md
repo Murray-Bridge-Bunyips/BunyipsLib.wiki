@@ -291,7 +291,6 @@ import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.*;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.Analog.*;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task.*;
 
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.CommandBasedBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.executables.UserSelection;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.UnaryFunction;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.HolonomicVectorDriveTask;
@@ -462,7 +461,7 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
 
     @Override
     protected void periodic() {
-        // You can define any other standard activeLoop code here, just like CommandBasedBunyipsOpMode
+        // You can define any other standard activeLoop code here, just like any standard BunyipsOpMode
         // This method is optional and can be removed if not needed
     }
 }
