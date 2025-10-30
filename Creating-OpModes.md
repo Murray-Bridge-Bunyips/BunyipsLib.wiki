@@ -163,11 +163,13 @@ gamepad1.button(X)
     .onFalse(robot.arm.tasks.retract());
 ```
 
+### `whileTrue`
+
 Schedules a task when the condition changes from `false` to `true` and finishes the task when the condition changes back to `false`. The task will not restart if it finishes by itself while the condition is still `true`.
 
 ```java
-gamepad1.axisGreaterThan(RIGHT_TRIGGER, 0.5)
-    .whileTrue(robot.drive.tasks.setPower(1.0));
+on(() -> condition)
+    .whileTrue(robot.spinner.tasks.setPower(1.0));
 ```
 
 ### `whileFalse`
