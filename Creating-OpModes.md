@@ -1,16 +1,15 @@
->[!IMPORTANT]
->Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration) page to learn how to make such a file. You will also want to be familiar with the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) and [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) used in these examples.
+> [!IMPORTANT]
+> Be sure you have a RobotConfig set up! You may read [this](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration) page to learn how to make such a file. You will also want to be familiar with the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) and [Subsystems](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Subsystems) used in these examples.
 
-The most vital component of a BunyipsLib OpMode is the abstract OpMode variant that is chosen. Various OpMode abstractions exist for different purposes, but all pool towards the same ideas. Instead of extending a LinearOpMode, you choose from a variant that suits your application the best. Below is a table of the three OpModes bases used in competition.
-| Abstract OpMode variant | Extends      | Purpose | Use cases |
-| -------------- | -------      | ------- | --------- |
-| BunyipsOpMode  | LinearOpMode | All-use utility-driven OpMode | Any, primarily procedural TeleOp
+The most vital component of a BunyipsLib OpMode is the abstract OpMode variant that is chosen. Various OpMode abstractions exist for different purposes, but all pool towards the same ideas. Instead of extending a LinearOpMode, you choose from a variant that suits your application the best. Below is a table of the two OpModes bases used in competition.
+| Abstract OpMode variant | Extends | Purpose | Use cases |
+| -------------- | ------- | ------- | --------- |
+| BunyipsOpMode | LinearOpMode | All-use utility-driven OpMode | Any, primarily TeleOp
 | AutonomousBunyipsOpMode | BunyipsOpMode | Autonomous with a built-in task queue system | Autonomous OpModes
-| CommandBasedBunyipsOpMode | BunyipsOpMode | Integrated with the `Scheduler`, allows built-in command-based paradigms | TeleOp w/ commands
 
 There also exists some utility OpModes that can be used but are not designed for competition.
-| OpMode variant | Abstract?      | Purpose | Use cases |
-| -------------- | -------      | ------- | --------- |
+| OpMode variant | Abstract? | Purpose | Use cases |
+| -------------- | ------- | ------- | --------- |
 | HardwareTester | No | Scans the HardwareMap to provide controls on most hardware objects without needing to make a new OpMode. Supports dashboard controls for motor powers and servo positions. | Rapid debugging of new hardware without a TeleOp
 | RoadRunnerTuningOpMode | Yes | Uses a telemetry menu to select from the various RoadRunner v1.0 tuning OpModes | RoadRunner tuning from one OpMode only
 | ColourTunerOpMode | Yes | Live dashboard tuning of `ColourThreshold` vision processors | Debugging colour thresholds using a gamepad
@@ -18,13 +17,16 @@ There also exists some utility OpModes that can be used but are not designed for
 | ResetLastKnowns | No | Clears the `Storage.memory().lastKnownPosition` field | Clearing any transient state of last known position
 
 # Creating a simple TeleOp
-To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example *hardware-only* robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
 
->[!NOTE]
->These examples use a RobotConfig that uses the hardware-only approach. By using a subsystem approach, you don't have to declare any subsystems at the OpMode level, and you simply have to call `robot.subsystem` to access these subsystems after the config has been initialised. A hardware-only approach is used here to highlight subsystem interaction.
+To demonstrate the connection between subsystems and OpMode interactions, a simple TeleOp will be created based on the example _hardware-only_ robot configuration on the [configuration page](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Robot-Configuration). There are a few different ways of creating a TeleOp with BunyipsLib, primarily **Iterative** and **Command-based** TeleOp. Information labelling the technical differences and changes to utilities between these paradigms is located in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
+
+> [!NOTE]
+> These examples use a RobotConfig that uses the hardware-only approach. By using a subsystem approach, you don't have to declare any subsystems at the OpMode level, and you simply have to call `robot.subsystem` to access these subsystems after the config has been initialised. A hardware-only approach is used here to highlight subsystem interaction.
 
 ## Iterative TeleOp
+
 The iterative TeleOp is the simplest form and is fairly self-explanatory. Most input/output reactionary code is handled with minimal levels of abstraction.
+
 ```java
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -75,9 +77,9 @@ public class BasicTeleOp extends BunyipsOpMode {
         // Note BunyipsLib provides alias for gamepad properties left_stick_x->lsx left_stick_y->lsy and right_stick_x->rsx for convenience
         drive.setPower(Controls.vel(gamepad1.lsx, gamepad1.lsy, gamepad1.rsx));
 
-        // These methods are exposed as per the generic HoldableActuator subsystem 
+        // These methods are exposed as per the generic HoldableActuator subsystem
         arm.setPower(-gamepad2.lsy);  // Sets the arm to be controlled with the second gamepad's left stick, reversed.
-        
+
         // These SDK methods will do rising edge detection on a selected button, in this case gamepad2.x and gamepad2.b
         //   BunyipsLib also provides stateful rising-edge through the Controller extension, method getDebounced()
         if (gamepad2.xWasPressed()) {
@@ -103,78 +105,189 @@ public class BasicTeleOp extends BunyipsOpMode {
 ```
 
 ## Command-based TeleOp
+
 Subsystems are able to operate based on the BunyipsLib Task system. It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to the complete paradigm as explained in the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) section.
 
->[!TIP]
->The Task paradigm is strongly recommended to use as it allows you to perform complex driver automation with ease! Tasks are also doubly used in the operation of Autonomous OpModes. While simple OpModes are easier to model against an iterative paradigm, more complex OpModes and ones with default behaviours benefit from a command-based paradigm.
+> [!TIP]
+> The Task paradigm is strongly recommended to use as it allows you to perform complex driver automation with ease! Tasks are also doubly used in the operation of Autonomous OpModes. While simple OpModes are easier to model against an iterative paradigm, more complex OpModes and ones with default behaviours benefit from a command-based paradigm.
 
-Below is a TeleOp implementing the same functionality as the iterative TeleOp. Note that we extend `CommandBasedBunyipsOpMode`, and update cycles are managed by an external `Scheduler`. The intrinsics of these paradigms and OpMode variants are explained separately in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
+A key difference is that command bindings are handled by the static `Scheduler` under a _declarative_ paradigm. The intrinsics of these paradigms and OpMode variants are explained separately in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
 
-Using the hardware-only RobotConfig example:
+## The `Scheduler`
+
+The scheduler bindings system follows the WPILib official Trigger system.
+
+A trigger is a boolean supplier that may schedule a task depending on the state of the supplier. Several button and axis-based triggers are built-in for `gamepad1` and `gamepad2`. A table presents them:
+| Method | Description |
+|---------------------------------|-----------------------------------------------------------------------------|
+| `button(button: Controls)` | Creates a `Trigger` for when the specified button is pressed. |
+| `axisLessThan(axis: Controls.Analog, threshold: Double)` | Creates a `Trigger` for when the axis value is less than the threshold. |
+| `axisGreaterThan(axis: Controls.Analog, threshold: Double)` | Creates a `Trigger` for when the axis value is greater than the threshold. |
+| `axisMagnitudeGreaterThan(axis: Controls.Analog, threshold: Double)` | Creates a `Trigger` for when the axis magnitude is greater than the threshold. |
+
+These methods can be accessed directly from `gamepad1` and `gamepad2` via the `Controller` instances, or by the static methods on `Scheduler`.
+
+Custom triggers to fire on any arbitrary condition can also be created with the `on()` method affixed as a static method to the `Scheduler`.
+
 ```java
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.CommandBasedBunyipsOpMode;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.DualServos;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.HoldableActuator;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive.SimpleMecanumDrive;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.HolonomicDriveTask;
-import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls;
+on(() -> condition)
+  // task trigger ...
+```
 
-/**
- * Basic Command-based TeleOp.
- * This is modelled after the basic robot from the robot configuration page.
- */
-public class CommandBasedTeleOp extends CommandBasedBunyipsOpMode {
-    private final Robot config = new Robot();
+Task trigger bindings follow WPILib's selection and includes `Runnable` overloads for `Lambda` tasks. Sections are presented below to describe their functionality.
 
-    private SimpleMecanumDrive drive;
-    private HoldableActuator arm;
-    private DualServos claws;
+### `onChange`
+
+Schedules a task when the condition changes state, either from `false` to `true` or `true` to `false`.
+
+```java
+gamepad1.button(A)
+    .onChange(robot.claws.tasks.toggleBoth());
+```
+
+### `onTrue`
+
+Schedules a task when the condition changes from `false` to `true`.
+
+```java
+gamepad1.button(B)
+    .onTrue(robot.arm.tasks.extend());
+```
+
+### `onFalse`
+
+Schedules a task when the condition changes from `true` to `false`.
+
+```java
+gamepad1.button(X)
+    .onFalse(robot.arm.tasks.retract());
+```
+
+Schedules a task when the condition changes from `false` to `true` and finishes the task when the condition changes back to `false`. The task will not restart if it finishes by itself while the condition is still `true`.
+
+```java
+gamepad1.axisGreaterThan(RIGHT_TRIGGER, 0.5)
+    .whileTrue(robot.drive.tasks.setPower(1.0));
+```
+
+### `whileFalse`
+
+Schedules a task when the condition changes from `true` to `false` and finishes the task when the condition changes back to `true`. The task will not restart if it finishes by itself while the condition is still `false`.
+
+```java
+gamepad1.axisLessThan(LEFT_TRIGGER, 0.5)
+    .whileFalse(() -> robot.lights.setPattern(RevBlinkinLedDriver.BlinkinPattern.RED));
+```
+
+### `toggleOnTrue`
+
+Schedules a task when the condition changes from `false` to `true`. If the task is already running, it will finish the task instead of restarting it.
+
+```java
+gamepad1.button(Y)
+    .toggleOnTrue(robot.claws.tasks.toggleBoth());
+```
+
+### `toggleOnFalse`
+
+Schedules a task when the condition changes from `true` to `false`. If the task is already running, it will finish the task instead of restarting it.
+
+```java
+gamepad1.button(B)
+    .toggleOnFalse(robot.arm.tasks.toggle());
+```
+
+---
+
+Trigger instances inherit `Condition`, hence you can introduce debouncing delays through the `.withActiveDelay` method:
+```java
+gamepad1.button(B).withActiveDelay(Seconds.of(2))
+    .onTrue(robot.arm.tasks.toggle());
+```
+
+Triggers can also be chained through `and()`, `or()`, and `negate()`, equivalent to `&&`, `||` and `!` in standard boolean manipulation:
+```java
+gamepad1.button(B).and(shooterPid::atSetpoint)
+        .whileTrue(robot.transferWheel.tasks.run(1));
+```
+
+Finally, triggers will return the same trigger they were called on, and thus can be chained to bind multiple commands to different states of the same trigger:
+```java
+gamepad1.button(A)
+    .onTrue(new TrueCommand())
+    .onFalse(new FalseCommand());
+```
+
+You can also read about trigger bindings [on the WPILib docs](https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html#trigger-bindings).
+
+## Command-based Template TeleOp
+
+It is recommended to use the following static imports when using the `Scheduler` in `BunyipsOpMode`:
+
+```java
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.Analog.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task.*;
+```
+This allows you to reference gamepad inputs (e.g. `A` `B` `X` `Y` directly), as well as the scheduler and task static utilities.
+
+A basic TeleOp with command base template may look like the following:
+
+```java
+package org.firstinspires.ftc.teamcode;
+
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.Analog.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task.*;
+
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.BunyipsOpMode;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler;
+
+@TeleOp(name = "My TeleOp")
+public class MyTeleOp extends BunyipsOpMode {
+    private final Robot robot = new Robot();
 
     @Override
-    protected void onInitialise() {
-        config.init();
+    protected void onInit() {
+        robot.init();
 
-        // Same instantiation of subsystems from the iterative approach
-        // Note: The OpMode usually doesn't define subsystems, it is handled in the RobotConfig.
-        //    Initialistion is shown here for clarity regarding which subsystems are in use.
-        //    This block of code is redundant if your RobotConfig exposes subsystems.
-        drive = new SimpleMecanumDrive(config.front_left, config.back_left, config.back_right, config.front_right);
-        arm = new HoldableActuator(config.arm);
-        claws = new DualServos(config.left_claw, config.right_claw);
+        // Assign bindings. For example:
+        gamepad1.button(X)
+                .onTrue(new MyTask());
+        gamepad2.axisGreaterThan(LEFT_STICK_X, 0.2)
+                .whileTrue(robot.actuator.tasks.run(1));
+        on(() -> robot.drive.getVelocity().norm() > 10)
+                .whileFalse(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.GREEN))
+                .whileTrue(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.RED));
     }
 
     @Override
-    protected void assignCommands() {
-        // Command-based OpModes uses tasks. Most functions, unless they're explicitly tasks, have task and non-task variants,
-        // allowing for use in both kinds of TeleOp. Tasks are accessed through the `tasks` field, which is available on all common subsystems.
-        operator().whenPressed(Controls.X)
-                .run(claws.tasks.toggleLeft());
-        operator().whenPressed(Controls.B)
-                .run(claws.tasks.toggleRight());
+    protected void activeLoop() {
+        // Any additional active loop code can go here.
 
-        // Defines default tasks that will run on the appropriate subsystem when no other task needs to run on this subsystem.
-        arm.tasks.control(() -> -gamepad2.lsy).setAsDefaultTask();
-        // ... which is syntactic sugar for the following: arm.setDefaultTask(arm.tasks.control(() -> -gamepad2.lsy));
-        new HolonomicDriveTask(gamepad1, drive).setAsDefaultTask();
-    }
-
-    // periodic() is similar to the activeLoop(), allowing you to integrate any other constant loop code as well without being limited
-    // by the abstraction of CommandBasedBunyipsOpMode.
-    @Override
-    protected void periodic() {
-        telemetry.add("Left Claw: %", claws.isOpen(DualServos.ServoSide.LEFT) ? "Open" : "Closed").big();
-        telemetry.add("Right Claw: %", claws.isOpen(DualServos.ServoSide.RIGHT) ? "Open" : "Closed").big();
+        Scheduler.update();
     }
 }
 ```
 
-## Standard TeleOp
+## Standard TeleOp example
+
 This example is an extract from an INTO THE DEEP robot. It uses a command-based paradigm and subsystem definition at the RobotConfig, following the best ways to construct an OpMode for TeleOp.
+
 ```java
 package org.firstinspires.ftc.teamcode.teleop;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.Analog.*;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task.*;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.CommandBasedBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.executables.UserSelection;
@@ -194,7 +307,7 @@ import org.firstinspires.ftc.teamcode.tasks.TransferSample;
  */
 @TeleOp(name = "TeleOp")
 @Config
-public class VanceTeleOp extends CommandBasedBunyipsOpMode {
+public class VanceTeleOp extends BunyipsOpMode {
     /**
      * Field-centric mode.
      */
@@ -202,7 +315,7 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
     private final Vance robot = new Vance();
 
     @Override
-    protected void onInitialise() {
+    protected void onInit() {
         robot.init();
 
         // Allow the user to select whether they want Field Centric at init (default yes if the selection fails where m is null)
@@ -216,41 +329,55 @@ public class VanceTeleOp extends CommandBasedBunyipsOpMode {
         // Let BunyipsOpMode know about the thread status with an init-task
         setInitTask(Task.task().isFinished(() -> !Threads.isRunning("sel"))); // Can also use the init branch here to start the thread
         // setInitTask(Task.waitFor(() -> !Threads.isRunning("sel")); // Alternatively
-        
+
         // Analog sticks will be interpreted with the function f(x)=x^2*sgn(x)
         gamepad1.set(Controls.AnalogGroup.STICKS, UnaryFunction.SQUARE_KEEP_SIGN);
-    }
 
-    @Override
-    protected void assignCommands() {
-        operator().whenPressed(Controls.X)
-                .run(robot.claws.tasks.toggleBoth());
-        operator().whenPressed(Controls.Y)
-                .run(robot.clawRotator.tasks.toggle());
-        operator().whenPressed(Controls.B)
-                .run(robot.basketRotator.tasks.toggle());
-        operator().whenRising(Controls.Analog.RIGHT_TRIGGER, (v) -> v == 1.0)
-                .run(robot.verticalLift.tasks.home());
+        gamepad2.button(X)
+                .onTrue(robot.claws.tasks.toggleBoth());
+        gamepad2.button(Y)
+                .onTrue(robot.clawRotator.tasks.toggle());
+        gamepad2.button(B)
+                .onTrue(robot.basketRotator.tasks.toggle());
+        gamepad2.axisGreaterThan(RIGHT_TRIGGER, 0.9)
+                .onTrue(robot.verticalLift.tasks.home());
 
-        // TransferSample is a custom Task that performs a SequentialTaskGroup of other Tasks
-        operator().whenPressed(Controls.RIGHT_BUMPER)
-                .run(new TransferSample(robot.verticalLift, robot.horizontalLift, robot.clawRotator, robot.basketRotator, robot.claws, true));
+        // Some more advanced bindings:
+        gamepad1.button(X)
+                .onTrue(new MyTask())
+                .onFalse(new MyOtherTask())
+                .toggleOnTrue(new MyOtherTogglingTask()); // examples of multi-binding
+        on(() -> robot.drive.getVelocity().norm() > 10) // boolean conditions can be used to make triggers
+                .whileFalse(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.GREEN))
+                .whileTrue(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.RED));
+
+
+        // Example: TransferSample is a custom Task that performs a SequentialTaskGroup of other Tasks
+        gamepad2.button(RIGHT_BUMPER)
+                .onTrue(new TransferSample(robot.verticalLift, robot.horizontalLift, robot.clawRotator, robot.basketRotator, robot.claws, true));
 
         HolonomicVectorDriveTask hvdt = new HolonomicVectorDriveTask(gamepad1, robot.drive).withFieldCentric(() -> FC));
         robot.drive.setDefaultTask(hvdt); // alternatively hvdt.setAsDefaultTask();
-        driver().whenPressed(Controls.A)
-                .run("Reset FC Offset", () -> hvdt.resetFieldCentricOrigin(robot.drive.getPose()));
+        gamepad1.button(A)
+                .onTrue("Reset FC Offset", () -> hvdt.resetFieldCentricOrigin(robot.drive.getPose()));
 
         robot.verticalLift.tasks.control(() -> -gamepad2.rsy).setAsDefaultTask();
         robot.horizontalLift.tasks.control(() -> -gamepad2.lsy).setAsDefaultTask();
         // remember: these are syntactic sugar methods for robot.verticalLift.setDefaultTask(robot.verticalLift.tasks.control(() -> -gamepad2.rsy)); and vice versa.
         // using setAsDefaultTask() helps avoid double referencing but is only available sometimes where the task has called `on` for you internally
     }
+
+    @Override
+    protected void activeLoop() {
+        Scheduler.update(); // Required call
+    }
 }
 ```
->Courtesy of Lachlan Paul CSS (Robot "Vance", FTC 22407)
+
+> Courtesy of Lachlan Paul CSS (Robot "Vance", FTC 22407). Adapted to BunyipsLib v8.0.0 syntax.
 
 # Creating Autonomous
+
 To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. This provides the `Task` infrastructure (like the ones used from the Command-Based TeleOp) to execute a queue of tasks sequentially. The key methods to know how to use in `AutonomousBunyipsOpMode` are:
 | Method | Description |
 |--------|-------------|
@@ -264,12 +391,14 @@ To create Autonomous OpModes, the `AutonomousBunyipsOpMode` instance is used. Th
 | `addLast(Task)` | Adds a task to the very tail of the queue. |
 | `removeAtIndex(Int)` | Removes a task at a specific index. |
 | `remove(Task)` | Removes a specific task instance from the queue. |
-| *Other variants* | Additional methods such as `deferLast`, etc., also exist. |
+| _Other variants_ | Additional methods such as `deferLast`, etc., also exist. |
 
 Review the [API documentation](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-autonomous-bunyips-op-mode/index.html) for more method references.
 
 ## Simple tasks in Auto
-This example will use a `HoldableActuator` and `SimpleMecanumDrive` (from an external example RobotConfig) to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section. 
+
+This example will use a `HoldableActuator` and `SimpleMecanumDrive` (from an external example RobotConfig) to demonstrate how task systems operate together. RoadRunner and the standard `MecanumDrive` class are recommended to use for drivebase operations, as shown in the RoadRunner example in the last section.
+
 ```java
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Second;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
@@ -337,18 +466,20 @@ public class SimpleAuto extends AutonomousBunyipsOpMode {
 }
 ```
 
->[!CAUTION]
->Methods such as `forAtLeast`, `until`, and any other task composing action will **not** be added to the queue if you compose it using the return value of `add`, rather than inside of the parameter. Be careful with your use of brackets!
+> [!CAUTION]
+> Methods such as `forAtLeast`, `until`, and any other task composing action will **not** be added to the queue if you compose it using the return value of `add`, rather than inside of the parameter. Be careful with your use of brackets!
 
 ## Dynamic selection
+
 Sometimes, the starting position of the robot needs to be known, or other information only available at runtime needs to be accounted for in your OpModes. These are called OpMode variants, and the conventional way of doing this was by creating a fully separate OpMode with a different name.
 
 However, this approach is highly repetitive and can get confusing for your drive team. Instead, the `setOpModes` function of `AutonomousBunyipsOpMode` can assist in dynamic selection of OpModes.
 
->[!TIP]
->It is recommended to follow a convention for Autonomous OpModes, being that one OpMode should be named the *objective* of the OpMode, such as "Place Two Samples", rather than "Auto Left", which describes where the robot is, not what it will do. To describe location, the dynamic selection system should be used, not the other way around.
+> [!TIP]
+> It is recommended to follow a convention for Autonomous OpModes, being that one OpMode should be named the _objective_ of the OpMode, such as "Place Two Samples", rather than "Auto Left", which describes where the robot is, not what it will do. To describe location, the dynamic selection system should be used, not the other way around.
 
 `setOpModes` works as follows:
+
 1. Objects, which can be enum values, strings, or most commonly `StartingConfiguration` objects are passed to the `setOpModes` function in init
 2. The user is prompted to select values with gamepad buttons on OpMode initialisation, if any `setOpModes` calls were made
 3. When the user completes the selections, the `onReady` function is called with a `RefCell` to the object they selected (i.e. passed into `setOpModes`). The selected button can be retrieved through `UserSelection.getLastSelectedButtons()`.
@@ -360,10 +491,11 @@ If `setOpModes` is not defined, `onReady` is called instantly after `onInitialis
 
 Under the hood, `setOpModes` is an easy way of defining your own `UserSelection` and running it asynchronously, waiting for it to finish in the init-phase. For more information regarding selection chaining and internal nature of `UserSelection`, [see the wiki section for it](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Utilities#userselection).
 
->[!NOTE]
->This user selection process does not affect any other tasks that occur during init! It runs completely separately and will not affect the process of your init procedure. `onReady` is guaranteed to be called as soon as the `UserSelection` object is finished (whether by button or init completion)
+> [!NOTE]
+> This user selection process does not affect any other tasks that occur during init! It runs completely separately and will not affect the process of your init procedure. `onReady` is guaranteed to be called as soon as the `UserSelection` object is finished (whether by button or init completion)
 
 An example using strings is shown below.
+
 ```java
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -378,7 +510,7 @@ public class MyAuto extends AutonomousBunyipsOpMode {
     @Override
     protected void onInitialise() {
         // Do any other forms of normal initialisation here
-        
+
         // List of options for the user to select from
         setOpModes("Variant 1", "Variant 2", "Variant 3");
     }
@@ -391,10 +523,10 @@ public class MyAuto extends AutonomousBunyipsOpMode {
             // Handle this case here
             return;
         }
-        
+
         // Otherwise, we can cast the selectedOpMode to the correct type
         String res = (String) selectedOpMode.get();
-        
+
         switch (res) {
             case "Variant 1":
                 // Do something
@@ -411,6 +543,7 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 ```
 
 The `StartingConfiguration` class can also be used, as `UserSelection` supports any type of object. This class provides more information than a simple string, and can hold information such as Alliance, Initial Pose, and any other additional user flags. An example is provided below.
+
 ```java
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Degrees;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Inches;
@@ -460,25 +593,25 @@ public class MyAuto extends AutonomousBunyipsOpMode {
             // Edge case: the user has not selected an opmode
             return;
         }
-        
+
         // Cast to the correct type, which will be StartingConfiguration.Position for these
         StartingConfiguration.Position position = (StartingConfiguration.Position) selectedOpMode.require();
-        
+
         // You now have access to various methods to help construct your Auto, such as:
         StartingConfiguration.Alliance alliance = position.getAlliance(); // the alliance colour
         boolean isBlue = position.isBlue(); // on the blue alliance
         boolean isRed = position.isRed(); // on the red alliance
-        
+
         StartingConfiguration.Origin originWall = position.getOrigin(); // the wall the robot is starting from
         boolean isLeft = position.isLeft(); // origin is left side of field
         boolean isRight = position.isRight(); // origin is right side of field
-        
+
         Measure<Distance> horizontalTranslation = position.getHorizontalTranslation(); // how far from the origin wall
         Measure<Distance> backward = position.getBackwardTranslation(); // how far back from the center of the tile
         Measure<Angle> rotation = position.getCcwRotation(); // how much the robot is rotated from facing out into the field
         // Alternatively, and more usefully:
         Pose2d robotStartingPose = position.toFieldPose(); // for relocalisation with RoadRunner
-        
+
         String informativeString = position.toVerboseString(); // a string that describes the position (normal
                                                                // toString() is also available, it will return a HTML formatted string)
         Set<Object> extraUserFlags = position.getFlags(); // any extra flags the user has set
@@ -487,19 +620,24 @@ public class MyAuto extends AutonomousBunyipsOpMode {
 ```
 
 The StartingConfiguration object returns HTML formatted strings on the default `toString()` method, thus for a OpMode configuration such as:
+
 ```java
 setOpModes(
     redRight().tile(3.5).backward(Inches.of(1)),
     blueRight().tile(3.5).backward(Inches.of(1))
 );
 ```
+
 it will be shown up on the Driver Station (in BunyipsLib v6.0.0) as:
+
 <div align="center">
   <img src="https://github.com/user-attachments/assets/ed9af78c-4e7d-4e8b-af4f-814afc5bdc06" width="40%" />
 </div>
 
 ## RoadRunner-integrated full Auto
+
 Review the [RoadRunner](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/RoadRunner) page for how to set up and tune a RoadRunner drive to make trajectories.
+
 ```java
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Degrees;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Inches;
