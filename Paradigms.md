@@ -304,7 +304,7 @@ It is made with guarantee that without a call to `update()`, no hardware changes
 ## Commanded
 The command-based OpMode is an extension of the iterative paradigm. A scheduler automatically handles the update cycle, and commanding methods are handled by triggering events. The commanded implementation is offered through the `Scheduler` class, which is a static singleton. Command-based OpModes simply need to access the `Scheduler` singleton from within the init and active-loop cycle.
 
-This singleton matches WPILib's `CommandScheduler`, and has been designed to mirror similar functionality in BunyipsLib v8.0.0. You can review more about the command-based paradigm [here](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html). Several core concepts of implementing this declarative paradigm overlap with the WPILib docs, and is an excellent resource.
+This singleton matches WPILib's `CommandScheduler`, and has been designed to mirror similar functionality in BunyipsLib v8.0.0. You can review more about the command-based paradigm [here](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html) and particularly [here](https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html). Several core concepts of implementing this declarative paradigm overlap with the WPILib docs, and is an excellent resource.
 
 The BunyipsLib `Scheduler` will automatically initialise tasks, update subsystems, poll binds, and schedule tasks during the update cycle. It is important to call `Scheduler.update()` in the active loop for this to function.
 <div align="center">
@@ -313,6 +313,8 @@ The BunyipsLib `Scheduler` will automatically initialise tasks, update subsystem
 <br>
 
 Bindings are defined once per OpMode, along with tasks to accomplish when these bindings are met. These tasks are executed by the `Scheduler` on the desired subsystems and are very flexible in accomplishing complex routines due to using tasks.
+
+Tasks can also be manually scheduled via `Scheduler.schedule(Task)`.
 
 Review the Creating OpModes section and thoroughly review the [`Scheduler` API docs](https://bunyipslib.api.bubner.me/-bunyips-lib/au.edu.sa.mbhs.studentrobotics.bunyipslib/-scheduler/index.html) for the command binds that can be accomplished.
 
