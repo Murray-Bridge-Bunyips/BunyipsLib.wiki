@@ -74,8 +74,8 @@ drive.makeTrajectory()
 whereas binding a button to do something in TeleOp can be accomplished in whichever paradigm is most comfortable to the programmer.
 ```java
 // Command-based
-driver().whenPressed(Controls.X)
-    .run(drive.tasks.stop());
+gamepad1.button(Controls.X)
+    .onTrue(drive.tasks.stop());
 
 // Procedural
 if (gamepad1.getDebounced(Controls.X)) {
