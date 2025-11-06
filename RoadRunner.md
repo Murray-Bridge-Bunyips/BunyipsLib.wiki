@@ -114,7 +114,7 @@ Simply construct a `MecanumDrive` and ensure the four encoders are plugged into 
 > ```java
 > drive = new MecanumDrive(/* ... */); // Note: no withLocalizer() call so uses default MecanumLocalizer localizer
 > MecanumLocalizer localizer = (MecanumLocalizer) drive.getLocalizer();
-> localizer.frontLeft.setDirection(/* ... */); // repeat for other three motors backLeft, backRight, frontRight
+> localizer.leftFront.setDirection(/* ... */); // repeat for other three motors backLeft, backRight, frontRight
 > ```
 
 </details>
