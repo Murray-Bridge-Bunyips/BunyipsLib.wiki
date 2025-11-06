@@ -109,7 +109,9 @@ public class BasicTeleOp extends BunyipsOpMode {
 Subsystems are able to operate based on the BunyipsLib Task system. It is wise to familiarise yourself with the paradigm before using it, as it is powerful but needs you to think differently about robot operation. You have already used subsystems in the previous example, but the command-based implementation expands this to the complete paradigm as explained in the [Paradigms](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms) section.
 
 > [!TIP]
-> The Task paradigm is strongly recommended to use as it allows you to perform complex driver automation with ease! Tasks are also doubly used in the operation of Autonomous OpModes. While simple OpModes are easier to model against an iterative paradigm, more complex OpModes and ones with default behaviours benefit from a command-based paradigm.
+> The Task paradigm is strongly recommended to use as it allows you to perform complex driver automation with ease! Tasks are also doubly used in the operation of Autonomous OpModes.
+>
+>While simple OpModes are easier to model against an iterative paradigm, more complex OpModes and ones with default behaviours benefit from a command-based paradigm.
 
 A key difference is that command bindings are handled by the static `Scheduler` under a _declarative_ paradigm. The intrinsics of these paradigms and OpMode variants are explained separately in the [Scheduling](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/Paradigms#scheduling) paradigm section.
 
