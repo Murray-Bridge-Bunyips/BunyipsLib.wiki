@@ -351,8 +351,8 @@ public class VanceTeleOp extends BunyipsOpMode {
                 .onFalse(new MyOtherTask())
                 .toggleOnTrue(new MyOtherTogglingTask()); // examples of multi-binding
         on(() -> robot.drive.getVelocity().norm() > 10) // boolean conditions can be used to make triggers
-                .whileFalse(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.GREEN))
-                .whileTrue(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.RED));
+                .whileFalse(robot.lights.tasks.setPatternFor(Seconds.of(2), RevBlinkinLedDriver.BlinkinPattern.LAWN_GREEN).then(robot.lights.tasks.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN))
+                .whileTrue(robot.lights.tasks.setPattern(RevBlinkinLedDriver.BlinkinPattern.RED));
 
 
         // Example: TransferSample is a custom Task that performs a SequentialTaskGroup of other Tasks
