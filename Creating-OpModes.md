@@ -265,8 +265,8 @@ public class MyTeleOp extends BunyipsOpMode {
         gamepad2.axisGreaterThan(LEFT_STICK_X, 0.2)
                 .whileTrue(robot.actuator.tasks.run(1));
         on(() -> robot.drive.getVelocity().norm() > 10)
-                .whileFalse(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.GREEN))
-                .whileTrue(robot.lights.tasks.setPattern(INFINITE_TIMEOUT, RevBlinkinLedDriver.BlinkinPattern.RED));
+                .whileFalse(robot.lights.tasks.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN))
+                .whileTrue(robot.lights.tasks.setPattern(RevBlinkinLedDriver.BlinkinPattern.RED));
     }
 
     @Override
