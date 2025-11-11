@@ -755,6 +755,11 @@ Use the instructions from the `ForwardRampLogger` analysis to fill in `setTrackW
 
 ***There should be multiple plots. Scroll down to make sure you don’t miss any.***
 
+> [!NOTE]
+> Particularly for Pinpoint tuning, the `perpXTicks` graph (last graph) may appear extremely noisy.
+>
+> This is an observation that does not have a simple fix. You can either manually calculate the position of the wheel (using `inPerTick` and doing some math to work out the ticks position), or you can tune again while adjusting `POWER_PER_SEC` and `POWER_MAX` to suitable values.
+
 ```java
 DriveModel driveModel = new DriveModel.Builder()
         // ...
@@ -793,14 +798,14 @@ Ensure to build your code to the robot before proceeding.
 
 Running the LocalizationTest, you should be able to control the robot using Gamepad 1.
 
-Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
+Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity. Rotating the robot should produce on-the-spot rotation (not a circular path). The position of the strafing pod is inaccurate if you experience circular movement on fixed rotation.
 
 If you haven't used FtcDashboard, review it [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO#ftcdashboard), and switch to "Field" view using the dropdown in the top right.
 
 > [!WARNING]
 > If your localization on the dashboard is very inaccurate, restart the tuning steps and verify your hardware is configured properly!
 >
->Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
+> Note that the lateral movement of the robot is non-linear depending on speed, so this value may never actually converge to a perfect strafing model. This issue may be corrected in a later version of RoadRunner.
 
 # `ManualFeedforwardTuner` (all)
 
