@@ -343,9 +343,12 @@ Auto-initialisation is now active for all OpModes. Accessing a fully initialised
 ```java
 @TeleOp
 public class MyOpMode extends BunyipsOpMode {
-    // no initialisation required!
+    // no initialisation logic required!
     // as mentioned previously, you can assign a private field here if you still want to use the variable semantics,
     // however, initialising this variable is no longer needed.
+    @Override
+    protected void onInit() {
+    }
 
     @Override
     protected void activeLoop() {
@@ -372,7 +375,7 @@ public class MyAutoInitInhibitedOpMode extends OpMode { // can be any OpMode typ
 >Inhibiting auto-initialisation will make all of your hardware fields in `Robot.instance` null. Note you can manually call `Robot.instance.init()` if you'd like.
 
 >[!CAUTION]
-> Attaching `@Config` to your `RobotConfig` instance may cause the class to not show up on the dashboard, as it will try to recursively add itself to the config. To combat this you will need to use inner static or an entirely different class to hold your constants.
+> Attaching `@Config` to your `RobotConfig` instance may cause the class to not show up on the dashboard, as it will try to recursively add itself to the config. To combat this you will need to use inner static or an entirely different class to hold your constants. This behaviour will be fixed in a future version of the dashboard.
 >```java
 >@RobotConfig.AutoInit
 >public class Robot extends RobotConfig {
