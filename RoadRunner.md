@@ -758,7 +758,7 @@ Use the instructions from the `ForwardRampLogger` analysis to fill in `setTrackW
 > [!NOTE]
 > Particularly for Pinpoint tuning, the `perpXTicks` graph (last graph) may appear extremely noisy.
 >
-> This is an observation that does not have a simple fix. You can either manually calculate the position of the wheel (using `inPerTick` and doing some math to work out the ticks position), or you can tune again while adjusting `POWER_PER_SEC` and `POWER_MAX` to suitable values.
+> This is an observation that does not have a simple fix. You can either manually calculate the position of the wheel (using `inPerTick` and doing some math to work out the ticks position), or you can tune again after adjusting `POWER_PER_SEC` and `POWER_MAX` to new values on FtcDashboard and attempting to get a better regression.
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
