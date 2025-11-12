@@ -756,9 +756,11 @@ Use the instructions from the `ForwardRampLogger` analysis to fill in `setTrackW
 ***There should be multiple plots. Scroll down to make sure you don’t miss any.***
 
 > [!NOTE]
-> Particularly for Pinpoint tuning, the `perpXTicks` graph (last graph) may appear extremely noisy.
+> Sometimes, during dead wheel tuning, the pod position graphs can appear very noisy. <div align="center"><img src="https://github.com/user-attachments/assets/e463b488-062d-43d8-98c9-6c511f3a31a6" width="50%" /></div>
 >
 > This is an observation that does not have a simple fix. You can either manually calculate the position of the wheel (using `inPerTick` and doing some math to work out the ticks position), or you can tune again after adjusting `POWER_PER_SEC` and `POWER_MAX` to new values on FtcDashboard and attempting to get a better regression.
+>
+> Alternate solutions also include moving the dead wheel to a different position on the robot and trying again.
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
