@@ -229,11 +229,15 @@ You can also read about trigger bindings [on the WPILib docs](https://docs.wpili
 It is recommended to use the following static imports when using the `Scheduler` in `BunyipsOpMode`:
 
 ```java
+// ------ Recommended static imports for Scheduler, do not remove! --------
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler.*;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.*;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.Analog.*;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task.*;
+// ------------------------------------------------------------------------
 ```
+Add these lines of code to your imports.
+
 This allows you to reference gamepad inputs (e.g. `A` `B` `X` `Y` directly), as well as the scheduler and task static utilities.
 
 A basic TeleOp with command base template may look like the following:
