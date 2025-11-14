@@ -1445,7 +1445,7 @@ A deferral makes the value for lastKnownPosition correct to be the position of t
 ```java
 defer(() -> robot.drive.makeTrajectory() // initial pose will now be the current position of the robot when the task is run
                // ...
-               .build()); // this DynamicTask is added to the queue and will build the task when it is run
+               .build()); // this DeferredTask is added to the queue and will build the task when it is run
 ```
 
 Deferrals are also useful for other applications, such as making trajectories that are dependent on runtime information, such as the TEAM PROP from CENTERSTAGE.
