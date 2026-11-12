@@ -802,7 +802,11 @@ Running the LocalizationTest, you should be able to control the robot using Game
 
 Use FtcDashboard to ensure the robot is tracking relatively accurately, the red line that extends from the robot on the field represents the measured velocity.
 
+**Rotation issue warning**
 Rotating the robot should produce on-the-spot rotation (not a circular path of large radius). For dead wheels, the tick position values for the pods are inaccurate (`parYTicks`, `perpXTicks`) when circular movement occurs during fixed rotation. Ensure to confirm, by manual calculation, that the results you have for your pod positions are reasonable.
+* You should expect `parYTicks` to be positive if the parallel deadwheel is on the left side of the robot and vice versa.
+* You should expect `perpXTicks` to be positive if the perpendicular deadwheel is on the front side of the robot and vice versa.
+Some values are not accurate from the tuners and may need manual adjustment.
 
 If you haven't used FtcDashboard, review it [here](https://github.com/Murray-Bridge-Bunyips/BunyipsLib/wiki/IO#ftcdashboard), and switch to "Field" view using the dropdown in the top right.
 
