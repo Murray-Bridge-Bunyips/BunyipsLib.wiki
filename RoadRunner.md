@@ -782,7 +782,7 @@ TwoWheelLocalizer.Params localiserParams = new TwoWheelLocalizer.Params.Builder(
         .build()
 
 // For Pinpoint
-PinpointParams.Params localiserParams = new PinpointParams.Params.Builder()
+PinpointLocalizer.Params localiserParams = new PinpointLocalizer.Params.Builder()
         // ...
         .setParYTicks(parYTicks)
         .setPerpXTicks(perpXTicks)
