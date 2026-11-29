@@ -686,7 +686,7 @@ Then to remove those points, press the “e” key or the “exclude” button a
 If you mess up and accidentally exclude non-outlier points, select them and press “i” or click the include button to bring them back into the calculation.
 <br>
 
-Set these `kS` and `kV` values as copied from the webpage into your `MotionProfile`:
+Set these `kV` and `kS` values as copied from the webpage into your `MotionProfile`:
 
 ```java
 MotionProfile motionProfile = new MotionProfile.Builder()
@@ -708,7 +708,7 @@ Stop it at any point, keeping in mind that longer runs will collect more data.
 
 When you’re done, go to http://192.168.43.1:8080/tuning/lateral-ramp.html and click the “Latest” button. Use data filtering techniques from previously. The slope reported is `lateralInPerTick`, set through `DriveModel` `setLateralInPerTick()`. **Lateral in-per-tick should not be negative. Check your encoder and motor directions.**
 
-You will need to paste a decimal version of your `inPerTick`, as well as your `kV` and `kA` to see the graph. Press "update" when you input these values.
+You will need to paste a decimal version of your `inPerTick`, as well as your `kV` and `kS` to see the graph. Press "update" when you input these values.
 
 ```java
 DriveModel driveModel = new DriveModel.Builder()
