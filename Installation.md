@@ -30,7 +30,7 @@ buildscript {
    }
 }
 ```
-Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/d154e87b54dac7762860abf7485144e71aeb69e9/build.gradle). Note that this will install Kotlin on a global scope, meaning you can use Kotlin in user code too with the above dependency setup.
+Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/1873edd198e138ae4e24055440ddff4ec96c9b12/build.gradle). Note that this will install Kotlin on a global scope, meaning you can use Kotlin in user code too with the above dependency setup.
 
 You will also need to add `apply plugin: 'kotlin-android'` to your TeamCode `build.gradle` file. Additional information on Kotlin installs for FTC projects can be found [here](https://ftc-docs.firstinspires.org/en/latest/programming_resources/shared/installing_kotlin/Installing-Kotlin.html).
 
@@ -57,7 +57,7 @@ maven { url = 'https://repo.dairy.foundation/releases' }
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/d154e87b54dac7762860abf7485144e71aeb69e9/build.dependencies.gradle)
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/1873edd198e138ae4e24055440ddff4ec96c9b12/build.dependencies.gradle)
 
 >[!NOTE]
 >For BunyipsLib <5.0.0 - ≥5.1.0 note that PhotonFTC is a dependency, so the annotation can be removed from `BunyipsOpMode` if you don't wish to use it. (Photon is now optionally defined at your user-level OpModes, due to severe bugs and since the project is [now archived](https://github.com/Eeshwar-Krishnan/PhotonFTC). The last stable version of Photon is version v3.0.1-ALPHA).
