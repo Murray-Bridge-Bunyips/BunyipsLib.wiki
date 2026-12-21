@@ -21,7 +21,8 @@ tested with and will have the most compatibility. Generally, this is the latest 
    To do this, go to your copy of the FtcRobotController project, and open the top-level `build.gradle` file. Copy in the lines that are modified in the snippet below between the `buildscript` braces. Append these properties to their appropriate area.
 ```gradle
 buildscript {
-   ext.kotlin_version = '1.9.20'
+   ext.kotlin_version = '2.3.21'
+   ext.dokka_version = '2.3.1'
 
    dependencies {
        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -29,10 +30,10 @@ buildscript {
    }
 }
 ```
-Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/00b2cb5023f2208f236757a5b6a98b1135684ade/build.gradle). Note that this will install Kotlin on a global scope, meaning you can use Kotlin in user code too with the above dependency setup.
+Your top-level `build.gradle` should look something like [this](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/d154e87b54dac7762860abf7485144e71aeb69e9/build.gradle). Note that this will install Kotlin on a global scope, meaning you can use Kotlin in user code too with the above dependency setup.
 
 >[!IMPORTANT]
->These installation instructions are for BunyipsLib v7.x.x. Older versions contain different dependencies which are noted below.
+>These installation instructions are for BunyipsLib v9.x.x. Older versions contain different dependencies which are noted below.
 
 After you've done this, go to your `build.dependencies.gradle` file located in your top-level
 directory and paste the following dependencies in the `dependencies {}` block:
@@ -54,7 +55,7 @@ maven { url = 'https://repo.dairy.foundation/releases' }
 ```
 
 Your dependencies file should look something
-like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/c287e412a8bb1a7b56d51cdbb81f846a63016b30/build.dependencies.gradle)
+like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/d154e87b54dac7762860abf7485144e71aeb69e9/build.dependencies.gradle)
 
 >[!NOTE]
 >For BunyipsLib <5.0.0 - ≥5.1.0 note that PhotonFTC is a dependency, so the annotation can be removed from `BunyipsOpMode` if you don't wish to use it. (Photon is now optionally defined at your user-level OpModes, due to severe bugs and since the project is [now archived](https://github.com/Eeshwar-Krishnan/PhotonFTC). The last stable version of Photon is version v3.0.1-ALPHA).
@@ -108,6 +109,8 @@ stable and are less likely to have runtime errors or bugs, with changes fully do
 
 Patch notes are created for each version describing changes that need to be made in codebases since the last latest version.
 Dependency versions may also update. When this happens, update your dependency versions to the new ones listed on this page.
+
+FTC SDK updates must be orchestrated manually usually with Git merging. BunyipsLib does not handle this.
 
 >[!WARNING]
 >Your main TeamCode package should be `org.firstinspires.ftc.teamcode`, in order to ensure compatibility with the class loader and additional SDK features such as the Java to Blocks (myBlocks) interfaces. Standard FtcRobotController forks do not need to worry about this.
