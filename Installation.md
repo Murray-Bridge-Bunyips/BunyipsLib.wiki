@@ -87,7 +87,7 @@ implementation project(':BunyipsLib')
 
 5. **Gradle sync**  
    In Android Studio, run a Gradle Sync (Ctrl+Shift+O) to ensure your classpaths are updated with
-   BunyipsLib and your dependencies are downloaded.<br><br>
+   BunyipsLib and your dependencies are downloaded. Run a build of the project and resolve any Gradle JDK issues (use JDK 17).<br><br>
 6. **You're done!**  
    You now have access to BunyipsLib. Ensure to read how to update BunyipsLib and how to ensure your
    future cloners can get BunyipsLib in their local repositories.
