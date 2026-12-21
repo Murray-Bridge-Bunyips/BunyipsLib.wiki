@@ -69,6 +69,7 @@ like [this.](https://github.com/Murray-Bridge-Bunyips/BunyipsFTC/blob/d154e87b54
 
 ```
 include ':BunyipsLib'
+include ':BunyipsLib:MeepMeep'
 ```
 
 Finally, we need to tell Gradle that we want to integrate BunyipsLib with the TeamCode module. Open
