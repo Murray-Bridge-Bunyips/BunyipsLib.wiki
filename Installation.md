@@ -38,9 +38,9 @@ After you've done this, go to your `build.dependencies.gradle` file located in y
 directory and paste the following dependencies in the `dependencies {}` block:
 
 ```gradle
-implementation "dev.frozenmilk.sinister:Sloth:0.2.4"
+implementation "dev.frozenmilk.sinister:Sloth:0.3.2"
 implementation "com.acmerobotics.roadrunner:core:1.0.1"
-implementation "com.acmerobotics.slothboard:dashboard:0.2.4+0.4.17"
+implementation "com.acmerobotics.slothboard:dashboard:0.3.2+0.6.0"
 implementation("com.acmerobotics.roadrunner:ftc:0.1.25") {
     exclude group: "com.acmerobotics.dashboard"
 }
@@ -106,6 +106,9 @@ and available in the [Releases](https://github.com/Murray-Bridge-Bunyips/Bunyips
 are more
 stable and are less likely to have runtime errors or bugs, with changes fully documented.
 
+Patch notes are created for each version describing changes that need to be made in codebases since the last latest version.
+Dependency versions may also update. When this happens, update your dependency versions to the new ones listed on this page.
+
 >[!WARNING]
 >Your main TeamCode package should be `org.firstinspires.ftc.teamcode`, in order to ensure compatibility with the class loader and additional SDK features such as the Java to Blocks (myBlocks) interfaces. Standard FtcRobotController forks do not need to worry about this.
 
@@ -127,10 +130,12 @@ buildscript {
         mavenCentral()
         maven { url "https://repo.dairy.foundation/releases" }
     }
-    dependencies { classpath "dev.frozenmilk:Load:0.2.1" }
+    dependencies { classpath "dev.frozenmilk:Load:0.3.2" }
 }
 apply plugin: "dev.frozenmilk.sinister.sloth.load"
 ```
+>[!NOTE]
+>The Sloth Load version updates with the version of Sloth as defined in your project.
 2. Gradle sync and perform a standard build to your robot
 3. Add a new build configuration in the top menu with the robot selector
 4. Select Gradle, give it a name (such as `Robot (Sloth Load)`, Robot being your module name such as `Proto`, `Vance`, `Joker`, etc.)
