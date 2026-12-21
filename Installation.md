@@ -128,6 +128,7 @@ For projects such as the MBHS Student Robotics Club [BunyipsFTC](https://github.
 buildscript {
     repositories {
         mavenCentral()
+        google()
         maven { url "https://repo.dairy.foundation/releases" }
     }
     dependencies { classpath "dev.frozenmilk:Load:0.3.2" }
