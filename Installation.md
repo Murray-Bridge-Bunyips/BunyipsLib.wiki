@@ -26,7 +26,7 @@ buildscript {
 
    dependencies {
        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-       classpath "org.jetbrains.dokka:dokka-gradle-plugin:$kotlin_version"
+       classpath "org.jetbrains.dokka:dokka-gradle-plugin:$dokka_version"
    }
 }
 ```
